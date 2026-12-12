@@ -128,7 +128,11 @@ async function test() {
   }
   for (const image of d.querySelectorAll("img"))
     assert(fs.existsSync("site/" + image.getAttribute("src")));
+  const project = "https://github.com/pavel-d/pocket-hacker-communicator";
+  const githubLink = find('header a[href="' + project + '"]');
+  assert(githubLink?.textContent.includes("GitHub"));
   for (const link of d.querySelectorAll("a[href]")) {
+    if (link === githubLink) continue;
     const dest = link.getAttribute("href");
     if (dest.startsWith("#")) assert(find(dest), dest);
     else if (dest !== "../PHC-01.zip" || fs.existsSync("PHC-01.zip"))

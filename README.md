@@ -2,7 +2,7 @@
 
 **Revision C · engineering prototype · hold for validation.** The board has been routed and checked in KiCad. No board has been fabricated, powered or qualified. The manufacturing outputs are for engineering review. Do not submit them as a production release.
 
-[Open the product page](site/index.html) · [KiCad project](hardware/PHC.kicad_pro) · [Schematic PDF](hardware/PHC.pdf) · [3D assembly](mechanical/PHC.step) · [Print set](mechanical/print.zip)
+[Open the live demo](https://pavel-d.github.io/pocket-hacker-communicator/) · [KiCad project](hardware/PHC.kicad_pro) · [Schematic PDF](hardware/PHC.pdf) · [3D assembly](mechanical/PHC.step) · [Print set](mechanical/print.zip)
 
 ## What is here
 

@@ -78,6 +78,17 @@ footer {
 nav {
   gap: clamp(22px, 2.6vw, 52px);
 }
+.project-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 28px);
+  white-space: nowrap;
+}
+.project-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}
 .download {
   background: #151515;
   color: white;
@@ -706,6 +717,9 @@ footer {
   .word svg {
     width: 26px;
   }
+  .project-links {
+    font-size: 13px;
+  }
   .download {
     padding: 8px 14px;
     font-size: 13px;
@@ -788,6 +802,18 @@ footer {
   }
 }
 
+@media (max-width: 360px) {
+  header {
+    padding-inline: 12px;
+  }
+  .word {
+    font-size: 17px;
+    gap: 5px;
+  }
+  .project-links .download {
+    padding-inline: 10px;
+  }
+}
 .map svg > * {
   pointer-events: none;
 }
