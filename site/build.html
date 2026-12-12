@@ -1,0 +1,1202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PHC–01 · DIY build guide</title>
+    <meta
+      name="description"
+      content="Order and assemble one Rev C Pocket Hacker Communicator. Fabrication stack, off-board shopping list, print settings, wiring and first-power checks."
+    />
+    <style>
+      @font-face {
+        font-family: Manrope;
+        src: url(manrope.woff2);
+        font-weight: 200 800;
+      }
+      @font-face {
+        font-family: Plex;
+        src: url(plex.woff2);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --line: #c9cac1;
+        --accent: #99401a;
+        --mono: 13px/1.5 Plex, monospace;
+      }
+      body {
+        margin: auto;
+        max-width: 1140px;
+        padding: 0 clamp(18px, 5vw, 68px) 4em;
+        color: #191b19;
+        background: #f8f8f4;
+        font:
+          480 17px/1.63 Manrope,
+          sans-serif;
+        letter-spacing: -0.015em;
+      }
+      a {
+        color: var(--accent);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.2em;
+        overflow-wrap: anywhere;
+      }
+      a:hover {
+        color: #191b19;
+      }
+      header,
+      footer,
+      .downloads,
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px 24px;
+        flex-wrap: wrap;
+        font: var(--mono);
+      }
+      header,
+      footer {
+        padding: 24px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      header a,
+      footer a,
+      nav a {
+        text-decoration: none;
+        color: inherit;
+      }
+      header b {
+        background: #e45518;
+        display: inline-block;
+        width: 11px;
+        height: 11px;
+        margin-right: 10px;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.13;
+        letter-spacing: -0.055em;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(46px, 7vw, 90px);
+        margin: 0.8em 0 0.35em;
+        font-weight: 620;
+      }
+      h2 {
+        font-size: clamp(31px, 4vw, 46px);
+        margin: 0 0 0.65em;
+        font-weight: 590;
+      }
+      h3 {
+        font-size: 1.3em;
+        letter-spacing: -0.035em;
+        margin: 1.6em 0 0.5em;
+      }
+      p {
+        margin: 0.6em 0 1em;
+      }
+      .lead {
+        font-size: 1.22em;
+        max-width: 37em;
+      }
+      .downloads {
+        justify-content: flex-start;
+        padding: 1em 0 2.3em;
+      }
+      nav {
+        border-top: 1px solid var(--line);
+        padding: 1.25em 0;
+        justify-content: flex-start;
+      }
+      section {
+        display: grid;
+        grid-template-columns: 20% minmax(0, 1fr);
+        border-top: 1px solid var(--line);
+        padding: 3.3em 0 2.6em;
+      }
+      section > span,
+      figcaption {
+        font: var(--mono);
+        color: var(--accent);
+      }
+      section > span {
+        padding: 0.5em 0 1em;
+      }
+      aside,
+      blockquote {
+        margin: 1.3em 0;
+        padding: 1em 1.25em;
+        background: #eeeee7;
+        border-left: 3px solid #e45518;
+      }
+      blockquote {
+        font: var(--mono);
+        line-height: 1.7;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1.2em 0 1.6em;
+        font-size: 0.91em;
+        line-height: 1.45;
+      }
+      th,
+      td {
+        padding: 0.72em 0.6em 0.72em 0;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+        overflow-wrap: anywhere;
+      }
+      th {
+        font: var(--mono);
+        color: var(--accent);
+      }
+      td:first-child {
+        width: 24%;
+        font-weight: 700;
+      }
+      li {
+        padding-left: 0.32em;
+        margin: 0.65em 0;
+      }
+      ol,
+      ul {
+        padding-left: 1.3em;
+      }
+      li::marker {
+        color: var(--accent);
+        font: var(--mono);
+      }
+      figure {
+        margin: 1.6em 0;
+      }
+      svg {
+        width: 100%;
+        height: auto;
+        display: block;
+        background: #e9e9e3;
+      }
+      figcaption {
+        margin-top: 0.7em;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+      }
+      @media (max-width: 720px) {
+        section {
+          display: block;
+          padding: 1.6em 0;
+        }
+        section > span {
+          display: block;
+        }
+        body {
+          font-size: 16px;
+        }
+        nav {
+          gap: 8px 16px;
+        }
+        table {
+          font-size: 14px;
+        }
+        td:first-child {
+          width: 26%;
+        }
+        th {
+          font-size: 12px;
+        }
+        aside,
+        blockquote {
+          padding: 0.85em;
+        }
+      }
+      @page {
+        margin: 15mm;
+      }
+      @media print {
+        body {
+          font: 10pt/1.4 sans-serif;
+          color: black;
+          background: white;
+          padding: 0;
+        }
+        nav,
+        footer {
+          display: none;
+        }
+        section {
+          display: block;
+          padding: 12pt 0;
+        }
+        section > span {
+          display: block;
+          break-after: avoid;
+        }
+        h1 {
+          font-size: 32pt;
+        }
+        h2 {
+          font-size: 20pt;
+        }
+        h3 {
+          font-size: 14pt;
+        }
+        h1,
+        h2,
+        h3 {
+          break-after: avoid;
+        }
+        li,
+        tr,
+        figure,
+        aside,
+        blockquote {
+          break-inside: avoid;
+        }
+        svg {
+          max-height: 84mm;
+        }
+        a,
+        figcaption {
+          color: inherit;
+        }
+        blockquote {
+          font-size: 9pt;
+        }
+        p {
+          orphans: 3;
+          widows: 3;
+        }
+      }
+    </style>
+  </head>
+  <body id="top">
+    <header>
+      <a href="index.html"><b></b>PHC–01 / DEVICE</a
+      ><a href="https://github.com/pavel-d/phc">GitHub ↗</a>
+    </header>
+    <main>
+      <h1>Build your PHC–01.</h1>
+      <p class="lead">
+        A bench guide for one Rev C communicator. Start with the parts that set
+        the fit, order a populated board, then assemble the enclosure around it.
+      </p>
+      <div class="downloads">
+        <a href="../hardware/shopping-list.csv" download>Shopping list ↘</a>
+        <a href="../PHC-01.zip" download>Project archive ↘</a>
+        <a href="../mechanical/print.zip" download>Six prints ↘</a>
+        <a href="../mechanical/templates.svg" download>Cut patterns ↘</a>
+      </div>
+      <nav aria-label="Build steps">
+        <a href="#plan">01 Plan</a><a href="#buy">02 Buy</a
+        ><a href="#board">03 PCB</a><a href="#print">04 Print</a
+        ><a href="#fit">05 Fit</a><a href="#test">06 Test</a
+        ><a href="#wire">07 Wire</a><a href="#close">08 Close</a>
+      </nav>
+      <section id="plan">
+        <span>01 / PREPARE</span>
+        <div>
+          <h2>Before you spend money</h2>
+          <p>
+            <strong>Rev C is an unbuilt engineering prototype.</strong> This
+            build needs professional surface-mount assembly, a power test bench
+            and custom firmware. The website animation runs in the browser.
+            There is no flashable PHC image, Meshtastic port or tested bring-up
+            procedure in the archive.
+          </p>
+          <ol>
+            <li>
+              Download the project and extract it as one folder. Open
+              <strong>hardware/PHC.kicad_pro</strong> in KiCad 10. Compare the
+              <a href="../hardware/PHC.pdf">schematic</a>, board views and
+              <a href="../mechanical/PHC.step">STEP assembly</a> with supplier
+              drawings. All dimensions below are in millimetres unless stated.
+            </li>
+            <li>
+              Request drawings for the display, battery and screws first. Settle
+              the parts on hold in step 3. Make a print and try samples with an
+              inert battery dummy before committing to a board run.
+            </li>
+            <li>
+              Get written stack and assembly approval. Build one first article,
+              run the open-board tests, then buy or populate the balance. Keep a
+              record of the exact parts, print process, firmware and
+              measurements.
+            </li>
+          </ol>
+          <h3>Set up the bench</h3>
+          <p>
+            Use a grounded static-safe mat, magnification, fine tweezers, a
+            plastic spudger, calipers, pin gauges, a hand driver matching the
+            screw recess, a soft fixture, fine scissors or a plotter, a
+            temperature-controlled fine-tip iron, electronics solder and
+            compatible flux with fume extraction. Have a technician handle pack
+            termination.
+          </p>
+          <p>
+            For bring-up, arrange a multimeter, current-limited 5 V USB-C test
+            source with current readout, a source/sink single-cell battery
+            simulator, resistance box, oscilloscope with differential probe, 8 Ω
+            non-inductive dummy load, 3.3 V logic serial adapter, pogo fixture
+            and appropriate RF test equipment. Use a lab for tests you cannot
+            perform.
+          </p>
+        </div>
+      </section>
+      <section id="buy">
+        <span>02 / PURCHASE</span>
+        <div>
+          <h2>What goes in the case</h2>
+          <p>
+            Use the
+            <a href="../hardware/shopping-list.csv">one-unit list</a> for
+            quantities, supplier links and holds. It includes the 75 component
+            groups the assembler needs. Assign each row to yourself or the
+            assembler once. Add the assembler’s feeder losses, pack multiples
+            and spares separately. Stock changes, so recheck each candidate.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Connection</th>
+                <th>Order one of each unless marked</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>J5 · Display</td>
+                <td>
+                  Ask <a href="https://www.dwo.net.cn/">DWO</a> for DO0241VMST07
+                  with touch, 600 × 450, one-lane DSI and AXE630124 mating tail
+                  for AXE530127. Get the initialization sequence, touch revision
+                  and full flex drawing. Compare pin 1, open pin 2 and the 61.56
+                  × 44.72 cover with
+                  <a
+                    href="https://18746902.s21i.faimallusr.com/61/1/ABUIABA9GAAgjpqgswYo6Meq-Qc.pdf"
+                    >pages 6–9</a
+                  >.
+                </td>
+              </tr>
+              <tr>
+                <td>J4 · Speaker</td>
+                <td>
+                  Wired 8 Ω PUI Audio AS01208MS-SP12-WP-LW100-R, 12 × 5.5 × 3
+                  with 100 mm leads.
+                  <a href="https://www.lcsc.com/product-detail/C3311967.html"
+                    >LCSC C3311967</a
+                  >
+                  or
+                  <a
+                    href="https://www.digikey.com/en/products/detail/pui-audio-inc/AS01208MS-SP12-WP-LW100-R/11617722"
+                    >DigiKey</a
+                  >. Allow for the baffle and two seals below. MK1, the
+                  microphone, is already on the PCB order.
+                </td>
+              </tr>
+              <tr>
+                <td>J8 · Battery</td>
+                <td>
+                  One protected, three-wire lithium-polymer pack. Send the
+                  request below to
+                  <a
+                    href="https://www.lipolbattery.com/Cutom-LiPo-Cell-Design.html"
+                    >LiPol Battery</a
+                  >. No stock pack has been qualified.
+                </td>
+              </tr>
+              <tr>
+                <td>J9 · Haptics</td>
+                <td>
+                  <a
+                    href="https://www.precisionmicrodrives.com/products/32931431-4ed1-49ce-870b-5766169ee5c6/c08-005-8mm-coin-lra"
+                    >Precision Microdrives C08-005</a
+                  >, 8 mm linear resonant actuator (LRA) with leads. Confirm the
+                  supplied adhesive thickness.
+                </td>
+              </tr>
+              <tr>
+                <td>J1 · Wi-Fi / BLE</td>
+                <td>
+                  <a
+                    href="https://www.digikey.com/en/products/detail/molex/2069940100/9450924"
+                    >Molex 2069940100</a
+                  >
+                  dual band, 15.4 × 6.4.
+                </td>
+              </tr>
+              <tr>
+                <td>J2 · 868 MHz</td>
+                <td>
+                  <a
+                    href="https://www.digikey.com/en/products/detail/te-connectivity-linx/ANT-8-9-FPC-UFL-100/13245470"
+                    >Linx ANT-8/9-FPC-UFL-100</a
+                  >, 39 × 15. Check your region before choosing this radio
+                  build.
+                </td>
+              </tr>
+              <tr>
+                <td>J3 · GNSS</td>
+                <td>
+                  <a
+                    href="https://www.digikey.com/en/products/detail/taoglas-limited/FXP050-07-0100C/21777745"
+                    >Taoglas FXP050.07.0100C</a
+                  >, passive L1 satellite positioning antenna, 53 × 18.
+                </td>
+              </tr>
+              <tr>
+                <td>Fasteners</td>
+                <td>
+                  Four black low-head Ø1.6 × 10 thread-forming screws for
+                  plastic. Request at least two extra for testing. Send the
+                  dimensions in step 4 to a
+                  <a
+                    href="https://www.ejot.com/Industrial-Fasteners-Division/Products/DELTA-PT%C2%AE/p/VBT_DELTA_PT"
+                    >specialist screw supplier</a
+                  >. Require a drawing before purchase.
+                </td>
+              </tr>
+              <tr>
+                <td>External</td>
+                <td>
+                  One USB-C data cable with a slim plug, a compatible regulated
+                  5 V source and optionally a 3.3 V microSDHC card for J6. No
+                  external antenna, keyboard or port caps are needed.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <h3>Battery quote request</h3>
+          <blockquote>
+            Please quote a protected rechargeable 1S LiPo, 3.7 V nominal, 4.20 V
+            full, target 500–700 mAh. The installed allocation is 34 × 37 × 4
+            including protection board, folds, insulation, tolerance and
+            specified expansion. Provide maximum dimensions over life, lead exit
+            drawing and support requirements. Supply insulated factory leads for
+            pack positive, negative and a 10 kΩ at 25 °C thermistor to negative.
+            Provide the resistance curve for comparison to 103AT-2, permitted
+            temperatures, charge rating ≥300 mA, continuous and pulse discharge
+            ratings, short-circuit, overcurrent, overcharge and overdischarge
+            protection specifications, plus transport documentation. Please
+            confirm sample quantity and lead time.
+          </blockquote>
+          <p>
+            Send the STEP and a measured lead path to J8 with the request.
+            Confirm wire gauge and discharge limits after measuring peak load. A
+            nominal 4 mm pouch leaves no allowance at its maximum thickness.
+            Choose a smaller capacity or revise the tray if the complete
+            protected pack cannot fit safely. Reject two-wire packs and packs
+            requiring a different final voltage.
+          </p>
+        </div>
+      </section>
+      <section id="board">
+        <span>03 / FABRICATION</span>
+        <div>
+          <h2>Order the board</h2>
+          <p>
+            Request a manual engineering review from
+            <a href="https://jlcpcb.com/6-layer-pcb/">JLCPCB</a> or another
+            controlled-impedance, via-in-pad shop. Quote a single design,
+            two-sided assembly, one inspected first article and the shop’s
+            minimum panel quantity. Use
+            <a href="../hardware/PHC-fab-review.zip" download
+              >the 16-file fabrication ZIP</a
+            >
+            for the quote. Check all six layers, both masks, legends, pastes,
+            profile and both drill files in their viewer. Keep the job file with
+            the plots.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Order field</th>
+                <th>Rev C target</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Size</td>
+                <td>
+                  <strong>74.80 wide × 48.80 high × 1.00 thick</strong>, corners
+                  R2.65. Route on the outline centreline. A 74.85 × 48.85 plot
+                  extent includes the stroke. Keep 1:1 scale. The case is 78 ×
+                  52 × 14.
+                </td>
+              </tr>
+              <tr>
+                <td>Laminate</td>
+                <td>
+                  Rigid FR-4, six layers. Design dielectric constant 4.2, loss
+                  tangent 0.02. The 1.00 stack excludes solder mask. Ask for
+                  actual finished thickness tolerance including plating and
+                  mask, then trial the boss fit.
+                </td>
+              </tr>
+              <tr>
+                <td>Finish</td>
+                <td>
+                  Lead-free ENIG (electroless nickel, immersion gold), green
+                  solder mask on both sides, 0.010 nominal each, white legend.
+                  Keep exposed contacts and acoustic holes clear. Place any
+                  factory codes on panel rails.
+                </td>
+              </tr>
+              <tr>
+                <td>Rules</td>
+                <td>
+                  0.10 minimum track and gap. 686 plated through vias with Ø0.35
+                  lands and Ø0.15 drill. Request resin fill, planarization and
+                  copper cap, IPC-4761 Type VII including in-pad locations.
+                  Reject a tent-only substitution.
+                  <a
+                    href="https://jlcpcb.com/help/article/via-in-pad-pofv-guide"
+                    >Via process</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>Drill check</td>
+                <td>
+                  Four plated slots with 0.60 tool. Unplated holes comprise 1 ×
+                  Ø0.50 microphone, 2 × Ø0.65 and 4 × Ø4.20 boss clearances. Ask
+                  the shop to confirm finished diameters and tolerances.
+                </td>
+              </tr>
+              <tr>
+                <td>Verification</td>
+                <td>
+                  100% electrical test, optical inspection and X-ray of hidden
+                  joints. Agree panel rails, fiducials, test coupons and
+                  depanelization. Review any copper or drill edits in KiCad
+                  before approval.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <h3>Stack from rear to screen</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Copper / function</th>
+                <th>Dielectric below</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1 · F.Cu</td>
+                <td>35 µm · radio, signals, local power</td>
+                <td>0.083 prepreg</td>
+              </tr>
+              <tr>
+                <td>2 · In1</td>
+                <td>18 µm · ground</td>
+                <td>0.185 core</td>
+              </tr>
+              <tr>
+                <td>3 · In2</td>
+                <td>18 µm · routing and processor supply</td>
+                <td>0.322 prepreg</td>
+              </tr>
+              <tr>
+                <td>4 · In3</td>
+                <td>18 µm · 3.3 V and routing</td>
+                <td>0.185 core</td>
+              </tr>
+              <tr>
+                <td>5 · In4</td>
+                <td>18 µm · ground</td>
+                <td>0.083 prepreg</td>
+              </tr>
+              <tr>
+                <td>6 · B.Cu</td>
+                <td>35 µm · display side</td>
+                <td>Bottom mask</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            Request a field-solved stack and time-domain reflectometry coupon
+            report for 50 Ω single-ended radio lines, 90 Ω differential USB and
+            100 Ω differential display lanes. The 0.13 outer RF width is a
+            starting point. Check skew, reference planes and via transitions
+            against
+            <a href="https://github.com/pavel-d/phc/blob/main/hardware/RF.md"
+              >the routing notes</a
+            >. In particular, USB legs change layers differently. If the vendor
+            changes dielectrics or cannot meet targets, resolve the routing and
+            regenerate the outputs before ordering.
+          </p>
+          <h3>What to send the assembler</h3>
+          <ol>
+            <li>
+              Default U15 is the 256 MiB Winbond part. Filter the
+              <a href="../hardware/bom.csv">PCB bill of materials</a> to
+              <strong>Place</strong>. Match references to
+              <a href="../hardware/sourcing.csv">manufacturer part numbers</a>
+              and send <a href="../hardware/assembly.csv">assembly.csv</a> as
+              the position file. For 1 GiB use both
+              <strong>bom-1GB.csv</strong> and
+              <strong>assembly-1GB.csv</strong> in hardware instead, replacing
+              the U15 purchase with XT26G08DWSIGA only after verifying
+              exposed-pad grounding, fit and firmware geometry.
+            </li>
+            <li>
+              Expect 198 placements, 195 top and 3 bottom (J5, SW4 and D1). C95
+              stays empty. J4, J8, J9 and TP1–17 are bare copper. The raw
+              placements export includes those pads. Confirm the virtual
+              enclosure origin, negative placement Y, units, rotation and bottom
+              mirroring on both assembly previews. Check pin 1 and polarity
+              against each drawing.
+            </li>
+            <li>
+              Have the assembler review both paste plots with a 0.10 stainless
+              stencil per face as a starting point. Agree thermal pad apertures,
+              lead-free paste profile and component moisture handling. Keep the
+              microphone port free of paste, flux and wash fluid. Inspect the
+              P4, radio parts, GNSS, display socket, USB tabs and exposed pads
+              under magnification or X-ray as appropriate.
+            </li>
+          </ol>
+          <aside>
+            <strong>Hold the purchase order.</strong> Resolve L7 first. Its
+            candidate has a 3.3 A thermal rating and 4.5 A typical saturation
+            against a 4 A design label. Check peak and RMS currents and lands.
+            Recheck U4 and U12 stock and the distributor rows for U1, U5, U6 and
+            U7. Require P4NRW32X v3.x and confirm the MIA-M10Q-01B-01 suffix.
+            Check capacitor bias, tolerance, crystal loading and RF matching
+            values before permitting substitutions.
+          </aside>
+        </div>
+      </section>
+      <section id="print">
+        <span>04 / PRINT</span>
+        <div>
+          <h2>Six parts, four screws</h2>
+          <p>
+            Unzip the <a href="../mechanical/print.zip">print set</a>. Order one
+            of each as solid parts at 100%, millimetres. Print extra small keys.
+            The figures below are bounding boxes in the supplied orientation.
+            Disable automatic scaling, hollowing and mesh smoothing.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>File</th>
+                <th>Size in mm</th>
+                <th>Material and layer target</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>bezel.stl</td>
+                <td>78 × 52 × 4.45</td>
+                <td>Dyed charcoal PA12, Multi Jet Fusion (MJF) 80 µm</td>
+              </tr>
+              <tr>
+                <td>tray.stl</td>
+                <td>78 × 52 × 9.75</td>
+                <td>Same matte PA12, MJF 80 µm</td>
+              </tr>
+              <tr>
+                <td>action.stl</td>
+                <td>6.9 × 10.5 × 3.07</td>
+                <td>Clear tough resin, stereolithography (SLA) 25–50 µm</td>
+              </tr>
+              <tr>
+                <td>plus.stl</td>
+                <td>1.575 × 7.3 × 3.05</td>
+                <td>Opaque graphite tough SLA resin, 25–50 µm</td>
+              </tr>
+              <tr>
+                <td>minus.stl</td>
+                <td>1.575 × 7.3 × 3.05</td>
+                <td>Same opaque tough resin, 25–50 µm</td>
+              </tr>
+              <tr>
+                <td>sleep.stl</td>
+                <td>7.3 × 0.95 × 3.05</td>
+                <td>Same opaque tough resin, 25–50 µm</td>
+              </tr>
+            </tbody>
+          </table>
+          <ol>
+            <li>
+              Ask the <a href="https://jlc3dp.com/">print shop</a> to review the
+              0.40 residual lens lip, pilot holes and 0.43 key flanges.
+              <a href="https://jlc3dp.com/help/article/pa12-hp-nylon"
+                >Standard PA12 limits</a
+              >
+              can exceed the available allowance. Request a sample. If the lip
+              is declined, use a dimensionally stable tough engineering resin
+              for both shells at 50 µm and re-test screw retention.
+            </li>
+            <li>
+              The shell files start exterior down. Powder-bed prints need no
+              support structures. Specify a light bead finish away from fit
+              surfaces and remove all trapped powder. For resin tilt about
+              20–35°, support nonfunctional faces and keep witness marks off
+              seats, plungers and rails. Use the resin maker’s exposure, washing
+              and full post-cure settings. Inspect cured dimensions before
+              sanding.
+            </li>
+            <li>
+              Lightly frost the outside of the clear action cap with 800–1000
+              grit. Leave the stem and sliding faces untouched. D1 supplies the
+              RGB colour. Deburr openings by hand and clear all vent slots,
+              seven probe bores and four pilots. Keep abrasive dust out of the
+              electronics.
+            </li>
+          </ol>
+          <h3>Fastener sample test</h3>
+          <p>
+            Specify nominal M1.6 × 10 mm thread-forming geometry for plastic,
+            measured under a flat bearing head, head Ø3.05 maximum × 1.08 high
+            maximum. The bezel has Ø3.45 × 1.25 recesses and Ø1.90 through
+            holes. There are no inserts or nuts. A standard machine thread will
+            not form the intended joint.
+          </p>
+          <p>
+            Print a spare tray or a matching boss coupon in the same lot. Check
+            Ø1.30 blind pilots, 7.65 deep. Nominal tip clearance is 0.70.
+            Confirm no bottoming, whitening, splitting or stripping and
+            establish hand-driver torque on the coupon with the screw supplier.
+            Change the pilot design if necessary before using a finished shell.
+          </p>
+        </div>
+      </section>
+      <section id="fit">
+        <span>05 / DRY FIT</span>
+        <div>
+          <h2>Lay out the rear tray</h2>
+          <p>
+            Lay the open tray flat, grille at upper right, USB opening on the
+            right and sleep key at the top. All centres here use the lower-left
+            outside corner, X right, Y up. Use a rigid 34 × 37 × 4 dummy in
+            place of a cell. Leave adhesive liners on until you approve the fit.
+          </p>
+          <figure>
+            <svg
+              viewBox="-4 -4 86 60"
+              role="img"
+              aria-label="Tray viewed through the screen with the battery in the middle, speaker above the haptic actuator on the right, Wi-Fi below and GNSS and 868 MHz antennas behind the battery"
+            >
+              <rect width="78" height="52" rx="4.25" fill="#343937" />
+              <rect
+                x="1.2"
+                y="1.2"
+                width="75.6"
+                height="49.6"
+                rx="3.05"
+                fill="#1c211f"
+              />
+              <g fill="#79827b" stroke="#101210" stroke-width="1">
+                <circle cx="4.25" cy="4.25" r="2" />
+                <circle cx="73.75" cy="4.25" r="2" />
+                <circle cx="4.25" cy="47.75" r="2" />
+                <circle cx="73.75" cy="47.75" r="2" />
+              </g>
+              <g fill="#ce9255">
+                <rect x="7.1" y="5" width="53" height="18" rx=".7" />
+                <rect x="8.5" y="32" width="39" height="15" rx=".7" />
+                <rect x="61.8" y="31.3" width="6.4" height="15.4" rx=".5" />
+              </g>
+              <rect
+                x="18.5"
+                y="8.5"
+                width="34"
+                height="37"
+                rx="1.6"
+                fill="#e7e9e5"
+                fill-opacity=".88"
+                stroke="#fff"
+                stroke-width=".18"
+              />
+              <rect
+                x="60.35"
+                y="6.9"
+                width="12.5"
+                height="8.2"
+                rx="1"
+                fill="#b6b6a7"
+              />
+              <rect
+                x="60.6"
+                y="8.25"
+                width="12"
+                height="5.5"
+                rx=".45"
+                fill="#343937"
+              />
+              <circle
+                cx="65.5"
+                cy="25.6"
+                r="4.5"
+                fill="#b6b6a7"
+                stroke="#6d746d"
+                stroke-width="1"
+              />
+              <g
+                text-anchor="middle"
+                font-family="monospace"
+                font-size="2.5"
+                fill="#151715"
+              >
+                <text x="35.5" y="15">J3 · GNSS</text>
+                <text x="35.5" y="27" font-weight="bold">J8 · BATTERY</text>
+                <text x="29" y="40">J2 · 868</text>
+                <text x="65.5" y="26.5">J9</text>
+                <text fill="white" x="66.6" y="12">J4</text>
+                <text transform="translate(64 39) rotate(-90)">J1</text>
+              </g>
+            </svg>
+            <figcaption>
+              Open tray / seen through the display. The two amber antenna strips
+              on the left pass beneath the pack. Leads omitted.
+            </figcaption>
+          </figure>
+          <ol>
+            <li>
+              Insert plus at left Y36, minus at Y16 and sleep at top X28 from
+              inside. Wide lips stay in the tray. Check free travel against SW1,
+              SW2 and SW3. Temporarily retain the keys with low-tack tape
+              outside.
+            </li>
+            <li>
+              Trial J1 vertically at (65, 13), J2 horizontally at (28, 12.5), J3
+              horizontally at (33.6, 38). Keep J3 clear of the row of rear
+              access holes. Mock up each U.FL coax route to the board with
+              thread. Order factory-terminated shorter leads if stock 100 mm
+              lengths bunch up. Check minimum bend radii, connector height,
+              pigtail exits and strain relief. Avoid coils over antennas.
+            </li>
+            <li>
+              Place the speaker at (66.60, 41) facing out through the rear
+              grille, leads toward J4. Seat the LRA at (65.5, 26.4) in the
+              broken ring, leads through its opening toward J9. Centre the dummy
+              at (35.5, 25) on the padded rail. Check attachment and support
+              with the pack maker. The CAD collision check covers rigid bodies
+              only.
+            </li>
+            <li>
+              Place the unpowered board with F.Cu toward the tray. Its four
+              clearance holes locate over the bosses. Confirm J7 and J6 access
+              with a real plug and card. Seat the lens in the bezel from behind,
+              flex on the left. Check J5 reach, alignment, key travel and the
+              microphone passage before closing without screws. The joint must
+              meet without force. Resolve every pinch, pressure mark and
+              obstruction.
+            </li>
+          </ol>
+          <h3>Cut the mounting parts</h3>
+          <p>
+            Download the
+            <a href="../mechanical/templates.svg" download>1:1 cut sheet</a>.
+            Print at actual size, disable fit-to-page and check both 50 mm
+            rulers with calipers. Cut on the line centres or send the profiles
+            to a die cutter. Order sample material first and check bond strength
+            on the finished surfaces. Thicknesses below are installed targets,
+            excluding liners.
+          </p>
+          <ul>
+            <li>
+              <strong>01 · Lens.</strong> 0.10 double-sided film such as
+              <a href="https://www.tesa.com/en-us/industry/tesa-61365.html"
+                >tesa 61365</a
+              >. The 0.80 straight strips centre on the 1.10 land. Keep the
+              inner opening clear.
+            </li>
+            <li>
+              <strong>02–04 · Speaker.</strong> From the tray outward into the
+              cavity, use a 0.10 adhesive frame, a 0.15 insulating PET baffle
+              and a 0.20 compliant adhesive seal. Align their centres. The
+              baffle bridges the taller grille. Its 10.2 × 3.7 aperture must
+              clear the entire
+              <a
+                href="https://datasheet.lcsc.com/datasheet/pdf/e9f92f74a7682a8bb81a8f778c07cc74.pdf?productCode=C3311967"
+                >speaker opening</a
+              >. Check against light and reject adhesive intrusion or diaphragm
+              contact.
+            </li>
+            <li>
+              <strong>05–06 · Retention.</strong> Use a supplier-approved 28 × 4
+              × 0.20 insulating strip on the battery rail and a Ø7.5 × 0.15 disc
+              in the actuator ring. Include any factory adhesive in the total
+              thickness. Stop if the pack can rock or the rail concentrates
+              pressure.
+            </li>
+            <li>
+              <strong>MK1 · Cut to fit.</strong> Measure the gap from the
+              display side of the PCB to the inside of the bezel at (69, 45.71),
+              nominal 3.50. Cut a nonconductive closed-cell foam tube to the
+              material supplier’s compression allowance. Align a clear bore with
+              the Ø0.50 PCB port and Ø0.95 bezel hole. Verify clearance to the
+              glass edge and screw post. No tape across the sound path.
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section id="test">
+        <span>06 / FIRST POWER</span>
+        <div>
+          <h2>Test with the cell disconnected</h2>
+          <ol>
+            <li>
+              Inspect the assembly reports and board under magnification. Check
+              orientation, missing parts, solder bridges and blocked holes. With
+              all sources removed, check VBUS, BAT, SYS, 3V3 and the processor
+              rail for shorts to ground and each other. Investigate unexpected
+              readings before powering.
+            </li>
+            <li>
+              Keep radio transmitters and the amplifier disabled. Connect the
+              current-limited 5 V test source through J7 with the real cell
+              absent. Use TP5 for ground. Check input current, SYS and 3.3 V at
+              TP16. Confirm the processor supply around L1 against the U1
+              revision and enable state. Check startup, rail ripple and heating.
+              Disconnect immediately on current limiting, rail collapse or
+              unexplained heat.
+            </li>
+            <li>
+              Power down between fixture changes. Use a source/sink battery
+              simulator at J8 with a thermistor emulator. Verify battery-only
+              operation, USB insertion and removal, current sharing, charge
+              termination at 4.2 V, timeout and hot/cold charge inhibition
+              against the
+              <a href="https://www.ti.com/lit/ds/symlink/bq24074.pdf"
+                >BQ24074 data sheet</a
+              >. USB500 gives a nominal 500 mA shared input budget. R37 at 3.57
+              kΩ targets about 249 mA charge current. Check TP17 charge status,
+              U14 MAX17048 readings and measured peak demand. Confirm the USB
+              source permits that current.
+            </li>
+            <li>
+              Use the <a href="../README.md">firmware and fixture map</a> to
+              prepare board-specific diagnostics. With 3.3 V logic, cross serial
+              TX/RX and share ground. Avoid powering through the adapter. TP1–5
+              are P4 boot, TX, RX, enable and ground. TP6–9 are C5 TX, RX,
+              enable and boot. Confirm boot modes against the chip revisions.
+              Check PSRAM, NOR, NAND identity and write/read, microSD and the C5
+              link before closing.
+            </li>
+            <li>
+              With screens and leads connected only while unpowered, test
+              display sequencing, touch corners, RGB, all four keys and sensors.
+              Configure U13 for an LRA and calibrate it using the
+              <a
+                href="https://www.precisionmicrodrives.com/datasheets/C08-005%20-%20datasheet-004.pdf"
+                >C08-005 ratings</a
+              >. Confirm a clear recording through MK1.
+            </li>
+          </ol>
+          <aside>
+            <strong>Protect the speaker.</strong> Start muted. Test U8 into the
+            8 Ω dummy load with a differential probe and audio-band filtering.
+            The
+            <a
+              href="https://datasheet.lcsc.com/datasheet/pdf/e9f92f74a7682a8bb81a8f778c07cc74.pdf?productCode=C3311967"
+              >PUI rating</a
+            >
+            is 0.10 W free air. The higher 0.30 W figure requires a 2 cm³
+            enclosure. Set a conservative firmware ceiling of 0.80 V RMS
+            differential or less (0.08 W into 8 Ω) and verify it under
+            worst-case signals before fitting the speaker. Neither output can
+            take a grounded scope clip.
+          </aside>
+        </div>
+      </section>
+      <section id="wire">
+        <span>07 / ASSEMBLE</span>
+        <div>
+          <h2>Wire the board</h2>
+          <p>
+            Remove USB and the simulator. Start with a loose board and insulated
+            leads. Put the populated <strong>F.Cu face up</strong>, USB-C on the
+            right and the seven TP10–16 contacts along the bottom. The drawing
+            shows local pad order in this orientation. The J numbers identify
+            solder pads, so no plug housings go on J4, J8 or J9.
+          </p>
+          <figure>
+            <svg
+              viewBox="0 0 380 116"
+              role="img"
+              aria-label="Component side. Speaker and motor negative above positive. Battery from left to right is BAT, NTC, ground."
+            >
+              <rect
+                x="5"
+                y="5"
+                width="370"
+                height="106"
+                fill="#123e32"
+                rx="5"
+              />
+              <g
+                fill="#f8f8f4"
+                font-family="monospace"
+                font-size="11"
+                text-anchor="middle"
+              >
+                <text x="60" y="27">J4 / AUDIO</text>
+                <text x="190" y="27">J8 / BATTERY</text>
+                <text x="316" y="27">J9 / LRA</text>
+                <text x="71" y="55">SPK_N</text>
+                <text x="71" y="88">SPK_P</text>
+                <text x="146" y="91">BAT+</text>
+                <text x="190" y="91">NTC</text>
+                <text x="234" y="91">GND</text>
+                <text x="334" y="55">OUT−</text>
+                <text x="334" y="88">OUT+</text>
+              </g>
+              <g fill="#e8bd73">
+                <circle cx="31" cy="51" r="11" />
+                <circle cx="31" cy="84" r="11" />
+                <circle cx="146" cy="58" r="11" />
+                <circle cx="190" cy="58" r="11" />
+                <circle cx="234" cy="58" r="11" />
+                <circle cx="292" cy="51" r="11" />
+                <circle cx="292" cy="84" r="11" />
+              </g>
+              <g font-family="monospace" font-size="12" text-anchor="middle">
+                <text x="31" y="55">2</text>
+                <text x="31" y="88">1</text>
+                <text x="146" y="62">1</text>
+                <text x="190" y="62">2</text>
+                <text x="234" y="62">3</text>
+                <text x="292" y="55">2</text>
+                <text x="292" y="88">1</text>
+              </g>
+            </svg>
+            <figcaption>
+              Pad order only / inspect the board against the schematic before
+              termination.
+            </figcaption>
+          </figure>
+          <ol>
+            <li>
+              Mark service length with the board held above the open tray. Keep
+              enough slack to lift it without pulling a joint. Trim only loose
+              speaker and motor tails as needed. Tin sparingly. Solder speaker
+              positive to J4.1 (SPK_P), negative to J4.2 (SPK_N). Wire the
+              actuator to J9.1 (HAPTIC_P) and J9.2 (HAPTIC_N) per its lead
+              drawing. Neither pair shares a ground. Inspect, test continuity
+              and restrain the insulated sections.
+            </li>
+            <li>
+              Clean the empty tray using the adhesive supplier’s approved
+              process. Fit the three side keys. Apply the three antenna flexes
+              in the trial positions. Press on the backing, keeping the feed
+              transitions free. Apply speaker layers 02, 03, 04, then the
+              speaker. Press only its rigid rim. Bond the motor with 06 and
+              guide the wires through the ring gap. Use thin insulating tape to
+              secure loose runs clear of posts, switch plungers, ports and sharp
+              edges.
+            </li>
+            <li>
+              Support the board at each socket. Align each U.FL plug squarely
+              over its assigned J1–J3 receptacle and press straight down on the
+              metal cap. Use a proper extraction tool if removal is needed.
+              Avoid pulling coax. Recheck lead clearances and run the simulator
+              tests again before installing a real battery.
+            </li>
+            <li>
+              In a separate face-down bezel, insert the frosted cap from inside,
+              flange captive, stem toward SW4. Temporarily tape it outside.
+              Apply frame 01, align the cover at (37.58, 26) and seat by the
+              edges on its black border. Centre the glass. The active pixels sit
+              0.45 toward the flex. Follow adhesive dwell times. Fit the MK1
+              acoustic tube.
+            </li>
+            <li>
+              Disconnect all bench power. Mate the display flex squarely to J5
+              while supporting the board. Confirm the panel stays connected
+              through the final assembly motion. Avoid a crease across the
+              chip-on-film. Keep battery isolation until all connectors are
+              seated.
+            </li>
+            <li>
+              After the electrical and pack checks pass, have the battery
+              assembler terminate the protected, factory-wired pack to J8 using
+              their insulated procedure. Pin 1 is positive, 2 is the temperature
+              sensor and 3 is pack negative. Verify polarity and thermistor
+              against the pack documentation independently of colour. Apply
+              strip 05 only with supplier approval.
+            </li>
+          </ol>
+          <aside>
+            <strong>Once J8 is connected the board is live.</strong> The sleep
+            key does not isolate it. Keep metal tools away, never solder pouch
+            tabs, bypass protection or replace the thermistor with a fixed
+            resistor. Never fold, squeeze or pierce the pack. Stop on swelling,
+            damage, odour or unexpected heat. For rework, have the pack isolated
+            first. See
+            <a
+              href="https://learn.adafruit.com/li-ion-and-lipoly-batteries/protection-circuitry"
+              >cell protection</a
+            >
+            and
+            <a
+              href="https://www.london-fire.gov.uk/safety/the-home/electrical-items/batteries-and-chargers/"
+              >charging safety</a
+            >.
+          </aside>
+        </div>
+      </section>
+      <section id="close">
+        <span>08 / FINISH</span>
+        <div>
+          <h2>Close and check</h2>
+          <ol>
+            <li>
+              Secure the pack on its approved support, then lower the PCB over
+              the four pilots, populated side down, J5 toward the glass.
+            </li>
+            <li>
+              Lower the bezel, guiding the flex and checking the microphone
+              tube, RGB key, leads and screw posts. Remove temporary key tape.
+              Check that the seam closes by hand. If it springs open, stop and
+              inspect. Never use screws to draw it shut.
+            </li>
+            <li>
+              Start all four Ø1.6 × 10 screws from the face. Use the tested
+              driver and tighten gradually in diagonal pairs to the coupon
+              limit. Check the glass for pressure marks and all keys for
+              rebound. Confirm card insertion and ejection, USB seating, rear
+              probe access and an unobstructed grille.
+            </li>
+            <li>
+              Check startup and sleep, then supervise the first charge on a
+              noncombustible surface away from flammables. Monitor cell
+              temperature, current, voltage, termination and fuel gauge.
+              Disconnect on abnormal readings. Do not leave charging unattended.
+            </li>
+            <li>
+              Test recording and limited-level playback, rattles, haptics,
+              touch, storage, motion and compass calibration. Verify GNSS fix,
+              raw observations and pulse timing outdoors. Have the RF lab check
+              the assembled antennas, return loss, sensitivity, coexistence and
+              emissions with the actual pack and hand loading. Keep transmitters
+              disabled until suitable loads, regional limits and lawful test
+              conditions are confirmed.
+            </li>
+          </ol>
+          <p>
+            Record the measured clearances, firmware version, charging results
+            and RF changes against the board serial number. Any mechanical,
+            stack or component substitution needs its affected checks repeated.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="index.html">← PHC–01</a
+      ><a href="../hardware/shopping-list.csv">One-unit shopping list ↘</a
+      ><a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>

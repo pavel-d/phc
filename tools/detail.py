@@ -156,7 +156,21 @@ for ref, end, color in [
     ).apply_translation([p.x, p.y, 5.74])
     put("wire_plug" + ref, plug, "efc279")
     cable(ref, [(p.x, p.y, 5.6)] + end, 0.39, color)
-for i, col in [(0, "ac4031"), (1, "222526")]:
+for i, col in enumerate(("b13428", "edb139", "28292b")):
+    x = 53 + 2 * i
+    cable(
+        "pack" + str(i),
+        [
+            (x, 30, 8.25),
+            (x, 29, 6.9),
+            (x - 0.4, 28 - i, 4.65),
+            (52.5, 27 - i, 4.25),
+            (52.1, 27 - i, 4.25),
+        ],
+        0.25,
+        col,
+    )
+for i, col in [(0, "222526"), (1, "ac4031")]:
     cable(
         "motor" + str(i),
         [
@@ -175,7 +189,7 @@ for i, col in [(0, "ac4031"), (1, "222526")]:
             (45, 39.3 + 1.3 * i, 7.24),
             (49, 39.7 + 0.65 * i, 7),
             (57, 40 + 0.55 * i, 5.8),
-            (61, 40 + 0.55 * i, 3),
+            (60.7, 40 + 0.55 * i, 4.3),
         ],
         0.16,
         col,

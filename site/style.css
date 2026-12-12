@@ -503,6 +503,11 @@ em {
   justify-content: space-between;
   align-items: center;
 }
+.assembly-guide {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
 #viewport {
   position: relative;
   border-radius: 4px;
@@ -514,6 +519,39 @@ em {
   display: block;
   width: 100%;
   height: clamp(420px, 45vw, 640px);
+}
+.callout {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font:
+    12px Plex,
+    monospace;
+  color: white;
+  background: #171a18;
+  box-shadow: 0 1px 5px #0003;
+  border-left: 3px solid var(--signal);
+  padding: 4px 7px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.callout::before {
+  content: "";
+  position: absolute;
+  width: 1px;
+  background: var(--signal);
+  height: 22px;
+  bottom: 100%;
+  left: 50%;
+}
+.callout.above::before {
+  bottom: auto;
+  top: 100%;
+}
+@media (max-width: 480px) {
+  .callout {
+    font-size: 10px;
+    padding: 3px 4px;
+  }
 }
 #fallback {
   position: absolute;

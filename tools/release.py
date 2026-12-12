@@ -102,6 +102,55 @@ def group_parts():
     print(len(refs), "references,", len(placed), "mounted components")
 
 
+def shopping_list():
+    extras = rows(mechanical / "accessories.csv")
+    require(
+        Counter(p["Interface"] for p in extras if p["Group"] == "Accessory")
+        == Counter("J1 J2 J3 J4 J5 J8 J9".split()),
+        "Off-board interface mismatch",
+    )
+    require(
+        {p["Interface"] for p in extras if p["Group"] == "Print"}
+        == {p.name for p in mechanical.glob("*.stl")},
+        "Print list mismatch",
+    )
+    lines = []
+    for p in extras:
+        require(int(p["Qty"]) > 0 and p["Source"].startswith("https://"), p["Item"])
+        lines.append(
+            [
+                p["Group"],
+                p["Qty"],
+                p["Interface"],
+                p["Item"],
+                p["Target"],
+                p["Status"],
+                p["Source"],
+                "",
+                p["Qualification"],
+            ]
+        )
+    for p in rows(hardware / "sourcing.csv"):
+        lines.append(
+            [
+                "PCB",
+                p["Qty"],
+                p["References"],
+                p["Value"] + " / " + p["Footprint"],
+                p["Manufacturer"] + " " + p["Candidate_MPN"],
+                p["Status"],
+                p["Source"],
+                p["Alternate"],
+                p["Review"],
+            ]
+        )
+    write(
+        hardware / "shopping-list.csv",
+        "Group Qty Reference Item Specification Status Source Alternate Review",
+        lines,
+    )
+
+
 def storage_variants():
     standard, larger = rows(hardware / "storage.csv")
     for option in (standard, larger):
@@ -243,6 +292,14 @@ def verify():
         len(report) == 6 and all(item["watertight"] for item in report.values()),
         "Print meshes",
     )
+    require(
+        fit.get("max_body_mm")
+        == {"speaker": [12.1, 5.6, 3.1], "LRA": [8.1, 8.1, 3.45]},
+        "Recheck accessory fit",
+    )
+    with ZipFile(hardware / "PHC-fab-review.zip", "w", ZIP_DEFLATED) as out:
+        for path in sorted((hardware / "engineering-sample").glob("PHC-*")):
+            out.write(path, path.name)
     with ZipFile(mechanical / "print.zip", "w", ZIP_DEFLATED) as out:
         for name in sorted(report):
             filename = name + ".stl"
@@ -304,6 +361,7 @@ def package():
 if __name__ == "__main__":
     verify()
     group_parts()
+    shopping_list()
     storage_variants()
     routing()
     package()

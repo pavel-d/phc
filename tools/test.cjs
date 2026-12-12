@@ -138,6 +138,17 @@ async function test() {
     else if (dest !== "../PHC-01.zip" || fs.existsSync("PHC-01.zip"))
       assert(fs.existsSync("site/" + dest), dest);
   }
+  assert(find('#files a[href="build.html"]'));
+  const guide = new JSDOM(read("site/build.html")).window.document;
+  assert.equal(guide.querySelectorAll("main section").length, 8);
+  for (const link of guide.querySelectorAll("a[href]")) {
+    const href = link.getAttribute("href");
+    if (href.startsWith("https://")) continue;
+    if (href.startsWith("#")) assert(guide.querySelector(href), href);
+    else if (href !== "../PHC-01.zip" || fs.existsSync("PHC-01.zip"))
+      assert(fs.existsSync("site/" + href), href);
+  }
+  guide.defaultView.close();
   await d.fonts.ready;
   w.close();
   console.log(
@@ -160,7 +171,7 @@ async function test() {
     count++;
     assert(o.geometry.attributes.color);
     assert(
-      /^(pcb|battery|tray|bezel|glass|screws|cap|wire)_/.test(o.name),
+      /^(pcb|battery|tray|bezel|glass|screws|cap|wire|mount)_/.test(o.name),
       o.name,
     );
   });
@@ -181,7 +192,7 @@ async function test() {
     "bezel_bezel",
   ])
     assert(scene.getObjectByName(name));
-  assert.equal(count, 251);
+  assert.equal(count, 260);
   assert.equal(scene.getObjectByName("PHC").scale.x, 0.001);
   // Sample both sides of each inner lip on the actual GLB, in CAD millimetres.
   const { Raycaster, Vector3 } = await import("three");
@@ -222,6 +233,15 @@ async function test() {
     cap_minus: [0.4125, 16, 7.475],
     cap_sleep: [28, 51.275, 7.475],
     pcb_carrier: [39, 26, 8.95],
+    battery_cell: [35.5, 25, 4.35],
+    battery_speaker: [66.6, 41, 3.15],
+    tray_LRA: [65.5, 26.4, 3],
+    mount_grilleTape: [66.6, 41, 1.25],
+    mount_baffle: [66.6, 41, 1.375],
+    mount_speakerSeal: [66.6, 41, 1.55],
+    mount_cellTape: [35.5, 25, 2.25],
+    mount_motorTape: [65.5, 26.4, 1.275],
+    mount_lensTape: [37.58, 26, 12.9],
   };
   for (const [name, center] of Object.entries(installed)) {
     const geometry = scene.getObjectByName(name).geometry;
