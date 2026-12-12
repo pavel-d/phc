@@ -49,11 +49,21 @@ async function show() {
   texture.colorSpace = T.SRGBColorSpace;
   texture.flipY = false;
   const display = cad.getObjectByName("glass_active");
-  const panel = display.material;
-  panel.emissiveMap = texture;
-  panel.envMapIntensity = 0.15;
-  panel.roughness = 0.18;
-  panel.needsUpdate = true;
+  // The same anti-reflective cover spans the matrix and its black mask.
+  for (const surface of [display, cad.getObjectByName("glass_glass")]) {
+    const original = surface.material;
+    surface.material = new T.MeshPhysicalMaterial({
+      vertexColors: original.vertexColors,
+      color: original.color,
+      emissive: original.emissive,
+      emissiveMap: surface === display ? texture : null,
+      roughness: original.roughness,
+      specularIntensity: 0.18,
+      envMapIntensity: 0.18,
+      flatShading: surface === display,
+    });
+    original.dispose();
+  }
   const key = new T.DirectionalLight(0xfff1dc, 2.2);
   key.position.set(-36, 65, 85);
   key.castShadow = true;

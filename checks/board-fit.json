@@ -17,5 +17,21 @@
     "GNSS",
     "WLAN"
   ],
-  "intersections": []
+  "intersections": [],
+  "window": {
+    "face_opening_mm": [
+      60.66,
+      43.82
+    ],
+    "inner_opening_mm": [
+      59.36,
+      42.52
+    ],
+    "adhesive_land_mm": 1.1,
+    "lens_gap_mm": 0.1,
+    "active_area_mm": [
+      48.96,
+      36.72
+    ]
+  }
 }

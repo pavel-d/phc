@@ -183,6 +183,28 @@ async function test() {
     assert(scene.getObjectByName(name));
   assert.equal(count, 251);
   assert.equal(scene.getObjectByName("PHC").scale.x, 0.001);
+  // Sample both sides of each inner lip on the actual GLB, in CAD millimetres.
+  const { Raycaster, Vector3 } = await import("three");
+  scene.updateMatrixWorld(true);
+  const ray = new Raycaster();
+  for (const [x, y, part] of [
+    [7.1, 26, "bezel_bezel"],
+    [8.2, 26, "glass_glass"],
+    [66.9, 26, "glass_glass"],
+    [68.1, 26, "bezel_bezel"],
+    [37.58, 4, "bezel_bezel"],
+    [37.58, 5, "glass_glass"],
+    [37.58, 47, "glass_glass"],
+    [37.58, 48, "bezel_bezel"],
+    [37.13, 26, "glass_active"],
+  ]) {
+    ray.set(new Vector3(x / 1000, y / 1000, 0.02), new Vector3(0, 0, -1));
+    assert.equal(
+      ray.intersectObject(scene, true)[0]?.object.name,
+      part,
+      `front surface at ${x}, ${y}`,
+    );
+  }
   const shell = scene.getObjectByName("bezel_bezel");
   assert(shell.material.normalMap?.image.width === 192 && shell.material.map);
   assert(shell.geometry.attributes.normal);

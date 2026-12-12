@@ -3,6 +3,48 @@
 from pathlib import Path
 import json
 import cadquery as cq
+import numpy as np
+import trimesh
+
+
+def inspect_window(assembly):
+    """Measure the face-down print, independently of the case generator."""
+    bezel = trimesh.load_mesh("mechanical/bezel.stl")
+    assert bezel.is_volume and bezel.body_count == 1
+
+    def opening(depth):
+        cut = bezel.section(plane_origin=[0, 0, depth], plane_normal=[0, 0, 1])
+        # Only the display spans more than half the shell inside the perimeter.
+        (window,) = [
+            loop[:, :2] for loop in cut.discrete if 39 < np.ptp(loop[:, 0]) < 70
+        ]
+        return np.array([window.min(axis=0), window.max(axis=0)])
+
+    # The first 0.65 mm is a 45-degree lead-in. Sample just inside the face
+    # to avoid a coincident plane through the first layer of triangles.
+    face = opening(0.01) + np.array([[-0.01, -0.01], [0.01, 0.01]])
+    throat = opening(0.90)
+    np.testing.assert_allclose(face, [[7.25, 4.09], [67.91, 47.91]], atol=0.002)
+    np.testing.assert_allclose(throat, [[7.9, 4.74], [67.26, 47.26]], atol=0.002)
+    lens = assembly.objects["glass"].toCompound().BoundingBox()
+    display = assembly.objects["active"].toCompound().BoundingBox()
+    np.testing.assert_allclose([display.xlen, display.ylen], [48.96, 36.72], atol=0.001)
+    overlap = np.abs(throat - [[lens.xmin, lens.ymin], [lens.xmax, lens.ymax]])
+    np.testing.assert_allclose(overlap, 1.10, atol=0.001)
+    gap = (
+        assembly.objects["bezel"]
+        .toCompound()
+        .distance(assembly.objects["glass"].toCompound())
+    )
+    assert abs(gap - 0.10) < 0.001
+    return {
+        "face_opening_mm": (face[1] - face[0]).round(3).tolist(),
+        "inner_opening_mm": (throat[1] - throat[0]).round(3).tolist(),
+        "adhesive_land_mm": round(float(overlap.min()), 3),
+        "lens_gap_mm": round(gap, 3),
+        "active_area_mm": [round(display.xlen, 3), round(display.ylen, 3)],
+    }
+
 
 # KiCad reuses part names, so load its shape tree without deduplicating names.
 pcb = list(cq.importers.importStep("hardware/PHC-board.step").val())
@@ -56,7 +98,12 @@ for index, part in enumerate(pcb):
                     volume_mm3=round(common, 5),
                 )
             )
-report = dict(board_and_parts=len(pcb), checked_against=list(items), intersections=hits)
+report = dict(
+    board_and_parts=len(pcb),
+    checked_against=list(items),
+    intersections=hits,
+    window=inspect_window(assembly),
+)
 print(report)
 Path("checks/board-fit.json").write_text(json.dumps(report, indent=2) + "\n")
 assert not hits

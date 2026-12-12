@@ -87,8 +87,21 @@ for x, y in corners:
         .cut(cyl(x, y, 12.75, 3.45, 2))
         .cut(cyl(x, y, 9.4, 3.98, 0.65))
     )
-# Optical centre is 0.455 mm to the left when the flex exits to the left.
-front = front.cut(box(37.13, 26, 12, 50.1, 37.65, 3, 1.4))
+# Seat on the black mask of the DO0241VMST07 cover, clear of the active area.
+lens_x, lens_y = 37.58, 26
+lens_w, lens_h = 61.56, 44.72
+land = 1.10
+throat_w, throat_h = lens_w - 2 * land, lens_h - 2 * land
+flare = 0.65
+# Flat on each left boss gives the lens 0.30 mm lateral clearance.
+front = front.cut(box(lens_x, lens_y, 10.5, lens_w + 0.60, lens_h + 0.60, 2.45, 0.75))
+front = front.cut(box(lens_x, lens_y, 12, throat_w, throat_h, 3, 2.7))
+# Only the eight edges bounding the window at the exterior face.
+rim = front.edges(
+    cq.selectors.BoxSelector((7.8, 4.6, 13.99), (67.4, 47.4, 14.01), boundingbox=True)
+)
+assert rim.size() == 8
+front = rim.chamfer(flare)
 front = front.cut(box(72.5, 26, 12, 5.9, 9.5, 3, 1.52))
 front = front.cut(cyl(69, 45.71, 12, 0.95, 3))
 # Rear probe access directly above the five expansion signals, ground and 3V3.
@@ -126,7 +139,8 @@ for y in [16, 36]:
     else:
         down = down.cut(slot)
 power = turn(key.translate((0, 26, 0))).cut(box(28, 52.2, 5.5, 9, 0.9, 4))
-glass = box(37.58, 26, 10.95, 61.56, 44.72, 1.9, 1)
+glass = box(lens_x, lens_y, 10.95, lens_w, lens_h, 1.9, 1)
+# The panel is offset toward the left-hand flex. The glass border is passive.
 panel = box(37.13, 26, 12.85, 48.96, 36.72, 0.09, 0.4)
 flex = box(37.6, 26, 9.6, 52, 38.72, 1.35, 0.8)
 board = box(39, 26, 8.45, 74.8, 48.8, 1, 2.65)

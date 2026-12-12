@@ -25,7 +25,12 @@ def rounded_parts():
         "glass": 0.12,
     }.items():
         solid = assembly.objects[key].toCompound().Solids()[0]
-        shape = cq.Workplane(obj=solid).edges().fillet(radius).val()
+        # Roll the visible rim and chamfers only. The flat reliefs on the
+        # underside of the bezel are clearance surfaces for the lens.
+        edges = solid.Edges()
+        if key == "bezel":
+            edges = [edge for edge in edges if edge.BoundingBox().zmin > 13.34]
+        shape = solid.fillet(radius, edges)
         if not shape.isValid():
             raise ValueError(key)
         verts, faces = shape.tessellate(0.014, 0.36)
@@ -142,12 +147,13 @@ def finish(source):
             )
             textures = matte
             uv = np.column_stack((x + 0.77 * z, y + 0.83 * z)) / 12
-        elif name == "glass_active":
-            mat, roughness, tint = "AMOLED", 0.14, "010204"
-            uv = np.column_stack(((x - 37.13) / 48.96, (y - 26) / 36.72)) + 0.5
-            textures = dict(emissiveFactor=[1.0, 1.0, 1.0], emissiveTexture=frame)
-        elif name == "glass_glass":
-            mat, roughness, tint = "Smoked cover glass", 0.095, "080c10"
+        elif name in {"glass_active", "glass_glass"}:
+            # One optical finish across the lit matrix and the passive mask.
+            mat, roughness, metal, tint = "Smoked cover glass", 0.12, 0, "050709"
+            if name == "glass_active":
+                mat = "AMOLED"
+                uv = np.column_stack(((x - 37.13) / 48.96, (y - 26) / 36.72)) + 0.5
+                textures = dict(emissiveFactor=[1.0, 1.0, 1.0], emissiveTexture=frame)
         elif name == "cap_action":
             mat, roughness, tint = "Frosted optical resin", 0.36, "543c25"
             uv = np.clip(
