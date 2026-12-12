@@ -128,7 +128,7 @@ async function test() {
   }
   for (const image of d.querySelectorAll("img"))
     assert(fs.existsSync("site/" + image.getAttribute("src")));
-  const project = "https://github.com/pavel-d/pocket-hacker-communicator";
+  const project = "https://github.com/pavel-d/phc";
   const githubLink = find('header a[href="' + project + '"]');
   assert(githubLink?.textContent.includes("GitHub"));
   for (const link of d.querySelectorAll("a[href]")) {
