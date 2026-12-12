@@ -271,6 +271,23 @@ def routing():
     )
 
 
+def prepare_stencil():
+    # KiCad plots paste on DNP footprints. Leave C95 available for hand tuning.
+    stencil = hardware / "engineering-sample" / "PHC-F_Paste.gtp"
+    data = stencil.read_bytes()
+    filtered, removed = re.subn(
+        rb"%TO\.C,C95\*%\n(?:X-?\d+Y-?\d+D03\*\n){2}%TD\*%\n", b"", data
+    )
+    require(removed <= 1 and b"%TO.C,C95*%" not in filtered, "Unexpected C95 paste")
+    mic = filtered.split(b"%TO.C,MK1*%")
+    require(
+        len(mic) == 2 and mic[1].split(b"%TD*%")[0].count(b"G36*") == 9,
+        "Missing microphone stencil apertures",
+    )
+    if removed:
+        stencil.write_bytes(filtered)
+
+
 def verify():
     for report in ("board", "parity"):
         contents = (checks / (report + ".txt")).read_text()
@@ -297,6 +314,7 @@ def verify():
         == {"speaker": [12.1, 5.6, 3.1], "LRA": [8.1, 8.1, 3.45]},
         "Recheck accessory fit",
     )
+    prepare_stencil()
     with ZipFile(hardware / "PHC-fab-review.zip", "w", ZIP_DEFLATED) as out:
         for path in sorted((hardware / "engineering-sample").glob("PHC-*")):
             out.write(path, path.name)
@@ -328,6 +346,7 @@ def package():
         for p in Path(directory).rglob("*"):
             if (
                 p.is_symlink()
+                or p.is_relative_to(hardware / "quotes")
                 or not p.is_file()
                 or any(
                     part.startswith(".")

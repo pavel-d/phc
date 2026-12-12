@@ -27831,7 +27831,16 @@
 			(layer "F.Fab")
 			(uuid "ca3d97a3-c822-410f-80bf-da64cea6c6e7")
 		)
-		(pad "" np_thru_hole circle
+		(fp_rect (start -1.15 -1.575) (end -0.65 -1.153) (stroke (width 0) (type solid)) (fill yes) (layer "F.Paste") (uuid "f8e42341-28b4-4832-af68-ca405fa3be9e"))
+(fp_rect (start -0.65 -0.753) (end -1.15 -0.331) (stroke (width 0) (type solid)) (fill yes) (layer "F.Paste") (uuid "47899dc6-71e5-49c6-8221-99f62481cf68"))
+(fp_rect (start -0.25 -1.575) (end 0.25 -1.153) (stroke (width 0) (type solid)) (fill yes) (layer "F.Paste") (uuid "03bf9a5f-7edc-4a14-bb93-e75ba16e9939"))
+(fp_rect (start 0.65 -0.753) (end 1.15 -0.331) (stroke (width 0) (type solid)) (fill yes) (layer "F.Paste") (uuid "6f36521c-58eb-4e93-996c-33352c1365e1"))
+(fp_rect (start 1.15 -1.575) (end 0.65 -1.153) (stroke (width 0) (type solid)) (fill yes) (layer "F.Paste") (uuid "5de8c3e9-a343-4a22-9d92-d6d4f04eedfd"))
+(fp_poly (pts (xy -0.811 0.66) (xy -0.7834 0.4945) (xy -0.7225 0.3383) (xy -0.6308 0.1978) (xy -0.5122 0.0792) (xy -0.3717 -0.0125) (xy -0.2155 -0.0734) (xy -0.05 -0.101) (xy -0.05 0.1497) (xy -0.1598 0.1707) (xy -0.2632 0.2129) (xy -0.3563 0.2747) (xy -0.4353 0.3537) (xy -0.4971 0.4468) (xy -0.5393 0.5502) (xy -0.5603 0.66)) (stroke (width 0) (type solid)) (fill yes) (layer "F.Paste") (uuid "5c482032-bf49-4f19-8293-3344ecb28fc2"))
+(fp_poly (pts (xy -0.05 1.521) (xy -0.2155 1.4934) (xy -0.3717 1.4325) (xy -0.5122 1.3408) (xy -0.6308 1.2222) (xy -0.7225 1.0817) (xy -0.7834 0.9255) (xy -0.811 0.76) (xy -0.5603 0.76) (xy -0.5393 0.8698) (xy -0.4971 0.9732) (xy -0.4353 1.0663) (xy -0.3563 1.1453) (xy -0.2632 1.2071) (xy -0.1598 1.2493) (xy -0.05 1.2703)) (stroke (width 0) (type solid)) (fill yes) (layer "F.Paste") (uuid "0fa9616e-e3d6-47e7-b0ad-06d24d194b69"))
+(fp_poly (pts (xy 0.05 -0.101) (xy 0.2155 -0.0734) (xy 0.3717 -0.0125) (xy 0.5122 0.0792) (xy 0.6308 0.1978) (xy 0.7225 0.3383) (xy 0.7834 0.4945) (xy 0.811 0.66) (xy 0.5603 0.66) (xy 0.5393 0.5502) (xy 0.4971 0.4468) (xy 0.4353 0.3537) (xy 0.3563 0.2747) (xy 0.2632 0.2129) (xy 0.1598 0.1707) (xy 0.05 0.1497)) (stroke (width 0) (type solid)) (fill yes) (layer "F.Paste") (uuid "09542ef0-243d-423b-a84a-b9df2366a73f"))
+(fp_poly (pts (xy 0.811 0.76) (xy 0.7834 0.9255) (xy 0.7225 1.0817) (xy 0.6308 1.2222) (xy 0.5122 1.3408) (xy 0.3717 1.4325) (xy 0.2155 1.4934) (xy 0.05 1.521) (xy 0.05 1.2703) (xy 0.1598 1.2493) (xy 0.2632 1.2071) (xy 0.3563 1.1453) (xy 0.4353 1.0663) (xy 0.4971 0.9732) (xy 0.5393 0.8698) (xy 0.5603 0.76)) (stroke (width 0) (type solid)) (fill yes) (layer "F.Paste") (uuid "c3dc1b1b-3075-47e6-b83d-eb3fc7d63d9c"))
+(pad "" np_thru_hole circle
 			(at 0 0.71)
 			(size 0.5 0.5)
 			(drill 0.5)

@@ -58,10 +58,12 @@ class Part:
     box: tuple
     group: str
     model: str
+    paste: str
 
 
 def add(ref, value, lib, x, y, nets, box, angle=0, back=False, pads=None, pins=None):
     model = ""
+    paste = ""
     if pads is None:
         path = (
             Path("tools/P4.kicad_mod")
@@ -70,6 +72,20 @@ def add(ref, value, lib, x, y, nets, box, angle=0, back=False, pads=None, pins=N
         )
         data = loads(path.read_text())
         pads = fields(data, "pad")
+        # The ICS-43434 defines its contact windows and acoustic ring as graphics.
+        if ref == "MK1":
+            apertures = [
+                element
+                for element in data
+                if isinstance(element, list)
+                and str(element[0]) in ("fp_rect", "fp_poly")
+                and get(element, "layer")[1] == "F.Paste"
+            ]
+            if len(apertures) != 9 or back:
+                raise ValueError(
+                    "Expected five contact windows and four ring sectors on MK1"
+                )
+            paste = "\n".join(map(dumps, apertures)) + "\n"
         if get(data, "model"):
             model = dumps(get(data, "model"))
         lib = path.stem
@@ -106,7 +122,22 @@ def add(ref, value, lib, x, y, nets, box, angle=0, back=False, pads=None, pins=N
             + '.step" (offset (xyz 0 0 0))(scale (xyz 1 1 1))(rotate (xyz 0 0 0)))'
         )
     parts.append(
-        Part(ref, value, lib, x, y, angle, back, pads, nets, pins, box, group, model)
+        Part(
+            ref,
+            value,
+            lib,
+            x,
+            y,
+            angle,
+            back,
+            pads,
+            nets,
+            pins,
+            box,
+            group,
+            model,
+            paste,
+        )
     )
 
 

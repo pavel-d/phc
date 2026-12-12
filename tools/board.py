@@ -165,11 +165,14 @@ def generate():
         board.append(
             f'(footprint "{partname(p)}"(layer "{s}.Cu")(uuid "{uid("pcb" + p.ref)}")(at {xy(p.x, p.y)} {p.angle}){props} (path "/{uid(p.ref)}")(attr {attr} {"dnp" if p.ref == "C95" else ""}) {rect}'
         )
+        if p.paste:
+            board.append(p.paste)
         (base / "PHC.pretty" / (p.name + ".kicad_mod")).write_text(
             f'(footprint "{p.name}"(version 20241229)(generator "pcbnew")(layer "F.Cu")(attr {attr})'
             + rect.replace("B.Fab", "F.Fab").replace("B.CrtYd", "F.CrtYd")
             + p.model
             + "\n"
+            + p.paste
             + "\n".join(map(dumps, p.pads))
             + ")"
         )
