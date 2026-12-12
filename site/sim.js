@@ -67,46 +67,33 @@
     ctx.arc(x, y, r, a, b);
     ctx.stroke();
   }
-  // Verulamium Park to the Clock Tower, in the metre grid from tools/map.py.
-  const city = "St Albans",
-    destination = "Clock Tower";
+  // Westminster Bridge to the London Eye, in the metre grid from tools/map.py.
+  const city = "London",
+    destination = "London Eye";
   const track = [
-    [-103, 111],
-    [-155, 93],
-    [-180, 88],
-    [-207, 86],
-    [-223, 81],
-    [-257, 61],
-    [-292, 38],
-    [-347, -13],
-    [-358, -19],
-    [-360, -38],
-    [-361, -51],
-    [-366, -63],
-    [-371, -72],
-    [-359, -81],
-    [-318, -111],
-    [-296, -121],
-    [-242, -147],
-    [-218, -166],
-    [-193, -192],
-    [-155, -242],
-    [-91, -321],
-    [-81, -337],
-    [-74, -351],
-    [-47, -364],
-    [-26, -374],
-    [-13, -382],
-    [4, -401],
-    [23, -404],
-    [57, -394],
-    [82, -384],
-    [113, -371],
-    [122, -363],
-    [156, -346],
-    [160, -354],
-    [166, -353],
-    [173, -360],
+    [-239, 131],
+    [-221, 132],
+    [-206, 133],
+    [-188, 133],
+    [-187, 113],
+    [-186, 110],
+    [-178, 112],
+    [48, 123],
+    [71, 124],
+    [74, 124],
+    [74, 117],
+    [76, 102],
+    [81, 98],
+    [82, 83],
+    [87, 50],
+    [86, 40],
+    [88, 22],
+    [94, -30],
+    [96, -40],
+    [100, -58],
+    [106, -107],
+    [109, -127],
+    [113, -147],
   ];
   const distances = [0];
   for (let i = 1; i < track.length; i++) {
@@ -117,7 +104,7 @@
   function position(now) {
     const distance = Math.min(
       distances.at(-1),
-      324 + (now - state.started) * 1.46,
+      129 + (now - state.started) * 1.46,
     );
     const i = distances.findIndex((d) => d >= distance);
     const f = (distance - distances[i - 1]) / (distances[i] - distances[i - 1]);
@@ -216,9 +203,9 @@
     return {
       started: seconds(),
       chat: [
-        ["ADA", "We’re in Verulamium Park."],
-        ["ELI", "Take Abbey Mill Lane."],
-        ["ADA", "Meet at the Clock Tower?"],
+        ["ADA", "We’re on the South Bank."],
+        ["ELI", "Cross Westminster Bridge."],
+        ["ADA", "Meet at the London Eye?"],
       ],
       unread: true,
       replying: false,
@@ -398,7 +385,7 @@
         );
       else target("Back to Settings", 0, 0, 246, 56, settingsRoot);
     } else if (active) label(active.name, 20, 39, 30, active.color);
-    else text("RIDGE · 3 ONLINE", 20, 37, 21, ice);
+    else text("THAMES · 3 ONLINE", 20, 37, 21, ice);
     if (state.bluetooth.connected)
       wirelessIcon("bluetooth", 279, 27, 0.7, "#8bbfff");
     if (state.wifi.connected) wirelessIcon("wifi", 319, 27, 0.69, ice);
@@ -406,8 +393,7 @@
     bars(440, 37);
     box(0, 55, 600, 1, "#273443");
   }
-  // A low-resolution panorama for the launcher. The ridgelines and tree
-  // silhouettes use a fixed seed so the wallpaper is stable across redraws.
+  // A fixed seed keeps the city lights and river reflections stable.
   function landscape(day) {
     let seed = 71;
     const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -445,44 +431,75 @@
         y = 63 + Math.floor(random() * 64);
       box(x, y, random() * 66, 2, day ? "#ffffff66" : "#ffa8a066");
     }
-    // Distant rooftops and the square cathedral tower against the evening sky.
-    for (let x = 0; x < 600; x += 4) {
-      const hill = 132 + Math.round(9 * Math.cos(x * 0.039) + random() * 6);
-      box(x, hill, 4, 196 - hill, day ? "#478397" : "#684977");
+    const shadow = day ? "#194055" : "#171833",
+      roof = day ? "#285568" : "#363054",
+      lit = day ? "#a3ccdb" : "#ffbd77";
+    for (let x = 0; x < 600; x += 14) {
+      const y = 124 + Math.floor(random() * 31);
+      box(x, y, 14, 168 - y, day ? "#478397" : "#70436a");
+      box(x + 4, y - 4, 6, 4, roof);
     }
-    const shadow = day ? "#194055" : "#212142",
-      roof = day ? "#285568" : "#35305a";
-    for (let x = 0; x < 600; x += 20) {
-      const y = 140 + Math.floor(random() * 17);
-      box(x, y, 20, 196 - y, shadow);
-      for (let n = 0; n < 5; n++)
-        box(x + n * 2, y - n * 2, 20 - 4 * n, 2, roof);
-      if (random() > 0.55) box(x + 4, y - 13, 3, 12, roof);
+    // London Eye, rim, capsules and A-frame.
+    arc(343, 112, 43, shadow, 3);
+    for (let i = 0; i < 32; i++) {
+      const a = (tau * i) / 32,
+        x = 343 + Math.cos(a) * 45,
+        y = 112 + Math.sin(a) * 45;
+      box(Math.round(x) - 2, Math.round(y) - 2, 5, 4, shadow);
+      if (i % 2 === 0)
+        path(
+          [
+            [343, 112],
+            [x, y],
+          ],
+          roof,
+          1,
+        );
     }
-    box(351, 123, 197, 46, shadow);
-    box(349, 119, 201, 7, roof);
-    for (let x = 355; x < 545; x += 11) box(x, 129, 4, 11, "#ffbb72");
-    box(446, 89, 46, 70, shadow);
-    box(443, 87, 52, 5, roof);
-    for (let x = 446; x <= 488; x += 7) box(x, 82, 4, 7, shadow);
-    for (const x of [445, 487]) {
-      box(x, 76, 6, 26, shadow);
-      box(x + 2, 71, 2, 6, shadow);
+    path(
+      [
+        [323, 165],
+        [343, 112],
+        [363, 165],
+      ],
+      shadow,
+      5,
+    );
+    arc(343, 112, 3, shadow, 4);
+    // Palace of Westminster and the illuminated clock face.
+    box(449, 130, 151, 38, shadow);
+    for (let x = 450; x < 600; x += 9) {
+      box(x, 124, 3, 10, shadow);
+      box(x + 1, 138, 3, 12, lit);
     }
-    for (const x of [453, 465, 477]) {
-      box(x, 100, 6, 13, "#e39a78");
-      box(x + 2, 98, 2, 3, "#e39a78");
-      box(x + 2, 102, 2, 11, shadow);
-    }
-    for (let x = 0; x < 600; x += 4) {
-      const y = Math.round(158 + 21 * Math.sin((x - 152) / 130));
-      const h = Math.floor((10 + Math.abs(x - 354) * 0.12) * (0.2 + random()));
-      const ink = "#090e1c";
-      box(x, y, 4, 197 - y, ink);
-      for (let n = 0; n < h; n += 3) {
-        const w = 1 + Math.floor(n * 0.13 * (0.45 + random()));
-        box(x - w, y - h + n, 2 * w, 3, ink);
-      }
+    box(464, 95, 26, 72, shadow);
+    for (let n = 0; n < 12; n++) box(476 - n, 71 + 2 * n, 2 + 2 * n, 2, shadow);
+    box(476, 61, 2, 13, shadow);
+    box(461, 95, 32, 4, roof);
+    box(462, 121, 30, 4, roof);
+    for (const x of [465, 487]) box(x, 85, 2, 12, shadow);
+    arc(477, 110, 5, "#ffe195", 9);
+    path(
+      [
+        [473, 106],
+        [477, 110],
+        [483, 109],
+      ],
+      shadow,
+      2,
+    );
+    for (let x = 468; x <= 486; x += 6) box(x, 129, 2, 29, roof);
+    box(0, 158, 600, 8, shadow);
+    box(0, 166, 600, 30, day ? "#246583" : "#272347");
+    for (let i = 0; i < 148; i++) {
+      const x = Math.floor(random() * 600);
+      box(
+        x,
+        167 + Math.floor(random() * 27),
+        3 + random() * 17,
+        2,
+        Math.abs(x - 418) < 31 ? "#ffb263b0" : day ? "#8edbfc66" : "#e78da255",
+      );
     }
     const fade = ctx.createLinearGradient(0, 0, 260, 0);
     fade.addColorStop(0, "#081029cd");
@@ -603,11 +620,11 @@
     if (state.replying) {
       describe(
         "Quick reply",
-        "Pick a reply for the ridge team. The conversation is simulated.",
+        "Pick a reply for the Thames team. The conversation is simulated.",
       );
       const replies = [
         ["On my way.", "Copy. See you there!"],
-        ["Wait for me.", "We’ll wait by the cathedral."],
+        ["Wait for me.", "We’ll wait by the Eye."],
         ["Share my progress", "Got it. I’ll check the map."],
       ];
       replies.forEach(([message, reply], i) => {
@@ -633,7 +650,7 @@
         ? "Ada is typing. Return home to see the unread indicator."
         : "Reply to the team or open the route they’re following.",
     );
-    label("# ridge-team", 20, 111, 30);
+    label("# thames-team", 20, 111, 30);
     text(state.incoming ? "ADA ..." : "3 ONLINE", 578, 108, 22, aqua, "right");
     state.chat.slice(-3).forEach(([who, body], i) => {
       const y = 126 + 77 * i;
@@ -780,16 +797,16 @@
       ctx.fillText(s, 0, 0);
       ctx.restore();
     }
-    caption("Verulamium Park", -552, -160, 22, "#a5d6b7");
-    caption("Cathedral", 44, -231, 21, "#e1d4ff");
-    caption(city, -104, -481, 27, "#f4f5f8");
-    caption("River Ver", -392, -242, 18, "#75beec", 0.94);
-    caption("Holywell Hill", 123, -28, 17, "#e4d3bd", -1.21);
+    caption(city, -339, -211, 27, "#f4f5f8");
+    caption("Big Ben", -342, state.zoom ? 133 : 185, 18, "#e1d4ff");
+    caption("River Thames", -79, -106, 18, "#75beec", -1.39);
+    caption("County Hall", state.zoom ? 216 : 255, 23, 18, "#e1d4ff");
+    caption("South Bank", 391, -404, 24, "#f4f5f8");
     if (state.zoom > 0) {
-      caption("London Rd", 394, -258, 18, "#e4d3bd", 0.43);
-      caption("Abbey Mill Ln", -213, -247, 18, "#d9e2ee", -0.9);
-      caption("Grove Rd", 22, 60, 17, "#d9e2ee", -1.45);
-      caption("Vintry Garden", 167, -258, 17, "#a5d6b7");
+      caption("Whitehall", -320, -40, 18, "#e4d3bd", -1.38);
+      caption("Westminster Bridge", -46, 186, 17, "#e4d3bd", 0.05);
+      caption("Jubilee Gardens", 202, -254, 17, "#a5d6b7");
+      caption("Waterloo", 668, -126, 22, "#d9e2ee");
     }
     const route = track.map(project);
     const [x, y] = project([fix.x, fix.y]);
@@ -800,7 +817,13 @@
     arc(dx, dy, 9, "#192333", 10);
     arc(dx, dy, 8, warm, 7);
     const [endX, endY] = track.at(-1);
-    caption(destination, endX, endY - 22 / scale, 20, "#ffe2b5");
+    caption(
+      destination,
+      endX,
+      endY - (fix.remaining < 45 ? 39 : 22) / scale,
+      20,
+      "#ffe2b5",
+    );
     arc(x, y, 26 + 2 * Math.sin(now * 3), "#53b3ff44", 12);
     ctx.save();
     ctx.translate(x, y);
@@ -822,7 +845,7 @@
     text("OFFLINE", 48, 96, 21, ice);
     box(12, 364, 245, 74, "#0a1423f5", 14);
     label(fix.remaining ? destination : "Arrived", 29, 395, 25);
-    text(remaining(fix), 29, 424, 22, "#8fcaff");
+    text(remaining(fix), 29, 424, fix.remaining ? 22 : 20, "#8fcaff");
     const length = state.imperial ? 300 / 3.28084 : 100;
     const width = length * scale;
     box(399 - width / 2 - 15, 386, width + 30, 51, "#0b1622cc", 8);
@@ -1070,7 +1093,7 @@
     wifi: {
       title: "Wi-Fi",
       color: "#77e7cd",
-      items: ["Basecamp", "Ridge Lodge", "Visitor Wi-Fi"],
+      items: ["Basecamp", "South Bank", "Visitor Wi-Fi"],
     },
     bluetooth: {
       title: "Bluetooth",

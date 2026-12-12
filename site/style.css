@@ -635,6 +635,16 @@ figcaption {
   width: 100%;
   padding-inline: 1em;
 }
+#viewport figcaption.detail {
+  width: fit-content;
+  max-width: 95%;
+  margin: auto;
+  inset-inline: 0;
+  padding: 0.45em 0.8em;
+  color: white;
+  background: #171a18ed;
+  border-left: 3px solid var(--signal);
+}
 dl {
   display: grid;
   grid-template-columns: auto 1fr;

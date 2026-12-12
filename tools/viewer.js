@@ -100,7 +100,6 @@ async function show() {
     mount_grilleTape: -36,
     mount_baffle: -31,
     mount_speakerSeal: -26,
-    tray_LRA: -19,
   };
   cad.updateMatrixWorld(true);
   const markers = [
@@ -122,7 +121,11 @@ async function show() {
   const all = [];
   cad.traverse((o) => {
     if (!o.isMesh) return;
-    const group = o.name.split("_")[0];
+    // The loose leads and actuator travel with the pack. Only the antenna
+    // coax fades away when its two ends move to separate layers.
+    const group = /^(tray_LRA|wire_(pack|speaker|motor))/.test(o.name)
+      ? "battery"
+      : o.name.split("_")[0];
     const delta =
       offsets[o.name] ??
       (group === "cap" && o.name !== "cap_action" ? -2 : layers[group]);
@@ -135,7 +138,11 @@ async function show() {
         renderer.capabilities.getMaxAnisotropy(),
       );
     }
-    if (group === "wire") mat.transparent = true;
+    if (group === "wire") {
+      // GLTFLoader shares the jacket material with the visible accessory leads.
+      o.material = mat.clone();
+      o.material.transparent = true;
+    }
     o.castShadow = !o.name.includes("tracks") && o !== display;
     o.receiveShadow = true;
     all.push({ o, z: o.position.z, delta, group });
@@ -145,7 +152,16 @@ async function show() {
     last = 0,
     visible = true;
   function render() {
-    const t = reduce ? 8 : elapsed % 36;
+    // Hold the seated tray still while the camera visits each accessory.
+    const clock = reduce ? 8 : elapsed % 50;
+    const t = clock < 23 ? clock : Math.max(23, clock - 14);
+    const move = (start, end) => T.MathUtils.smootherstep(clock, start, end);
+    const pouch = move(23, 25) - move(27, 29.5);
+    const speaker = move(27, 29.5) - move(31.5, 33.5);
+    const motor = move(31.5, 33.5) - move(35, 37);
+    const macro = pouch + speaker + motor;
+    key.intensity = 2.2 - 0.75 * macro;
+    scene.environmentIntensity = 0.56 - 0.13 * macro;
     const ramp = (start, end) => T.MathUtils.smootherstep(t, start, end);
     const amount = ramp(2, 7) * (1 - ramp(30, 35));
     // At the second side view move the front stack past the edge of frame.
@@ -157,14 +173,20 @@ async function show() {
       -0.36 -
       orbit * ramp(0, 16) -
       (Math.PI * 2 - orbit) * ramp(30, 36) -
-      0.96 * face;
-    const aim = -47 * closeUp;
+      0.96 * face -
+      0.32 * pouch +
+      0.38 * speaker -
+      0.48 * motor +
+      macro * 0.15 * Math.sin((clock - 25) * 1.2);
+    const x = -3.5 * pouch + 27.6 * speaker + 26.5 * motor;
+    const y = -1 * pouch + 15 * speaker + 0.4 * motor;
+    const aim = -47 * closeUp + 5 * pouch + 3.5 * (speaker + motor);
     camera.position.set(
-      170 * Math.sin(a),
-      55 + 16 * Math.sin(a * 2) - 27 * face,
+      x + 170 * Math.sin(a),
+      y + 55 + 16 * Math.sin(a * 2) - 27 * face - 98 * speaker - 74 * motor,
       170 * Math.cos(a) + aim,
     );
-    camera.lookAt(0, 0, aim);
+    camera.lookAt(x, y, aim);
     camera.updateMatrixWorld();
     const w = model.clientWidth,
       h = model.clientHeight;
@@ -175,11 +197,16 @@ async function show() {
       40 * Math.abs(axes[i]) +
       27 * Math.abs(axes[i + 1]) +
       (8 + 44 * amount) * Math.abs(axes[i + 2]);
-    const frame = T.MathUtils.lerp(
+    const wide = T.MathUtils.lerp(
       Math.max(extent(4), extent(0) / ratio) * 1.16,
       Math.max(39, 52 / ratio),
       closeUp,
     );
+    const frame =
+      wide * (1 - macro) +
+      Math.max(25, 23 / ratio) * pouch +
+      Math.max(6.9, 8.6 / ratio) * speaker +
+      Math.max(6.8, 7.5 / ratio) * motor;
     Object.assign(camera, {
       top: frame,
       bottom: -frame,
@@ -205,7 +232,7 @@ async function show() {
       }
     }
     for (const { el, point } of markers) {
-      el.hidden = face < 0.96;
+      el.hidden = face < 0.96 || macro > 0.02;
       if (el.hidden) continue;
       const screen = point.clone();
       screen.z -= 40;
@@ -223,14 +250,21 @@ async function show() {
     backlight.position.set(33.5, 0, 7.75 + amount * (28 + 110 * closeUp));
     backlight.intensity = glow * 1.2;
     texture.needsUpdate = true;
+    label.classList.toggle("detail", macro > 0.02);
     label.textContent =
-      amount < 0.1
-        ? "Assembled · 78 × 52 × 14 mm"
-        : closeUp > 0.15
-          ? "Rear tray · mounting details"
-          : Math.cos(a) < -0.15
-            ? "Rear · grille and probe access"
-            : "Exploded · bezel to rear tray";
+      pouch >= 0.5
+        ? "J8 · Protected Li-Po · 3.7 V"
+        : speaker >= 0.5
+          ? "J4 · Rear speaker · 8 Ω"
+          : motor >= 0.5
+            ? "J9 · Haptic actuator · 8 mm"
+            : amount < 0.1
+              ? "Assembled · 78 × 52 × 14 mm"
+              : closeUp > 0.15
+                ? "Rear tray · mounting details"
+                : Math.cos(a) < -0.15
+                  ? "Rear · grille and probe access"
+                  : "Exploded · bezel to rear tray";
     renderer.render(scene, camera);
   }
   const resize = () => {

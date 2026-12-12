@@ -10,6 +10,7 @@ import trimesh as tm
 from scipy.ndimage import gaussian_filter
 from trimesh.visual import TextureVisuals
 from trimesh.visual.material import PBRMaterial
+from accessories import add_accessories
 
 
 def rounded_parts():
@@ -104,7 +105,10 @@ def finish(source):
     ).convert("RGB")
     matte = polymer()
     out = tm.Scene()
+    add_accessories(out)
     for name in source.graph.nodes_geometry:
+        if name in {"battery_cell", "battery_speaker", "tray_LRA"}:
+            continue
         transform, part = source.graph[name]
         raw = source.geometry[part]
         color = raw.visual.vertex_colors.copy()
@@ -160,15 +164,12 @@ def finish(source):
                 np.column_stack(((x - 72.5) / 5.42, (y - 26) / 9)) + 0.5, 0.002, 0.998
             )
             textures = dict(emissiveFactor=[1.0, 0.29, 0.016], emissiveTexture=frost())
-        elif (
-            name.startswith(("wire_plug", "pcb_J", "pcb_TP", "pcb_Y"))
-            or name == "tray_LRA"
-        ):
+        elif name.startswith(("wire_plug", "pcb_J", "pcb_TP", "pcb_Y", "battery_tips")):
             mat, roughness, metal = "Plated metal", 0.28, 0.81
-        elif name == "battery_cell":
-            mat, roughness, metal = "Cell foil", 0.38, 0.77
         elif name.startswith("wire_"):
             mat, roughness, metal = "Cable jacket", 0.64, 0
+            # Copying and transforming the input clears trimesh's normal cache.
+            _ = mesh.vertex_normals
         elif name in {"tray_GNSS", "tray_WLAN", "tray_ISM", "glass_tail"}:
             mat, roughness, metal = "Copper flex", 0.42, 0.56
         elif name.startswith(("pcb_carrier", "pcb_tracks")):

@@ -1,4 +1,4 @@
-"""Build the St Albans vector layers from an Osmium GeoJSON export."""
+"""Build the London vector layers from an Osmium GeoJSON export."""
 
 from collections import defaultdict
 from pathlib import Path
@@ -8,7 +8,7 @@ import sys
 
 def metres(point):
     lon, lat = point
-    return [round((lon + 0.343) * 68918), round((51.748 - lat) * 111320)]
+    return [round((lon + 0.121) * 69292), round((51.502 - lat) * 111320)]
 
 
 def layer(tags, polygon):

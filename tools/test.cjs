@@ -64,7 +64,7 @@ async function test() {
   const buttons = () =>
     Array.from(d.querySelectorAll("#touch button"), (b) => b.ariaLabel);
   const initial = image();
-  onScreen("St Albans");
+  onScreen("London");
   assert.deepEqual(buttons(), [
     "Messages",
     "Map",
@@ -105,7 +105,7 @@ async function test() {
   click("#reset");
   advance(12000);
   assert.equal(view(), "Map");
-  onScreen("Clock Tower");
+  onScreen("London Eye");
   assert.deepEqual(buttons(), ["Zoom in", "Zoom out", "Recenter"]);
   const beforeZoom = image();
   tap("Zoom in");
@@ -136,6 +136,9 @@ async function test() {
   assert.equal(view(), "Map");
   assert(!image().equals(beforeZoom));
   onScreen("OFFLINE");
+  advance(330000);
+  onScreen("Arrived");
+  onScreen("At the London Eye");
   click(".key");
   click("#reset");
   assert(initial.equals(image()));
@@ -210,7 +213,7 @@ async function test() {
   click(".key");
   tap("Settings");
   tap("Wi-Fi · Basecamp");
-  tap("Ridge Lodge · Saved");
+  tap("South Bank · Saved");
   onScreen("Connecting…");
   tap("Wi-Fi off");
   advance(1500);
@@ -221,12 +224,12 @@ async function test() {
   tap("Visitor Wi-Fi · Open");
   advance(1300);
   tap("Visitor Wi-Fi · Connected");
-  tap("Ridge Lodge · Saved");
+  tap("South Bank · Saved");
   click(".key");
   advance(1300);
   assert.deepEqual(statusPixels(), status);
   tap("Settings");
-  onScreen("Ridge Lodge");
+  onScreen("South Bank");
   tap("Bluetooth · On");
   tap("Pocket GPS · Pair");
   tap("Back to Bluetooth");
@@ -395,10 +398,10 @@ async function test() {
     "bezel_bezel",
   ])
     assert(scene.getObjectByName(name));
-  assert.equal(count, 260);
+  assert.equal(count, 274);
   assert.equal(scene.getObjectByName("PHC").scale.x, 0.001);
   // Sample both sides of each inner lip on the actual GLB, in CAD millimetres.
-  const { Raycaster, Vector3 } = await import("three");
+  const { Box3, Raycaster, Vector3 } = await import("three");
   scene.updateMatrixWorld(true);
   const ray = new Raycaster();
   for (const [x, y, part] of [
@@ -428,6 +431,61 @@ async function test() {
       600,
   );
   assert(scene.getObjectByName("screws_M1_6_1").material.metalness > 0.8);
+  assert(scene.getObjectByName("battery_cell").material.normalMap);
+  assert(scene.getObjectByName("tray_LRA_film").material.map);
+  assert(scene.getObjectByName("battery_speaker_plate").material.map);
+  assert(scene.getObjectByName("battery_tips").material.metalness > 0.7);
+  for (const [lead, count] of [
+    ["pack", 3],
+    ["motor", 2],
+    ["speaker", 2],
+  ]) {
+    for (let i = 0; i < count; i++) {
+      const wire = scene.getObjectByName("wire_" + lead + i);
+      assert(wire.geometry.attributes.normal, wire.name);
+    }
+  }
+  assert(
+    scene.getObjectByName("battery_speaker_plate").material.metalness > 0.7,
+  );
+  // Both faces of the speaker matter. The diaphragm faces the rear slots.
+  const speaker = scene
+    .getObjectByName("PHC")
+    .getObjectsByProperty("isMesh", true)
+    .filter((o) => o.name.startsWith("battery_speaker"));
+  for (const [z, direction, part] of [
+    [0, 1, "battery_speaker_diaphragm"],
+    [0.01, -1, "battery_speaker_plate"],
+  ]) {
+    ray.set(new Vector3(0.0666, 0.041, z), new Vector3(0, 0, direction));
+    assert.equal(ray.intersectObjects(speaker)[0]?.object.name, part);
+  }
+  // Check the whole pack and speaker, and the rigid can without its flexible tab.
+  for (const [name, size, center] of [
+    ["battery_cell", [34, 37, 4], [35.5, 25, 4.35]],
+    ["battery_speaker", [12, 5.5, 3], [66.6, 41, 3.15]],
+    ["tray_LRA", [8, 8, 3.3], [65.5, 26.4, 3]],
+  ]) {
+    const bounds = new Box3();
+    scene.traverse((o) => {
+      if (
+        o.isMesh &&
+        (o.name === name ||
+          (name !== "tray_LRA" && o.name.startsWith(name + "_")))
+      )
+        bounds.expandByObject(o);
+    });
+    for (const [actual, expected] of [
+      [bounds.getSize(new Vector3()), size],
+      [bounds.getCenter(new Vector3()), center],
+    ]) {
+      assert(
+        actual.multiplyScalar(1000).distanceTo(new Vector3(...expected)) <
+          0.001,
+        name + " " + actual.toArray(),
+      );
+    }
+  }
   const installed = {
     bezel_bezel: [39, 26, 11.775],
     tray_tray: [39, 26, 4.875],
@@ -436,9 +494,6 @@ async function test() {
     cap_minus: [0.4125, 16, 7.475],
     cap_sleep: [28, 51.275, 7.475],
     pcb_carrier: [39, 26, 8.95],
-    battery_cell: [35.5, 25, 4.35],
-    battery_speaker: [66.6, 41, 3.15],
-    tray_LRA: [65.5, 26.4, 3],
     mount_grilleTape: [66.6, 41, 1.25],
     mount_baffle: [66.6, 41, 1.375],
     mount_speakerSeal: [66.6, 41, 1.55],

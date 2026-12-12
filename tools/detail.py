@@ -109,16 +109,45 @@ for layer, z in (("F.Cu", 8.441), ("B.Cu", 9.459)):
 # Illustrative short pigtail routes, coloured by feed for the presentation.
 from scipy.interpolate import CubicSpline
 
+tips = []
+
 
 def cable(name, path, r, color):
-    pts = CubicSpline(np.arange(len(path)), path, bc_type="natural")(
-        np.linspace(0, len(path) - 1, 55)
-    )
-    lines = [
-        tm.creation.cylinder(radius=r, segment=[a, b], sections=10)
-        for a, b in zip(pts, pts[1:])
-    ]
-    put("wire_" + name, tm.util.concatenate(lines), color)
+    # Transport the ring normal along the spline for a continuous jacket.
+    spline = CubicSpline(np.arange(len(path)), path, bc_type="natural")
+    start = 0
+    if name.startswith(("pack", "motor", "speaker")):
+        # Leave a short exposed end at each board land in the exploded view.
+        start = 0.49 / np.linalg.norm(spline(0, 1))
+        tips.append(
+            tm.creation.cylinder(
+                radius=r * 0.64, segment=[path[0], spline(start)], sections=12
+            )
+        )
+    t = np.linspace(start, len(path) - 1, 55)
+    tangent = tm.unitize(spline(t, 1))
+    axis = np.eye(3)[np.argmin(abs(tangent[0]))]
+    angles = np.arange(12) * np.pi / 6
+    rings = []
+    for center, direction in zip(spline(t), tangent):
+        axis = tm.unitize(axis - direction * np.dot(direction, axis))
+        rings.append(
+            center
+            + r
+            * (
+                np.outer(np.cos(angles), axis)
+                + np.outer(np.sin(angles), np.cross(direction, axis))
+            )
+        )
+    indices = np.arange(len(rings) * len(angles)).reshape(len(rings), -1)
+    a, b = indices[:-1], np.roll(indices[:-1], -1, axis=1)
+    c, d = a + len(angles), b + len(angles)
+    faces = np.stack([a, b, c, b, d, c], axis=-1).reshape(-1, 3)
+    tube = tm.Trimesh(np.vstack(rings), faces, process=False)
+    if not tm.repair.fill_holes(tube, use_fan=True):
+        raise ValueError(name)
+    tube = tm.graph.smooth_shade(tube, angle=np.radians(48), facet_minarea=None)
+    put("wire_" + name, tube, color)
 
 
 for ref, end, color in [
@@ -170,30 +199,34 @@ for i, col in enumerate(("b13428", "edb139", "28292b")):
         0.25,
         col,
     )
-for i, col in [(0, "222526"), (1, "ac4031")]:
+for i in range(2):
     cable(
         "motor" + str(i),
         [
             (59, 21 + 2 * i, 8.25),
-            (59.5, 21.3 + 1.4 * i, 6),
-            (61, 22.6 + 0.65 * i, 3.6),
-            (62.5, 24 + 0.44 * i, 2.43),
+            (58.6, 20.85 + 1.5 * i, 5.7),
+            (59.36, 21.1 + 0.98 * i, 2.92),
+            (60.55, 21.7 + 0.84 * i, 2.13),
+            (62.04 - 0.62 * i, 22.82 + 0.74 * i, 2.08),
         ],
         0.16,
-        col,
+        ("235998", "c33428")[i],
     )
     cable(
         "speaker" + str(i),
         [
             (43, 39 + 2 * i, 8.3),
             (45, 39.3 + 1.3 * i, 7.24),
-            (49, 39.7 + 0.65 * i, 7),
-            (57, 40 + 0.55 * i, 5.8),
-            (60.7, 40 + 0.55 * i, 4.3),
+            (50, 41 + 0.95 * i, 6.9),
+            (57, 43.74 + 0.82 * i, 5.6),
+            (60.64 + 6 * i, 44.21 + 1.06 * i, 4.68),
+            (61.72 + 9.08 * i, 43.82 + 1.25 * i, 4.3),
+            (61.88 + 9.44 * i, 43.03, 4.08),
         ],
         0.16,
-        col,
+        ("222526", "c33428")[i],
     )
+put("battery_tips", tm.util.concatenate(tips), "c9ced2")
 from finish import finish
 
 dest.write_bytes(finish(scene))
