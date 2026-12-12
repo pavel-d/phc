@@ -1,0 +1,21 @@
+{
+  "board_and_parts": 199,
+  "checked_against": [
+    "tray",
+    "bezel",
+    "cell",
+    "glass",
+    "COF",
+    "tail",
+    "speaker",
+    "LRA",
+    "action",
+    "plus",
+    "minus",
+    "sleep",
+    "ISM",
+    "GNSS",
+    "WLAN"
+  ],
+  "intersections": []
+}

@@ -1,0 +1,8 @@
+*.kicad_prl
+*.lck
+*-backups/
+__pycache__/
+.ruff_cache/
+node_modules/
+.venv/
+.DS_Store

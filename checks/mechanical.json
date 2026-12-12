@@ -1,0 +1,57 @@
+{
+  "bezel": {
+    "size_mm": [
+      78.0,
+      52.0,
+      4.45
+    ],
+    "watertight": true,
+    "volume_mm3": 3273.49
+  },
+  "tray": {
+    "size_mm": [
+      78.0,
+      52.0,
+      9.75
+    ],
+    "watertight": true,
+    "volume_mm3": 7891.52
+  },
+  "action": {
+    "size_mm": [
+      6.9,
+      10.5,
+      3.07
+    ],
+    "watertight": true,
+    "volume_mm3": 123.96
+  },
+  "plus": {
+    "size_mm": [
+      1.575,
+      7.3,
+      3.05
+    ],
+    "watertight": true,
+    "volume_mm3": 24.74
+  },
+  "minus": {
+    "size_mm": [
+      1.575,
+      7.3,
+      3.05
+    ],
+    "watertight": true,
+    "volume_mm3": 24.83
+  },
+  "sleep": {
+    "size_mm": [
+      7.3,
+      0.95,
+      3.05
+    ],
+    "watertight": true,
+    "volume_mm3": 16.51
+  },
+  "intersections_mm3": []
+}

@@ -1,0 +1,30 @@
+Drill report for PHC.kicad_pcb
+Created on 2026-12-12T09:47:53
+
+Copper Layer Stackup:
+    =============================================================
+    L1 :  F.Cu                      front
+    L2 :  In1.Cu                    in1
+    L3 :  In2.Cu                    in2
+    L4 :  In3.Cu                    in3
+    L5 :  In4.Cu                    in4
+    L6 :  B.Cu                      back
+
+
+Drill file 'PHC-PTH.drl' contains
+    plated through holes:
+    =============================================================
+    T1  0.150mm  0.0059"  (686 holes))
+    T2  0.600mm  0.0236"  (4 holes)  (with 4 slots)
+
+    Total plated holes count 690
+
+
+Drill file 'PHC-NPTH.drl' contains
+    unplated through holes:
+    =============================================================
+    T1  0.500mm  0.0197"  (1 hole)
+    T2  0.650mm  0.0256"  (2 holes))
+    T3  4.200mm  0.1654"  (4 holes))
+
+    Total unplated holes count 7

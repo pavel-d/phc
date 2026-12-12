@@ -1,0 +1,151 @@
+{
+  "ANT868": {
+    "length_mm": 5.9071,
+    "segments": 7,
+    "samples": 239,
+    "uncovered": 0,
+    "first_uncovered_xy_mm": null,
+    "turns_over_45_deg_xy_mm": [],
+    "max_distance_to_nearest_ground_via_mm": 1.827
+  },
+  "GNSS_RF": {
+    "length_mm": 2.0,
+    "segments": 1,
+    "samples": 80,
+    "uncovered": 0,
+    "first_uncovered_xy_mm": null,
+    "turns_over_45_deg_xy_mm": [],
+    "max_distance_to_nearest_ground_via_mm": 0.912
+  },
+  "HI": {
+    "length_mm": 1.7899,
+    "segments": 3,
+    "samples": 74,
+    "uncovered": 0,
+    "first_uncovered_xy_mm": null,
+    "turns_over_45_deg_xy_mm": [],
+    "max_distance_to_nearest_ground_via_mm": 1.454
+  },
+  "LF2": {
+    "length_mm": 0.9,
+    "segments": 1,
+    "samples": 37,
+    "uncovered": 0,
+    "first_uncovered_xy_mm": null,
+    "turns_over_45_deg_xy_mm": [],
+    "max_distance_to_nearest_ground_via_mm": 2.925
+  },
+  "LF3": {
+    "length_mm": 2.5,
+    "segments": 3,
+    "samples": 101,
+    "uncovered": 0,
+    "first_uncovered_xy_mm": null,
+    "turns_over_45_deg_xy_mm": [
+      [
+        14.5,
+        29.0
+      ],
+      [
+        15.5,
+        29.0
+      ]
+    ],
+    "max_distance_to_nearest_ground_via_mm": 2.545
+  },
+  "LF4": {
+    "length_mm": 2.5,
+    "segments": 3,
+    "samples": 101,
+    "uncovered": 0,
+    "first_uncovered_xy_mm": null,
+    "turns_over_45_deg_xy_mm": [
+      [
+        14.5,
+        28.0
+      ],
+      [
+        15.5,
+        28.0
+      ]
+    ],
+    "max_distance_to_nearest_ground_via_mm": 2.516
+  },
+  "LF_RX": {
+    "length_mm": 5.4,
+    "segments": 2,
+    "samples": 217,
+    "uncovered": 0,
+    "first_uncovered_xy_mm": null,
+    "turns_over_45_deg_xy_mm": [
+      [
+        13.0,
+        32.0
+      ]
+    ],
+    "max_distance_to_nearest_ground_via_mm": 2.152
+  },
+  "LO": {
+    "length_mm": 1.7899,
+    "segments": 3,
+    "samples": 74,
+    "uncovered": 0,
+    "first_uncovered_xy_mm": null,
+    "turns_over_45_deg_xy_mm": [],
+    "max_distance_to_nearest_ground_via_mm": 1.488
+  },
+  "RXLF": {
+    "length_mm": 1.8607,
+    "segments": 2,
+    "samples": 75,
+    "uncovered": 0,
+    "first_uncovered_xy_mm": null,
+    "turns_over_45_deg_xy_mm": [],
+    "max_distance_to_nearest_ground_via_mm": 0.972
+  },
+  "TXLF": {
+    "length_mm": 3.2021,
+    "segments": 5,
+    "samples": 129,
+    "uncovered": 0,
+    "first_uncovered_xy_mm": null,
+    "turns_over_45_deg_xy_mm": [
+      [
+        15.3,
+        33.0
+      ],
+      [
+        14.75,
+        34.55
+      ]
+    ],
+    "max_distance_to_nearest_ground_via_mm": 2.248
+  },
+  "WIFI2": {
+    "length_mm": 1.75,
+    "segments": 2,
+    "samples": 71,
+    "uncovered": 0,
+    "first_uncovered_xy_mm": null,
+    "turns_over_45_deg_xy_mm": [],
+    "max_distance_to_nearest_ground_via_mm": 1.234
+  },
+  "WIFI5": {
+    "length_mm": 1.75,
+    "segments": 2,
+    "samples": 71,
+    "uncovered": 0,
+    "first_uncovered_xy_mm": null,
+    "turns_over_45_deg_xy_mm": [],
+    "max_distance_to_nearest_ground_via_mm": 1.546
+  },
+  "WLAN": {
+    "length_mm": 3.2935,
+    "segments": 3,
+    "samples": 133,
+    "uncovered": 0,
+    "first_uncovered_xy_mm": null,
+    "turns_over_45_deg_xy_mm": [],
+    "max_distance_to_nearest_ground_via_mm": 1.054
+  }
+}

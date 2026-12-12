@@ -1,0 +1,220 @@
+Ref,Value,Footprint,Side,X_mm,Y_mm,Angle,Block
+U1,ESP32-P4NRW32X,P4,F,32.025,24.025,-90,Application processor
+U2,GD25Q256EWIG,WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4mm,F,29,12,0,Application processor
+R1,10k,R_0402_1005Metric,F,25,10,0,Application processor
+C1,100n,C_0402_1005Metric,F,33.5,10,0,Application processor
+Y1,40 MHz 10ppm,Crystal_SMD_3225-4Pin_3.2x2.5mm,F,42,20.95,0,Application processor
+C2,12p,C_0402_1005Metric,F,41,23.1,0,Application processor
+C3,12p,C_0402_1005Metric,F,43,18.1,0,Application processor
+R2,10k,R_0402_1005Metric,F,39,19,0,Application processor
+C4,1u,C_0402_1005Metric,F,39,18,0,Application processor
+C5,100n,C_0402_1005Metric,F,33,16.7,0,Application processor
+C6,10u,C_0603_1608Metric,F,33,15.7,0,Application processor
+C7,100n,C_0402_1005Metric,F,29,16.7,0,Application processor
+C8,100n,C_0402_1005Metric,F,26,18,0,Application processor
+C9,10u,C_0603_1608Metric,F,23.5,18,0,Application processor
+C10,1u,C_0402_1005Metric,F,26,16.8,0,Application processor
+C11,100n,C_0402_1005Metric,F,24,16.8,0,Application processor
+C12,10n,C_0402_1005Metric,F,25,26,0,Application processor
+C13,100n,C_0402_1005Metric,F,25,27,0,Application processor
+C14,1u,C_0402_1005Metric,F,24.7,28,0,Application processor
+C15,10n,C_0402_1005Metric,F,26,30,0,Application processor
+C16,100n,C_0402_1005Metric,F,26,31,0,Application processor
+C17,4u7,C_0402_1005Metric,F,26,32,0,Application processor
+C18,100n,C_0402_1005Metric,F,28.3,30.8,0,Application processor
+C19,100n,C_0402_1005Metric,F,30,31,0,Application processor
+C20,1u,C_0402_1005Metric,F,30,32,0,Application processor
+C21,100n,C_0402_1005Metric,F,31.9,30.5,0,Application processor
+C22,100n,C_0402_1005Metric,F,33.7,31,0,Application processor
+C23,1u,C_0402_1005Metric,F,33.7,32.3,0,Application processor
+C24,1u,C_0402_1005Metric,F,35.7,30.95,0,Application processor
+C25,1u,C_0402_1005Metric,F,35.7,31.95,0,Application processor
+C26,1u,C_0402_1005Metric,F,35.7,32.95,0,Application processor
+C27,1u,C_0402_1005Metric,F,37.7,32.5,0,Application processor
+C28,100n,C_0402_1005Metric,F,37.7,31.5,0,Application processor
+C29,100n,C_0402_1005Metric,F,37.7,30.5,0,Application processor
+C30,100n,C_0402_1005Metric,F,39,29,0,Application processor
+C31,10u,C_0603_1608Metric,F,40,30.4,0,Application processor
+C32,100n,C_0402_1005Metric,F,38.8,26,0,Application processor
+C33,100n,C_0402_1005Metric,F,38.8,23.5,0,Application processor
+C34,100n,C_0402_1005Metric,F,38.8,22.4,0,Application processor
+C35,100n,C_0402_1005Metric,F,39,16.2,0,Application processor
+C36,100n,C_0402_1005Metric,F,38.8,20.35,0,Application processor
+C37,10u,C_0603_1608Metric,F,39,14.7,0,Application processor
+R3,4.02k 1%,R_0402_1005Metric,F,24,20,0,Application processor
+R4,4.02k 1%,R_0402_1005Metric,F,24,29,0,Application processor
+R5,10k,R_0402_1005Metric,F,32,33,0,Application processor
+TP1,BOOT,Probe,F,29.0,35,0,Application processor
+TP2,TX,Probe,F,30.6,35,0,Application processor
+TP3,RX,Probe,F,32.2,35,0,Application processor
+TP4,CHIP_PU,Probe,F,33.8,35,0,Application processor
+TP5,GND,Probe,F,35.4,35,0,Application processor
+U3,TLV62569DBVR,SOT-23-5,F,43,28,0,Application processor
+L1,1uH 3A,L_Changjiang_FTC303015D,F,43,32,0,Application processor
+C38,10u,C_0603_1608Metric,F,46.2,29,0,Application processor
+C39,22u,C_0805_2012Metric,F,46.2,32,0,Application processor
+R6,499k 1%,R_0402_1005Metric,F,46,26,0,Application processor
+R7,499k 1%,R_0402_1005Metric,F,46,25,0,Application processor
+C40,22p,C_0402_1005Metric,F,46,27,0,Application processor
+U4,ESP32-C5HF4,QFN-48-1EP_6x6mm_P0.4mm_EP4.6x4.6mm,F,14,13,0,Dual band and BLE
+Y2,48 MHz 10ppm,Crystal_SMD_3225-4Pin_3.2x2.5mm,F,6.65,12.3,0,Dual band and BLE
+L2,24nH,L_0402_1005Metric,F,9.65,13.25,0,Dual band and BLE
+C41,10p,C_0402_1005Metric,F,6,15.2,0,Dual band and BLE
+C42,10p,C_0402_1005Metric,F,6,10.1,0,Dual band and BLE
+C43,1u,C_0402_1005Metric,F,9,9.5,0,Dual band and BLE
+C44,1u,C_0402_1005Metric,F,9.5,11,0,Dual band and BLE
+C45,1u,C_0402_1005Metric,F,9,15,0,Dual band and BLE
+C46,100n,C_0402_1005Metric,F,17,18,0,Dual band and BLE
+C47,1u,C_0402_1005Metric,F,19,14,0,Dual band and BLE
+C48,100n,C_0402_1005Metric,F,19,15,0,Dual band and BLE
+C49,800f,C_0402_1005Metric,F,10,8,0,Dual band and BLE
+C50,300f,C_0402_1005Metric,F,9.5,7,0,Dual band and BLE
+C51,10u,C_0603_1608Metric,F,9,5.8,0,Dual band and BLE
+C52,1u,C_0402_1005Metric,F,19,8,0,Dual band and BLE
+C53,10n,C_0402_1005Metric,F,16.8,7,0,Dual band and BLE
+C54,100n,C_0402_1005Metric,F,19.5,5,0,Dual band and BLE
+C55,100n,C_0402_1005Metric,F,19,9,0,Dual band and BLE
+C56,10u,C_0603_1608Metric,F,21,6.8,0,Dual band and BLE
+L3,2nH 500mA,L_0402_1005Metric,F,18.8,11,0,Dual band and BLE
+C57,2.6p,C_0402_1005Metric,F,18.8,10,0,Dual band and BLE
+C58,3p,C_0402_1005Metric,F,19,12,0,Dual band and BLE
+R8,10k,R_0402_1005Metric,F,9,16,0,Dual band and BLE
+C59,1u,C_0402_1005Metric,F,9,17,0,Dual band and BLE
+R9,10k,R_0402_1005Metric,F,21,11,0,Dual band and BLE
+R10,10k,R_0402_1005Metric,F,21,12,0,Dual band and BLE
+R11,10k,R_0402_1005Metric,F,21,13,0,Dual band and BLE
+R12,10k,R_0402_1005Metric,F,21,14,0,Dual band and BLE
+R13,10k,R_0402_1005Metric,F,21,15,0,Dual band and BLE
+R14,10k,R_0402_1005Metric,F,21,16,0,Dual band and BLE
+TP6,C5_TX,Probe,F,12.0,19,0,Dual band and BLE
+TP7,C5_RX,Probe,F,13.6,19,0,Dual band and BLE
+TP8,C5_EN,Probe,F,15.2,19,0,Dual band and BLE
+TP9,C5_BOOT,Probe,F,19,17,0,Dual band and BLE
+R15,10k,R_0402_1005Metric,F,21,9,0,Dual band and BLE
+C65,0.5p,C_0402_1005Metric,F,11.32,9,180,Dual band and BLE
+L4,1nH,L_0201_0603Metric,F,11.8,8,90,Dual band and BLE
+C66,0.5p,C_0402_1005Metric,F,11.32,7,180,Dual band and BLE
+C62,1.5p,C_0402_1005Metric,F,14.68,9,0,Dual band and BLE
+L5,2.4nH,L_0201_0603Metric,F,14.2,8,90,Dual band and BLE
+C63,1.5p,C_0402_1005Metric,F,14.68,7,0,Dual band and BLE
+U5,LFD182G45DCHD481,LFD18,F,13,5.7,90,Dual band and BLE
+J1,U.FL-R-SMT-1,U.FL_Hirose_U.FL-R-SMT-1_Vertical,F,17,3.85,0,Dual band and BLE
+U6,LR2021,QFN-32-1EP_5x5mm_P0.5mm_EP3.6x3.6mm,F,14,37,0,868 MHz transceiver
+Y3,32 MHz 10ppm,Crystal_SMD_3225-4Pin_3.2x2.5mm,F,8.5,37,0,868 MHz transceiver
+C67,1n,C_0402_1005Metric,F,10,34,0,868 MHz transceiver
+C68,2u2,C_0402_1005Metric,F,10,33,0,868 MHz transceiver
+C69,1u,C_0402_1005Metric,F,11,41,0,868 MHz transceiver
+C70,2u2,C_0402_1005Metric,F,11,42,0,868 MHz transceiver
+C71,1u,C_0402_1005Metric,F,17.8,33.8,0,868 MHz transceiver
+C72,10p,C_0402_1005Metric,F,18.1,38.5,0,868 MHz transceiver
+C73,100n,C_0402_1005Metric,F,18.1,39.5,0,868 MHz transceiver
+C74,4u7,C_0402_1005Metric,F,18.1,40.6,0,868 MHz transceiver
+L6,2.2uH,L_0805_2012Metric,F,14.8,41.3,0,868 MHz transceiver
+R16,10k,R_0402_1005Metric,F,18.5,36,0,868 MHz transceiver
+R17,10k,R_0402_1005Metric,F,18.5,37,0,868 MHz transceiver
+L11,12nH,L_0402_1005Metric,F,15.8,33,0,868 MHz transceiver
+C81,47p,C_0402_1005Metric,F,17.6,32.6,0,868 MHz transceiver
+L12,4.7nH,L_0402_1005Metric,F,14.5,32.2,90,868 MHz transceiver
+C82,22p,C_0402_1005Metric,F,14.5,30.3,90,868 MHz transceiver
+C83,7.5p,C_0402_1005Metric,F,16,29.7,0,868 MHz transceiver
+L13,3.9nH,L_0402_1005Metric,F,14.5,28.5,90,868 MHz transceiver
+C84,1.8p,C_0402_1005Metric,F,15.5,28.5,90,868 MHz transceiver
+C89,3.9p,C_0402_1005Metric,F,16,27.3,0,868 MHz transceiver
+L15,2.4nH,L_0402_1005Metric,F,14.5,26.7,90,868 MHz transceiver
+C90,1.8p,C_0402_1005Metric,F,16,26,0,868 MHz transceiver
+L14,24nH,L_0402_1005Metric,F,13,32.5,90,868 MHz transceiver
+C87,2.2p,C_0402_1005Metric,F,11.6,32,180,868 MHz transceiver
+C88,18p,C_0402_1005Metric,F,13,27,90,868 MHz transceiver
+L24,22nH,L_0402_1005Metric,F,16,25,0,868 MHz transceiver
+C95,DNP tune,C_0402_1005Metric,F,16,24,0,868 MHz transceiver
+J2,U.FL-R-SMT-1,U.FL_Hirose_U.FL-R-SMT-1_Vertical,F,15.5,21.25,90,868 MHz transceiver
+U7,MIA-M10Q-01B-01,MIA,F,52,7,0,Navigation
+J3,U.FL-R-SMT-1,U.FL_Hirose_U.FL-R-SMT-1_Vertical,F,57.5,5.5,0,Navigation
+C96,1u,C_0402_1005Metric,F,48.3,5.5,0,Navigation
+C97,100n,C_0402_1005Metric,F,48.3,6.6,0,Navigation
+C98,100n,C_0402_1005Metric,F,51.5,10.4,0,Navigation
+C99,1u,C_0402_1005Metric,F,53.5,10.4,0,Navigation
+U8,MAX98357AETE+T,TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm,F,39,40,0,Audio
+C100,100n,C_0402_1005Metric,F,40,42.6,0,Audio
+C101,10u,C_0603_1608Metric,F,40,44,0,Audio
+R18,100k,R_0402_1005Metric,F,36,42,0,Audio
+J4,8 ohm BTL,Wire2,F,43,40,0,Audio
+MK1,ICS-43434,InvenSense_ICS-43434-6_3.5x2.65mm,F,69,45,0,Audio
+C102,100n,C_0402_1005Metric,F,69,42.4,0,Audio
+SW1,B3U-3000P,SW_SPST_B3U-3000P,F,3.25,36,90,Front and side controls
+R19,10k,R_0402_1005Metric,F,6.8,33,0,Front and side controls
+SW2,B3U-3000P,SW_SPST_B3U-3000P,F,3.25,16,90,Front and side controls
+R20,10k,R_0402_1005Metric,F,6.8,18,0,Front and side controls
+SW3,B3U-3000P,SW_SPST_B3U-3000P,F,28,48.75,180,Front and side controls
+R21,10k,R_0402_1005Metric,F,28,45.55,0,Front and side controls
+SW4,B3U-1000P,SW_SPST_B3U-1000P,B,72.5,26,0,Front and side controls
+R22,10k,R_0402_1005Metric,F,68,26,0,Front and side controls
+D1,WS2812B-2020-V6,LED_WS2812B-2020_PLCC4_2.0x2.0mm,B,72.5,29.15,180,Front and side controls
+R23,470,R_0402_1005Metric,F,68,28,0,Front and side controls
+TP10,PAD1,Probe,F,36,48,0,Front and side controls
+TP11,PAD2,Probe,F,38,48,0,Front and side controls
+TP12,PAD3,Probe,F,40,48,0,Front and side controls
+TP13,PAD4,Probe,F,42,48,0,Front and side controls
+TP14,PAD5,Probe,F,44,48,0,Front and side controls
+TP15,GND,Probe,F,46,48,0,Front and side controls
+TP16,3V3,Probe,F,48,48,0,Front and side controls
+J5,AXE530127,A4S_30,B,4.95,26,0,Touch and DSI
+R24,4.7k,R_0402_1005Metric,F,8,23,0,Touch and DSI
+R25,4.7k,R_0402_1005Metric,F,8,24,0,Touch and DSI
+C103,100n,C_0402_1005Metric,F,8,28,0,Touch and DSI
+C104,10u,C_0603_1608Metric,F,8,29.3,0,Touch and DSI
+R26,100k,R_0402_1005Metric,F,8,26,0,Touch and DSI
+J6,DM3D-SF,microSD_HC_Hirose_DM3D-SF,F,69.5,14,-90,Storage and USB
+R27,10k,R_0402_1005Metric,F,61.5,10.0,0,Storage and USB
+R28,10k,R_0402_1005Metric,F,61.5,11.5,0,Storage and USB
+R29,10k,R_0402_1005Metric,F,61.5,13.0,0,Storage and USB
+R30,10k,R_0402_1005Metric,F,61.5,14.5,0,Storage and USB
+R31,10k,R_0402_1005Metric,F,61.5,16.0,0,Storage and USB
+R32,10k,R_0402_1005Metric,F,61.5,17.5,0,Storage and USB
+C105,100n,C_0402_1005Metric,F,61.5,19,0,Storage and USB
+C106,10u,C_0603_1608Metric,F,61.5,20.4,0,Storage and USB
+J7,USB4105-GF-A,USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,F,73.1,35,90,Storage and USB
+R33,5.1k,R_0402_1005Metric,F,67,32,0,Storage and USB
+R34,5.1k,R_0402_1005Metric,F,67,38,0,Storage and USB
+R35,22,R_0402_1005Metric,F,37,34,0,Storage and USB
+R36,22,R_0402_1005Metric,F,37,35,0,Storage and USB
+D2,PESD5V0S1UL,D_SOD-882,F,65,33.5,0,Storage and USB
+D3,PESD5V0S1UL,D_SOD-882,F,65,34.6,0,Storage and USB
+D4,PESD5V0S1UL,D_SOD-882,F,65,35.7,0,Storage and USB
+D5,PESD5V0S1UL,D_SOD-882,F,65,36.8,0,Storage and USB
+U9,BQ24074RGTR,VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm,F,59,35,0,Power path
+R37,3.57k 1%,R_0402_1005Metric,F,57.5,32.2,0,Power path
+R38,3.24k 1%,R_0402_1005Metric,F,62,34,0,Power path
+TP17,CHG,Probe,F,62,36,0,Power path
+C107,1u,C_0402_1005Metric,F,60,32,0,Power path
+C108,4u7,C_0603_1608Metric,F,56,35,90,Power path
+C109,10u,C_0603_1608Metric,F,60,38,0,Power path
+J8,Protected 1S + NTC,Wire3,F,55,30,0,Power path
+U10,TPS63021DSJR,DSJ14,F,54,41,0,Power path
+L7,1.5uH 4A,L_Changjiang_FTC303015D,F,54,45,0,Power path
+C110,100n,C_0402_1005Metric,F,53,38,0,Power path
+C111,10u,C_0603_1608Metric,F,57.4,40.0,0,Power path
+C112,10u,C_0603_1608Metric,F,57.4,41.5,0,Power path
+C113,22u,C_0805_2012Metric,F,50.5,39.0,180,Power path
+C114,22u,C_0805_2012Metric,F,50.5,40.8,180,Power path
+C115,22u,C_0805_2012Metric,F,50.5,42.6,180,Power path
+U11,LSM6DSOTR,LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y,F,43,12,0,Motion and field sensing
+C116,100n,C_0402_1005Metric,F,42.4,14,0,Motion and field sensing
+C117,100n,C_0402_1005Metric,F,45.5,12.7,90,Motion and field sensing
+U12,LIS2MDLTR,LGA-12_2x2mm_P0.5mm,F,21.5,44,0,Motion and field sensing
+C118,220n,C_0402_1005Metric,F,21.35,45.9,0,Motion and field sensing
+C119,100n,C_0402_1005Metric,F,23.5,44,90,Motion and field sensing
+C120,100n,C_0402_1005Metric,F,21.65,42.1,0,Motion and field sensing
+C121,10u,C_0603_1608Metric,F,22.5,40.9,0,Motion and field sensing
+U13,DRV2605LDGSR,TSSOP-10_3x3mm_P0.5mm,F,54,22,0,Haptic feedback
+C122,1u,C_0402_1005Metric,F,51.6,19.7,0,Haptic feedback
+C123,1u,C_0402_1005Metric,F,56.5,19.7,0,Haptic feedback
+J9,C08-005 LRA,Wire2,F,59,22,0,Haptic feedback
+U14,MAX17048G+T10,TDFN-8-1EP_2x2mm_P0.5mm_EP0.8x1.2mm,F,51,33,180,Cell monitoring
+C124,100n,C_0402_1005Metric,F,53,32.7,90,Cell monitoring
+U15,W25N02KVZEIR,WSON-8-1EP_8x6mm_P1.27mm_EP3.4x4.3mm,F,39,6.25,0,Internal storage
+R39,10k,R_0402_1005Metric,F,33.5,4.4,90,Internal storage
+R40,10k,R_0402_1005Metric,F,44.5,6.1,90,Internal storage
+C125,100n,C_0402_1005Metric,F,44.5,4.2,90,Internal storage
+U16,TCA9536DGKR,VSSOP-8_3x3mm_P0.65mm,F,26.6,5.8,0,Button and card inputs
+C126,100n,C_0402_1005Metric,F,30.6,4.8,90,Button and card inputs

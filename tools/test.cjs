@@ -1,0 +1,239 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const { pathToFileURL } = require("node:url");
+const { JSDOM } = require("jsdom");
+const { createCanvas, loadImage } = require("@napi-rs/canvas");
+const read = (file) => fs.readFileSync(file, "utf8");
+async function test() {
+  const dom = new JSDOM(read("site/index.html"), {
+    runScripts: "outside-only",
+    pretendToBeVisual: true,
+  });
+  const w = dom.window,
+    d = w.document;
+  const surfaces = new WeakMap();
+  w.HTMLCanvasElement.prototype.getContext = function () {
+    if (!surfaces.has(this)) {
+      const ctx = createCanvas(this.width, this.height).getContext("2d");
+      const draw = ctx.drawImage.bind(ctx);
+      ctx.drawImage = (c, ...args) => draw(surfaces.get(c).canvas, ...args);
+      surfaces.set(this, ctx);
+    }
+    return surfaces.get(this);
+  };
+  d.fonts = { ready: Promise.resolve() };
+  w.matchMedia = () => ({ matches: false });
+  let step;
+  w.setInterval = (fn) => {
+    step = fn;
+  };
+  let time = 0;
+  Object.defineProperty(w.performance, "now", { value: () => time });
+  w.eval(read("site/sim.js"));
+  const find = (s) => d.querySelector(s);
+  assert.equal(d.querySelectorAll("input,button,select,textarea").length, 0);
+  assert.equal(find("#backlight, .ledCaption"), null);
+  const image = () => surfaces.get(find("#lcd")).canvas.toBuffer("image/png");
+  const pixel = (x, y) =>
+    Array.from(surfaces.get(find("#lcd")).getImageData(x, y, 1, 1).data);
+  let last = image();
+  for (const [ms, title] of [
+    [1100, "Field messages"],
+    [4200, "Field messages"],
+    [6000, "Trail map"],
+    [8800, "Trail map"],
+    [11700, "Trail map"],
+    [12600, "Radio · 868 MHz"],
+    [19000, "Heading & motion"],
+    [24200, "Voice memo"],
+    [28300, "Voice memo"],
+    [30200, "Field messages"],
+  ]) {
+    time = ms;
+    step();
+    assert.equal(find("#scene").textContent, title);
+    assert.equal(
+      find("#counter").textContent,
+      "0" + ((Math.floor(ms / 6000) % 5) + 1) + " / 05",
+    );
+    if (ms === 6000) assert.deepEqual(pixel(97, 303), [126, 252, 230, 255]);
+    if (ms === 11700) assert.deepEqual(pixel(470, 137), [126, 252, 230, 255]);
+    assert(!last.equals(image()), title);
+    last = image();
+    const [hue, rgb] = {
+      "Field messages": ["0deg", "#ff7402"],
+      "Trail map": ["195deg", "#458aff"],
+      "Radio · 868 MHz": ["150deg", "#02d7ff"],
+      "Heading & motion": ["105deg", "#26eb79"],
+      "Voice memo": ["310deg", "#ff305b"],
+    }[title];
+    assert.equal(find("#sim").style.getPropertyValue("--hue"), hue);
+    assert.equal(find("#lcd").dataset.rgb, rgb);
+    if (ms === 1100) assert(Number(find("#lcd").dataset.glow) > 1);
+  }
+  w.eval(read("site/parts.js"));
+  w.eval(read("site/atlas.js"));
+  assert.equal(d.querySelectorAll("#topMap li").length, 32);
+  assert.equal(d.querySelectorAll("#bottomMap li").length, 3);
+  assert.equal(w.phcBodies.length, 219);
+  for (const [ref, value, group, back, x, y, width, height] of w.phcBodies) {
+    const side = back ? "#bottomMap" : "#topMap";
+    const region = find(side + ' [data-part="' + ref + '"]');
+    assert(region, ref);
+    assert.equal(Number(region.getAttribute("x")) + width / 2, x);
+    assert.equal(Number(region.getAttribute("y")) + height / 2, y);
+    const tip = find(side + " .part-name");
+    region.dispatchEvent(new w.Event("pointerenter"));
+    assert(!tip.hidden);
+    assert(
+      tip.textContent.startsWith(ref + " · ") &&
+        tip.textContent.includes(value),
+    );
+    region.dispatchEvent(new w.Event("pointerleave"));
+    assert(tip.hidden);
+  }
+  const refs = new Set();
+  for (const [ref, , back, x, y, a, b] of w.phcLocations) {
+    assert(!refs.has(ref));
+    refs.add(ref);
+    const side = back ? "#bottomMap" : "#topMap";
+    const marker = find(side + ' [data-callout="' + ref + '"]');
+    marker.dispatchEvent(new w.Event("pointerenter"));
+    const row = find(side + " li.selected");
+    assert.equal(row.children[1].textContent, ref);
+    marker.dispatchEvent(new w.Event("pointerleave"));
+    row.focus();
+    assert.equal(
+      find(side + " .part-name strong").textContent,
+      ref + " · " + row.children[2].textContent,
+    );
+    row.blur();
+    assert(!find(side + " li.selected"));
+    for (const [other, , , reverse, cx, cy, width, height] of w.phcBodies) {
+      if (reverse !== back || other === ref) continue;
+      const dx = Math.max(0, Math.abs(cx - a) - width / 2);
+      const dy = Math.max(0, Math.abs(cy - b) - height / 2);
+      assert(Math.hypot(dx, dy) > 45, ref + " marker hides " + other);
+    }
+    const record = read("hardware/parts.csv")
+      .split("\n")
+      .find((r) => r.startsWith(ref + ","));
+    const [, , , face, px, py] = record.split(",");
+    assert.equal(face, back ? "B" : "F");
+    assert.equal(x, Math.round(1288 + 30.18 * (px - 39) * (back ? -1 : 1)));
+    assert.equal(y, Math.round(884 + 30.18 * (py - 26)));
+    for (const [other, , rev, , , cx, cy] of w.phcLocations)
+      if (rev === back && ref !== other)
+        assert(Math.hypot(cx - a, cy - b) > 88, ref + " overlaps " + other);
+  }
+  for (const image of d.querySelectorAll("img"))
+    assert(fs.existsSync("site/" + image.getAttribute("src")));
+  for (const link of d.querySelectorAll("a[href]")) {
+    const dest = link.getAttribute("href");
+    if (dest.startsWith("#")) assert(find(dest), dest);
+    else if (dest !== "../PHC-01.zip" || fs.existsSync("PHC-01.zip"))
+      assert(fs.existsSync("site/" + dest), dest);
+  }
+  await d.fonts.ready;
+  w.close();
+  console.log(
+    "PASS   autoplay loop, RGB glow, 219 part regions, 35 labels, image and file links",
+  );
+  globalThis.self = globalThis;
+  globalThis.createImageBitmap = async (blob) =>
+    loadImage(Buffer.from(await blob.arrayBuffer()));
+  const { GLTFLoader } = await import(
+    pathToFileURL(require.resolve("three/examples/jsm/loaders/GLTFLoader.js"))
+  );
+  const glb = fs.readFileSync("mechanical/PHC.glb");
+  const { scene } = await new GLTFLoader().parseAsync(
+    glb.buffer.slice(glb.byteOffset, glb.byteOffset + glb.byteLength),
+    "",
+  );
+  let count = 0;
+  scene.traverse((o) => {
+    if (!o.isMesh) return;
+    count++;
+    assert(o.geometry.attributes.color);
+    assert(
+      /^(pcb|battery|tray|bezel|glass|screws|cap|wire)_/.test(o.name),
+      o.name,
+    );
+  });
+  for (const name of [
+    "pcb_U1",
+    "pcb_U4",
+    "pcb_U6",
+    "pcb_U14",
+    "pcb_U15",
+    "pcb_U16",
+    "pcb_tracksF",
+    "pcb_tracksB",
+    "tray_LRA",
+    "wire_J2",
+    "pcb_D1",
+    "glass_active",
+    "tray_tray",
+    "bezel_bezel",
+  ])
+    assert(scene.getObjectByName(name));
+  assert.equal(count, 251);
+  assert.equal(scene.getObjectByName("PHC").scale.x, 0.001);
+  const shell = scene.getObjectByName("bezel_bezel");
+  assert(shell.material.normalMap?.image.width === 192 && shell.material.map);
+  assert(shell.geometry.attributes.normal);
+  assert(scene.getObjectByName("cap_action").material.emissiveMap);
+  assert(
+    scene.getObjectByName("glass_active").material.emissiveMap.image.width ===
+      600,
+  );
+  assert(scene.getObjectByName("screws_M1_6_1").material.metalness > 0.8);
+  const installed = {
+    bezel_bezel: [39, 26, 11.775],
+    tray_tray: [39, 26, 4.875],
+    cap_action: [72.5, 26, 12.745],
+    cap_plus: [0.4125, 36, 7.475],
+    cap_minus: [0.4125, 16, 7.475],
+    cap_sleep: [28, 51.275, 7.475],
+    pcb_carrier: [39, 26, 8.95],
+  };
+  for (const [name, center] of Object.entries(installed)) {
+    const geometry = scene.getObjectByName(name).geometry;
+    geometry.computeBoundingBox();
+    const bounds = geometry.boundingBox;
+    const actual = bounds.getCenter(bounds.min.clone()).toArray();
+    for (let i = 0; i < 3; i++)
+      assert(
+        Math.abs(actual[i] - center[i]) < 0.001,
+        name + " center " + actual,
+      );
+  }
+  assert(
+    read("site/assembly.js").includes(glb.toString("base64")),
+    "Stale 3D bundle",
+  );
+  const page = read("site/PHC.html");
+  assert(
+    ["sim", "parts", "atlas"].every((s) =>
+      page.includes(read("site/" + s + ".js")),
+    ) &&
+      [
+        "bottom.png",
+        ...Array.from({ length: 6 }, (_, i) => "layer" + (i + 1) + ".svg"),
+      ].every((s) =>
+        page.includes(fs.readFileSync("site/" + s).toString("base64")),
+      ) &&
+      page.includes(fs.readFileSync("site/board.png").toString("base64")) &&
+      page.includes(glb.toString("base64")),
+    "Stale portable page",
+  );
+  console.log(
+    "PASS   Three.js decoded",
+    count,
+    "individually named meshes with colors",
+  );
+}
+test().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});
