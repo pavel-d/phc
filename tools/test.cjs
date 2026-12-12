@@ -29,47 +29,243 @@ async function test() {
   };
   let time = 0;
   Object.defineProperty(w.performance, "now", { value: () => time });
-  w.eval(read("site/sim.js"));
   const find = (s) => d.querySelector(s);
-  assert.equal(d.querySelectorAll("input,button,select,textarea").length, 0);
+  const display = find("#lcd").getContext("2d");
+  const written = [];
+  const fillText = display.fillText.bind(display);
+  display.fillText = (value, ...args) => {
+    written.push(value);
+    fillText(value, ...args);
+  };
+  const onScreen = (value) =>
+    assert(written.includes(value), JSON.stringify(written));
+  const click = (selector) => {
+    const button = find(selector);
+    assert(button, selector);
+    written.length = 0;
+    button.click();
+  };
+  const tap = (name) => click('#touch [aria-label="' + name + '"]');
+  const advance = (ms) => {
+    time += ms;
+    written.length = 0;
+    step();
+  };
+  w.eval(read("site/offline-map.js"));
+  w.eval(read("site/sim.js"));
   assert.equal(find("#backlight, .ledCaption"), null);
   const image = () => surfaces.get(find("#lcd")).canvas.toBuffer("image/png");
-  const pixel = (x, y) =>
-    Array.from(surfaces.get(find("#lcd")).getImageData(x, y, 1, 1).data);
-  let last = image();
-  for (const [ms, title] of [
-    [1100, "Field messages"],
-    [4200, "Field messages"],
-    [6000, "Trail map"],
-    [8800, "Trail map"],
-    [11700, "Trail map"],
-    [12600, "Radio · 868 MHz"],
-    [19000, "Heading & motion"],
-    [24200, "Voice memo"],
-    [28300, "Voice memo"],
-    [30200, "Field messages"],
+  const statusPixels = () => display.getImageData(260, 0, 340, 56).data;
+  const status = statusPixels();
+  const fixedIndicators = () => display.getImageData(340, 0, 260, 56).data;
+  const clockAndBattery = fixedIndicators();
+  const view = () => find("#demo").dataset.view;
+  const touring = () => find("#demo").dataset.touring === "true";
+  const buttons = () =>
+    Array.from(d.querySelectorAll("#touch button"), (b) => b.ariaLabel);
+  const initial = image();
+  onScreen("St Albans");
+  assert.deepEqual(buttons(), [
+    "Messages",
+    "Map",
+    "Radio",
+    "Compass",
+    "Recorder",
+    "Settings",
+  ]);
+  assert.equal(find("#home,#tour,#zoom"), null);
+  assert.equal(d.querySelectorAll("#demo button:not(.slab *)").length, 1);
+  assert.equal(find(".key").ariaLabel, "Home");
+  assert.equal(find("#reset").ariaLabel, "Replay tour");
+  assert(touring());
+  for (const [ms, screen] of [
+    [5100, "Messages"],
+    [7600, "Messages"],
+    [11100, "Map"],
+    [20100, "Compass"],
+    [27100, "Radio"],
+    [33100, "Recorder"],
+    [39100, "Settings"],
+    [44100, "Settings"],
+    [48100, "Settings"],
+    [51100, "home"],
   ]) {
     time = ms;
     step();
-    assert.equal(find("#scene").textContent, title);
-    assert.equal(
-      find("#counter").textContent,
-      "0" + ((Math.floor(ms / 6000) % 5) + 1) + " / 05",
-    );
-    if (ms === 6000) assert.deepEqual(pixel(97, 303), [126, 252, 230, 255]);
-    if (ms === 11700) assert.deepEqual(pixel(470, 137), [126, 252, 230, 255]);
-    assert(!last.equals(image()), title);
-    last = image();
-    const [hue, rgb] = {
-      "Field messages": ["0deg", "#ff7402"],
-      "Trail map": ["195deg", "#458aff"],
-      "Radio · 868 MHz": ["150deg", "#02d7ff"],
-      "Heading & motion": ["105deg", "#26eb79"],
-      "Voice memo": ["310deg", "#ff305b"],
-    }[title];
-    assert.equal(find("#sim").style.getPropertyValue("--hue"), hue);
-    assert.equal(find("#lcd").dataset.rgb, rgb);
-    if (ms === 1100) assert(Number(find("#lcd").dataset.glow) > 1);
+    assert.equal(view(), screen);
+    assert.deepEqual(statusPixels(), status, screen);
+    if (ms === 7600) assert(Number(find("#lcd").dataset.glow) > 1);
+    if (ms === 44100) assert(buttons().includes("Wi-Fi off"));
+    if (ms === 48100) assert(buttons().includes("Bluetooth off"));
+  }
+  click(".down");
+  click(".key");
+  assert.equal(view(), "home");
+  assert(!touring());
+  click("#reset");
+  advance(12000);
+  assert.equal(view(), "Map");
+  onScreen("Clock Tower");
+  assert.deepEqual(buttons(), ["Zoom in", "Zoom out", "Recenter"]);
+  const beforeZoom = image();
+  tap("Zoom in");
+  assert(!touring());
+  assert(!image().equals(beforeZoom));
+  tap("Zoom out");
+  assert(image().equals(beforeZoom));
+  const touch = find("#touch");
+  touch.getBoundingClientRect = () => ({ width: 300 });
+  touch.setPointerCapture = () => {};
+  function pointer(type, x, y) {
+    const event = new w.Event(type, { bubbles: true });
+    Object.assign(event, {
+      clientX: x,
+      clientY: y,
+      pointerId: 1,
+      isPrimary: true,
+    });
+    touch.dispatchEvent(event);
+  }
+  pointer("pointerdown", 120, 100);
+  pointer("pointermove", 200, 150);
+  pointer("lostpointercapture", 200, 150);
+  assert(!image().equals(beforeZoom));
+  tap("Recenter");
+  assert(image().equals(beforeZoom));
+  advance(25000);
+  assert.equal(view(), "Map");
+  assert(!image().equals(beforeZoom));
+  onScreen("OFFLINE");
+  click(".key");
+  click("#reset");
+  assert(initial.equals(image()));
+  advance(22000);
+  tap("Lock bearing");
+  assert(!touring());
+  assert.deepEqual(buttons(), ["Clear bearing"]);
+  const lock = written.find((s) => s.startsWith("LOCKED"));
+  assert(lock);
+  const compass = image();
+  advance(9000);
+  onScreen(lock);
+  assert(!image().equals(compass));
+  tap("Clear bearing");
+  click(".key");
+  assert.equal(view(), "home");
+  click("#reset");
+  advance(11500);
+  click("#touch");
+  advance(18000);
+  assert.equal(view(), "Map");
+  click(".key");
+  tap("Messages");
+  tap("Reply");
+  tap("On my way.");
+  onScreen("On my way.");
+  tap("Open map");
+  advance(2100);
+  assert.equal(find("#lcd").dataset.rgb, "#ff7402");
+  advance(900);
+  assert.equal(find("#lcd").dataset.rgb, "#458aff");
+  click(".key");
+  tap("Messages");
+  onScreen("Copy. See you there!");
+  tap("Reply");
+  tap("Cancel");
+  click(".key");
+  tap("Radio");
+  tap("868.400 MHz");
+  onScreen("868.400");
+  tap("Hold");
+  const held = image();
+  advance(2000);
+  assert(held.equals(image()));
+  tap("+ 50");
+  onScreen("868.450");
+  tap("Resume");
+  click(".key");
+  tap("Compass");
+  assert.deepEqual(buttons(), ["Lock bearing"]);
+  click(".sleep");
+  assert.equal(find("#lcd").dataset.glow, "0");
+  tap("Wake screen");
+  onScreen("Compass");
+  find(".key").dispatchEvent(
+    new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+  );
+  tap("Recorder");
+  tap("Record");
+  advance(2500);
+  tap("Stop");
+  onScreen("00:02.5");
+  tap("Play");
+  advance(1000);
+  onScreen("PLAYING");
+  advance(1600);
+  onScreen("READY");
+  tap("Record");
+  advance(31000);
+  onScreen("00:30.0");
+  onScreen("READY");
+  click(".key");
+  tap("Settings");
+  tap("Wi-Fi · Basecamp");
+  tap("Ridge Lodge · Saved");
+  onScreen("Connecting…");
+  tap("Wi-Fi off");
+  advance(1500);
+  assert.deepEqual(buttons(), ["Wi-Fi on", "Back to Settings"]);
+  assert.notDeepEqual(statusPixels(), status);
+  assert.deepEqual(fixedIndicators(), clockAndBattery);
+  tap("Wi-Fi on");
+  tap("Visitor Wi-Fi · Open");
+  advance(1300);
+  tap("Visitor Wi-Fi · Connected");
+  tap("Ridge Lodge · Saved");
+  click(".key");
+  advance(1300);
+  assert.deepEqual(statusPixels(), status);
+  tap("Settings");
+  onScreen("Ridge Lodge");
+  tap("Bluetooth · On");
+  tap("Pocket GPS · Pair");
+  tap("Back to Bluetooth");
+  tap("Pocket GPS · Pair");
+  tap("Cancel");
+  tap("Pocket GPS · Pair");
+  tap("Pair");
+  onScreen("Pairing…");
+  advance(1400);
+  assert.notDeepEqual(statusPixels(), status);
+  tap("Pocket GPS · Connected");
+  assert.deepEqual(fixedIndicators(), clockAndBattery);
+  tap("Disconnect");
+  tap("Pocket GPS · Paired");
+  tap("Connect");
+  advance(1400);
+  tap("Bluetooth off");
+  tap("Bluetooth on");
+  tap("Pocket GPS · Paired");
+  tap("Forget");
+  assert(buttons().includes("Pocket GPS · Pair"));
+  tap("Back to Settings");
+  tap("Wallpaper · Dusk");
+  onScreen("Day");
+  tap("Key light · On");
+  assert.equal(find("#lcd").dataset.glow, "0");
+  tap("Distance · Metres");
+  click(".key");
+  tap("Map");
+  onScreen("300 ft");
+  click("#reset");
+  assert(initial.equals(image()));
+  assert(touring());
+  for (const app of buttons()) {
+    tap(app);
+    assert.equal(view(), app);
+    assert(!touring());
+    click(".key");
+    assert.equal(view(), "home");
   }
   w.eval(read("site/parts.js"));
   w.eval(read("site/atlas.js"));
@@ -132,7 +328,7 @@ async function test() {
   const githubLink = find('header a[href="' + project + '"]');
   assert(githubLink?.textContent.includes("GitHub"));
   for (const link of d.querySelectorAll("a[href]")) {
-    if (link === githubLink) continue;
+    if (link === githubLink || link.matches(".sim-info a")) continue;
     const dest = link.getAttribute("href");
     if (dest.startsWith("#")) assert(find(dest), dest);
     else if (dest !== "../PHC-01.zip" || fs.existsSync("PHC-01.zip"))
@@ -141,7 +337,7 @@ async function test() {
   await d.fonts.ready;
   w.close();
   console.log(
-    "PASS   autoplay loop, RGB glow, 219 part regions, 35 labels, image and file links",
+    "PASS   six interactive apps, device controls, tour, RGB glow, 219 part regions, 35 labels, image and file links",
   );
   globalThis.self = globalThis;
   globalThis.createImageBitmap = async (blob) =>
@@ -240,7 +436,7 @@ async function test() {
   );
   const page = read("site/PHC.html");
   assert(
-    ["sim", "parts", "atlas"].every((s) =>
+    ["offline-map", "sim", "parts", "atlas"].every((s) =>
       page.includes(read("site/" + s + ".js")),
     ) &&
       [

@@ -35,7 +35,7 @@ python tools/impedance.py
 python tools/rf.py
 python tools/tune.py
 tools/node_modules/.bin/esbuild tools/viewer.js --bundle --loader:.glb=binary --minify --outfile=site/assembly.js
-python tools/inline.py
+python tools/inline.py PHC-demo.html
 python tools/release.py
 node tools/test.cjs
 ```
@@ -47,6 +47,21 @@ node tools/test.cjs
 - The viewer build embeds the current GLB. The optional argument to `inline.py` is an output HTML filename for just the simulator. `release.py` checks positions against the source table, extracts track sums and via counts from KiCad 10, groups the parts and builds two archives. It verifies existing check reports and requires the Rev C population counts. It checks the radio, NAND and input expander connections on the saved PCB and derives the alternate U15 assembly and BOM from `hardware/storage.csv`. Always run fresh checks first. The packaged pages omit the link to the containing archive. The JavaScript tests exercise the simulator on a canvas, inspect local links, load the GLB and check part positions and embedded assets.
 - `checks/routing.csv` gives total planar copper segment length per net, excluding via barrels, component internals and zones. Multi-drop totals include branches. These are not propagation delays. The two routed DSI clock legs differ by 0.943 mm and the data legs by 0.041 mm. USB D+ and D− use different layer paths and have unequal track lengths. Review coupling, skew, return continuity, RF transitions, supply necks and impedance before fabrication.
 - Timestamps, generated identifiers and floating point output may differ across builds. The archive is an engineering handoff. It does not confer production approval.
+
+## Offline map
+
+The checked-in [St Albans layers](../site/offline-map.js) are derived from © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The demo draws them locally. Its sample track and labels use metres east and south of 51.748° N, 0.343° W. Each path starts with an absolute coordinate pair followed by relative steps. The export retains selected feature outlines with metre precision and omits polygon holes. This illustrative map is unsuitable for navigation.
+
+To refresh the layers, use [Geofabrik's Hertfordshire extract](https://download.geofabrik.de/europe/united-kingdom/england/hertfordshire.html) and Osmium. The original build used `hertfordshire-261201.osm.pbf` and Osmium 1.19.1. Check the sample track and labels when changing snapshots.
+
+```sh
+build=$(mktemp -d)
+osmium extract -b '-0.36,51.74,-0.32,51.768' -s smart hertfordshire-261201.osm.pbf -o "$build/albans.osm.pbf"
+osmium export "$build/albans.osm.pbf" -o "$build/albans.geojson"
+python tools/map.py "$build/albans.geojson"
+python tools/inline.py PHC-demo.html
+node tools/test.cjs
+```
 
 ## Check source formatting
 

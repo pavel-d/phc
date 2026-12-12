@@ -6,7 +6,7 @@
     <title>PHC–01 · Pocket Hacker Communicator</title>
     <meta
       name="description"
-      content="See PHC–01 in action. Follow a trail, watch field messages arrive and explore the six-layer board and 3D assembly of this programmable ESP32-P4 pager."
+      content="Try the PHC–01 touchscreen, send a simulated message, follow an offline route through St Albans and explore the six-layer board and 3D assembly of this programmable ESP32-P4 pager."
     />
     <meta property="og:title" content="PHC–01 · Pocket Hacker Communicator" />
     <meta property="og:type" content="website" />
@@ -56,35 +56,52 @@
             touchscreen and three internal antennas.
           </p>
         </div>
-        <div class="stage">
-          <img class="terrain" src="terrain.svg" alt="" />
-          <div class="instrument">
-            <div class="slab">
-              <b></b><b></b><b></b><b></b>
-              <div class="screen">
-                <canvas
-                  id="lcd"
-                  width="600"
-                  height="450"
-                  aria-label="Automatic demonstration of messages, navigation, radio, motion and audio"
-                ></canvas>
+        <div id="demo" role="group" aria-label="Interactive PHC–01 simulator">
+          <div class="stage">
+            <img class="terrain" src="terrain.svg" alt="" />
+            <div class="instrument">
+              <div class="slab">
+                <b></b><b></b><b></b><b></b>
+                <div class="screen">
+                  <canvas
+                    id="lcd"
+                    width="600"
+                    height="450"
+                    aria-label="PHC–01 display"
+                  ></canvas>
+                  <div id="touch"></div>
+                </div>
+                <button class="key" aria-label="Home" title="Home">
+                  <i></i>
+                </button>
+                <button class="sleep" aria-label="Sleep" title="Sleep"></button>
+                <button
+                  class="up"
+                  aria-label="Previous"
+                  title="Previous"
+                ></button>
+                <button class="down" aria-label="Next" title="Next"></button>
               </div>
-              <div class="key"><i></i></div>
-              <span class="sleep"></span><span class="up">+</span
-              ><span class="down">−</span>
             </div>
           </div>
-        </div>
-        <div class="readout">
-          <div class="meter"><span id="progress"></span></div>
-          <div>
-            <strong id="scene">Field messages</strong
-            ><span id="counter">01 / 05</span>
+          <div class="readout">
+            <div aria-live="polite">
+              <strong id="scene">Home</strong>
+              <small id="note">Tap the screen to take control.</small>
+            </div>
+            <button id="reset" title="Replay tour" aria-label="Replay tour">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 4v6h6M3 10a9 9 0 1 1 2 8" />
+              </svg>
+            </button>
           </div>
-          <small id="note"
-            >A message turns the RGB key amber and triggers a short haptic
-            tap.</small
-          >
+          <div class="sim-info">
+            Simulated inputs ·
+            <a href="https://www.openstreetmap.org/copyright"
+              >© OpenStreetMap contributors</a
+            >
+            · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>
+          </div>
         </div>
       </section>
       <div class="facts">
@@ -101,7 +118,7 @@
           <h2>Under the glass.</h2>
           <p>
             Four recessed screws hold the charcoal shell together. A
-            programmable RGB LED shines through the frosted action key. Messages
+            programmable RGB LED shines through the frosted Home key. Messages
             light it amber. A short pulse from the 8 mm linear actuator lets you
             feel a message arrive.
           </p>
@@ -409,6 +426,7 @@
     <footer>
       PHC–01 / POCKET HACKER COMMUNICATOR <a href="#sim">Back to top ↑</a>
     </footer>
+    <script src="offline-map.js"></script>
     <script src="sim.js"></script>
     <script src="parts.js"></script>
     <script src="atlas.js"></script>

@@ -1,4 +1,4 @@
-// Autoplay scenes share one 600 x 450 framebuffer with the CAD model.
+// The physical mockup and CAD model share this 600 × 450 framebuffer.
 (() => {
   const canvas = document.getElementById("lcd"),
     ctx = canvas.getContext("2d");
@@ -8,46 +8,36 @@
     dim = "#203d42",
     warm = "#ffae55";
   const tau = 2 * Math.PI;
-  const scenes = [
+  const apps = [
     {
-      draw: chat,
-      title: "Field messages",
-      screen: "MESSAGES",
-      note: "A message turns the RGB key amber and triggers a short haptic tap.",
+      name: "Messages",
+      color: "#ffaf56",
+      app: messages,
       hue: 0,
       rgb: "#ff7402",
     },
+    { name: "Map", color: "#7cdfff", app: navigate, hue: 195, rgb: "#458aff" },
+    { name: "Radio", color: "#73f3ca", app: tune, hue: 150, rgb: "#02d7ff" },
     {
-      draw: trailMap,
-      title: "Trail map",
-      screen: "MAP",
-      note: "Follow the blue trail from North Fork to the lookout with GNSS.",
-      hue: 195,
-      rgb: "#458aff",
-    },
-    {
-      draw: radio,
-      title: "Radio · 868 MHz",
-      screen: "SUB-GHZ",
-      note: "A channel sweep over the 868 MHz band.",
-      hue: 150,
-      rgb: "#02d7ff",
-    },
-    {
-      draw: compass,
-      title: "Heading & motion",
-      screen: "COMPASS",
-      note: "The accelerometer, gyroscope and magnetometer track each turn.",
+      name: "Compass",
+      color: "#aceb7e",
+      app: bearings,
       hue: 105,
       rgb: "#26eb79",
     },
     {
-      draw: audio,
-      title: "Voice memo",
-      screen: "AUDIO",
-      note: "A digital microphone records the note. The rear speaker plays it back.",
+      name: "Recorder",
+      color: "#ff839f",
+      app: recorder,
       hue: 310,
       rgb: "#ff305b",
+    },
+    {
+      name: "Settings",
+      color: "#c1adff",
+      app: settings,
+      hue: 230,
+      rgb: "#b097ff",
     },
   ];
   const el = (id) => document.getElementById(id);
@@ -77,173 +67,74 @@
     ctx.arc(x, y, r, a, b);
     ctx.stroke();
   }
-  function status(screen) {
-    text("14:27", 24, 38, 24, aqua);
-    text("/ " + screen, 135, 38, 21);
-    for (let n = 0; n < 4; n++)
-      box(425 + n * 7, 37 - (n + 1) * 5, 4, (n + 1) * 5, aqua);
-    box(473, 18, 38, 19, quiet, 3);
-    box(475, 20, 34, 15, "#071212");
-    box(477, 22, 27, 11, aqua);
-    box(512, 23, 3, 9, quiet);
-    text("87%", 530, 36, 20);
-    box(21, 55, 558, 1, dim);
-  }
-  function chat(t) {
-    text("# ridge-team", 24, 101, 30, aqua);
-    text("3 online", 573, 98, 19, quiet, "right");
-    let rows = [
-      ["ADA", "At the north fork. Which way?", "14:24"],
-      ["YOU", "Left. Follow the blue markers.", "14:25"],
-      ["ELI", "I can see the lookout.", "14:26"],
-      ["ADA", "Copy. See you up there.", "14:27"],
-    ];
-    rows.forEach(([name, msg, time], i) => {
-      let k =
-        i < 2 ? 1 : Math.min(1, Math.max(0, (t - (i === 2 ? 1.1 : 3.45)) * 5));
-      if (!k) return;
-      ctx.globalAlpha = k;
-      let y = 141 + i * 74 + 10 * (1 - k);
-      if (i === 3) box(13, y - 23, 574, 71, "#15332c", 9);
-      text(name, 26, y, 18, i === 1 ? warm : aqua);
-      text(time, 574, y, 17, quiet, "right");
-      text(msg, 26, y + 31, 24);
-      ctx.globalAlpha = 1;
-    });
-    if (t < 3.45)
-      text(t < 1.1 ? "ELI" : "ADA", 26, t < 1.1 ? 298 : 372, 18, quiet);
-    if (t < 3.45)
-      for (let i = 0; i < 3; i++)
-        arc(
-          92 + 14 * i,
-          (t < 1.1 ? 292 : 366) + 2 * Math.sin(t * 8 + i),
-          2,
-          quiet,
-          3,
-        );
-  }
-  const trail = [
-    [97, 303],
-    [118, 266],
-    [183, 242],
-    [211, 192],
-    [272, 177],
-    [311, 205],
-    [358, 199],
-    [407, 145],
-    [470, 137],
+  // Verulamium Park to the Clock Tower, in the metre grid from tools/map.py.
+  const city = "St Albans",
+    destination = "Clock Tower";
+  const track = [
+    [-103, 111],
+    [-155, 93],
+    [-180, 88],
+    [-207, 86],
+    [-223, 81],
+    [-257, 61],
+    [-292, 38],
+    [-347, -13],
+    [-358, -19],
+    [-360, -38],
+    [-361, -51],
+    [-366, -63],
+    [-371, -72],
+    [-359, -81],
+    [-318, -111],
+    [-296, -121],
+    [-242, -147],
+    [-218, -166],
+    [-193, -192],
+    [-155, -242],
+    [-91, -321],
+    [-81, -337],
+    [-74, -351],
+    [-47, -364],
+    [-26, -374],
+    [-13, -382],
+    [4, -401],
+    [23, -404],
+    [57, -394],
+    [82, -384],
+    [113, -371],
+    [122, -363],
+    [156, -346],
+    [160, -354],
+    [166, -353],
+    [173, -360],
   ];
   const distances = [0];
-  for (let i = 1; i < trail.length; i++) {
-    const [x, y] = trail[i],
-      [px, py] = trail[i - 1];
+  for (let i = 1; i < track.length; i++) {
+    const [x, y] = track[i],
+      [px, py] = track[i - 1];
     distances.push(distances[i - 1] + Math.hypot(x - px, y - py));
   }
-  function trailMap(t) {
-    const total = distances.at(-1);
-    const travelled = total * Math.min(1, t / 5.5);
-    const end = distances.findIndex(
-      (distance, i) => i > 0 && distance >= travelled,
+  function position(now) {
+    const distance = Math.min(
+      distances.at(-1),
+      324 + (now - state.started) * 1.46,
     );
-    const fraction =
-      (travelled - distances[end - 1]) / (distances[end] - distances[end - 1]);
-    const [px, py] = trail[end - 1],
-      [nx, ny] = trail[end];
-    const x = px + (nx - px) * fraction,
-      y = py + (ny - py) * fraction;
-    ctx.save();
-    ctx.beginPath();
-    ctx.roundRect(20, 68, 560, 302, 12);
-    ctx.clip();
-    box(20, 68, 560, 302, "#082328");
-    ctx.lineJoin = ctx.lineCap = "round";
-    // Elevation contours and a stream frame the two branches of the trail.
-    for (let j = -9; j < 18; j++) {
-      const line = [];
-      for (let u = 15; u < 595; u += 5) {
-        const v =
-          j * 21 +
-          0.32 * u +
-          37 * Math.sin(u * 0.021 + j * 0.26) +
-          11 * Math.sin(u * 0.045 + j * 0.3);
-        line.push([u, v]);
-      }
-      path(line, j % 4 === 0 ? "#266060" : "#164548", j % 4 === 0 ? 2 : 1.4);
-    }
-    const stream = [];
-    for (let u = 0; u <= 600; u += 5)
-      stream.push([
-        u,
-        385 - 0.217 * u + 15 * Math.sin(0.03 * u) + 5 * Math.cos(0.061 * u),
-      ]);
-    path(stream, "#0a374d", 16);
-    path(stream, "#1d7896", 6);
-    ctx.setLineDash([7, 8]);
-    path(
-      [
-        [12, 356],
-        trail[0],
-        [213, 293],
-        [290, 242],
-        [384, 259],
-        [464, 192],
-        [590, 175],
-      ],
-      quiet,
-      3,
-    );
-    ctx.setLineDash([]);
-    path(trail, "#001720", 13);
-    path(trail, "#458aff", 7);
-    path([...trail.slice(0, end), [x, y]], aqua, 6);
-    text("NORTH FORK", 44, 343, 21, ice);
-    text("LOOKOUT", 470, 109, 22, warm, "center");
-    arc(470, 137, 10, warm, 5);
-    text("N", 53, 105, 19, ice, "center");
-    path(
-      [
-        [44, 139],
-        [53, 115],
-        [62, 139],
-        [53, 133],
-        [44, 139],
-      ],
-      ice,
-      2,
-    );
-    path(
-      [
-        [452, 341],
-        [452, 348],
-        [552, 348],
-        [552, 341],
-      ],
-      ice,
-      2,
-    );
-    text("100 m", 502, 334, 18, ice, "center");
-    arc(x, y, 20 + 7 * Math.sin(t * 4), "#9efff666", 3);
-    arc(x, y, 10, "#03191f", 11);
-    arc(x, y, 10, ice, 5);
-    arc(x, y, 4, aqua, 8);
-    ctx.restore();
-    text("GNSS · 11 SAT", 24, 418, 23, aqua);
-    text(
-      travelled === total
-        ? "ARRIVED"
-        : Math.ceil(total - travelled) + " m to go",
-      575,
-      418,
-      24,
-      ice,
-      "right",
-    );
+    const i = distances.findIndex((d) => d >= distance);
+    const f = (distance - distances[i - 1]) / (distances[i] - distances[i - 1]);
+    const [x, y] = track[i - 1],
+      [nx, ny] = track[i];
+    return {
+      x: x + (nx - x) * f,
+      y: y + (ny - y) * f,
+      i,
+      remaining: distances.at(-1) - distance,
+    };
   }
-  function radio(t) {
-    text("868.300", 25, 120, 49, aqua);
+  function radio(t, channel = 4) {
+    text((868.1 + channel * 0.05).toFixed(3), 25, 120, 49, aqua);
     text("MHz", 245, 119, 22, quiet);
     text(
-      -94 + Math.round(4 * Math.sin(t * 5)) + " dBm",
+      Math.round(-119 + (342 - signalY(channel * 68.75, t)) / 6) + " dBm",
       571,
       116,
       22,
@@ -253,72 +144,36 @@
     for (let i = 0; i < 9; i++) box(23 + 69 * i, 152, 1, 222, dim);
     for (let i = 0; i < 5; i++) box(23, 153 + i * 55, 553, 1, dim);
     const pts = [];
-    for (let i = 0; i < 550; i++) {
-      let n =
-        8 * Math.sin(i * 1.83 - t * 8) +
-        6 * Math.cos(i * 5.7 + t * 11) +
-        4 * Math.sin(i * 0.48 + t * 2);
-      for (let [x, h] of [
-        [87, 38],
-        [275, 171],
-        [392, 72],
-        [452, 44],
-      ])
-        n +=
-          h *
-          Math.exp(-(((i - x) / 9) ** 2)) *
-          (0.9 + 0.1 * Math.sin(t * 4 + x));
-      pts.push([24 + i, 342 - n]);
-    }
+    for (let i = 0; i <= 550; i++) pts.push([24 + i, signalY(i, t)]);
     path(pts, aqua, 2.3);
-    box(298, 144, 2, 236, warm);
+    box(24 + channel * 68.75, 144, 2, 236, warm);
     for (let i = 0; i < 3; i++)
       text(
         ["868.1", "868.3", "868.5"][i],
         24 + 275 * i,
         411,
         20,
-        i === 1 ? warm : quiet,
+        i * 4 === channel ? warm : quiet,
         ["left", "center", "right"][i],
       );
   }
-  function compass(t) {
-    let angle = 43 + 42 * Math.sin(0.79 * t - 1.3);
-    arc(190, 248, 145, dim, 2);
-    for (let i = 0; i < 360; i += 5) {
-      let a = ((i - angle) * tau) / 360;
-      const pt = (r) => [190 + r * Math.sin(a), 248 - r * Math.cos(a)];
-      path(
-        [pt(136), pt(i % 45 ? 128 : 117)],
-        i % 45 ? quiet : aqua,
-        i % 45 ? 1 : 3,
-      );
-      if (i % 90 === 0) {
-        let [x, y] = pt(97);
-        text("NESW"[i / 90], x, y + 8, 25, i === 0 ? warm : ice, "center");
-      }
-    }
-    path(
-      [
-        [166, 273],
-        [190, 191],
-        [214, 273],
-        [190, 257],
-        [166, 273],
-      ],
-      aqua,
-      5,
-    );
-    text("HEADING", 367, 146, 19, quiet);
-    text(String(Math.round(angle)).padStart(3, "0") + "°", 363, 211, 61, aqua);
-    text("ROLL   " + (9 * Math.cos(t)).toFixed(1) + "°", 367, 275, 20);
-    text("PITCH  " + (7 * Math.sin(t)).toFixed(1) + "°", 367, 312, 20);
-    text("9 AXES", 367, 372, 19, warm);
+  function signalY(i, t) {
+    let n =
+      8 * Math.sin(i * 1.83 - t * 8) +
+      6 * Math.cos(i * 5.7 + t * 11) +
+      4 * Math.sin(i * 0.48 + t * 2);
+    for (let [x, h] of [
+      [68.75, 38],
+      [275, 171],
+      [412.5, 72],
+      [481.25, 44],
+    ])
+      n +=
+        h * Math.exp(-(((i - x) / 9) ** 2)) * (0.9 + 0.1 * Math.sin(t * 4 + x));
+    return 342 - n;
   }
-  function audio(t) {
-    const play = t >= 3,
-      p = (t % 3) / 3;
-    text(play ? "PLAYING" : "RECORDING", 24, 112, 24, play ? aqua : warm);
+  function audio(t, play, p, label) {
+    text(label, 24, 112, 24, play ? aqua : warm);
     text("MEMO_014", 570, 112, 21, quiet, "right");
     for (let i = 0; i < 106; i++) {
       let h =
@@ -338,47 +193,1224 @@
     box(26, 347, 548, 2, dim);
     box(26, 346, 548 * p, 4, aqua);
     text(
-      "00:0" + Math.floor(t % 3) + "." + Math.floor((t * 10) % 10),
+      "00:" + number(Math.floor(t)) + "." + Math.floor((t * 10) % 10),
       27,
       395,
       23,
     );
     text(play ? "SPEAKER" : "MEMS MIC", 572, 395, 21, quiet, "right");
   }
-  const sceneSeconds = 6;
   const number = (n) => String(n).padStart(2, "0");
-  let last = -1,
-    start = performance.now();
-  function draw() {
-    let elapsed = (performance.now() - start) / 1000;
-    const i = Math.floor(elapsed / sceneSeconds) % scenes.length,
-      t = elapsed % sceneSeconds;
-    const scene = scenes[i];
-    if (i !== last) {
-      el("scene").textContent = scene.title;
-      el("note").textContent = scene.note;
-      el("counter").textContent = number(i + 1) + " / " + number(scenes.length);
-      el("sim").style.setProperty("--hue", scene.hue + "deg");
-      canvas.dataset.rgb = scene.rgb;
-      last = i;
-    }
-    const pulse =
-      scene.draw === chat
-        ? Math.max(
-            ...[1.1, 3.45].map((a) => Math.exp(-(((t - a) / 0.21) ** 2))),
-          )
-        : 0;
-    const glow = 0.7 + 0.12 * Math.sin(elapsed * 3) + 0.38 * pulse;
-    el("sim").style.setProperty("--glow", glow);
-    el("progress").style.transform = "scaleX(" + t / sceneSeconds + ")";
-    canvas.dataset.glow = glow;
-    box(0, 0, 600, 450, "#040e12");
-    status(scene.screen);
-    scene.draw(t);
+  const demo = el("demo"),
+    touch = el("touch");
+  const key = demo.querySelector(".key"),
+    power = demo.querySelector(".sleep");
+  const seconds = () => performance.now() / 1000;
+  let sleeping = false,
+    active = null,
+    selected = 0;
+  let state = initialState(),
+    tourStart = state.started,
+    sceneIndex = -1;
+  function initialState() {
+    return {
+      started: seconds(),
+      chat: [
+        ["ADA", "We’re in Verulamium Park."],
+        ["ELI", "Take Abbey Mill Lane."],
+        ["ADA", "Meet at the Clock Tower?"],
+      ],
+      unread: true,
+      replying: false,
+      incoming: null,
+      zoom: 1,
+      center: null,
+      channel: 4,
+      freeze: null,
+      bearing: null,
+      flashUntil: 0,
+      memo: { duration: 3, mode: "ready", start: 0 },
+      daylight: false,
+      imperial: false,
+      led: true,
+      settingsPage: null,
+      wifi: { enabled: true, connected: "Basecamp", pending: null },
+      bluetooth: {
+        enabled: true,
+        connected: null,
+        pending: null,
+        paired: new Set(["Trail HR"]),
+      },
+      accessory: null,
+    };
   }
+  function setLabel(element, value) {
+    if (element.textContent !== value) element.textContent = value;
+  }
+  let manualNote = "";
+  function describe(title, note) {
+    setLabel(el("scene"), title);
+    manualNote = note;
+    setLabel(
+      el("note"),
+      tourStart === null
+        ? note
+        : "Tap the screen to take control. The illuminated key returns home.",
+    );
+    canvas.setAttribute("aria-label", title + " · " + note);
+  }
+  function light(app, glow = 0.8) {
+    const on = !sleeping && state.led;
+    el("sim").style.setProperty("--hue", app.hue + "deg");
+    el("sim").style.setProperty("--glow", on ? glow : 0);
+    canvas.dataset.rgb = on ? app.rgb : "#000000";
+    canvas.dataset.glow = on ? glow : 0;
+    key.classList.toggle("unlit", !on);
+  }
+  // The tour opens the same screens as touch input. Taking control leaves
+  // the current app and any background activity running.
+  const timeline = [
+    [0, null],
+    [5, 0],
+    [11, 1],
+    [20, 3],
+    [27, 2],
+    [33, 4],
+    [39, 5],
+    [43, 5, "wifi"],
+    [47, 5, "bluetooth"],
+  ];
+  function sceneAt(now) {
+    const elapsed = (now - tourStart) % 51;
+    return timeline.findLastIndex(([at]) => at <= elapsed);
+  }
+  function advanceTour(now) {
+    const index = sceneAt(now);
+    if (index === sceneIndex) return;
+    sceneIndex = index;
+    const [, app, page] = timeline[index];
+    if (app === null) {
+      state = initialState();
+      selected = 0;
+      home();
+    } else {
+      openApp(app);
+      if (page) state.settingsPage = page;
+      if (app === 0)
+        state.incoming = { at: now + 2.4, body: "I’ll wait by the entrance." };
+      if (app === 4) state.memo = { mode: "playing", start: now, duration: 4 };
+    }
+  }
+  function takeControl() {
+    if (tourStart === null) return;
+    tourStart = null;
+    demo.dataset.touring = "false";
+    setLabel(el("note"), manualNote);
+  }
+  // The same rectangles define the rendered controls and native touch targets.
+  // Keep their DOM nodes during animation so focus and in-flight taps survive.
+  let targets = [],
+    panelSelection = null,
+    adjust;
+  function target(label, x, y, w, h, run) {
+    targets.push({ label, x, y, w, h, run });
+  }
+  function syncTargets() {
+    targets.forEach(({ label, x, y, w, h, run }, i) => {
+      let button = touch.children[i];
+      if (!button) {
+        button = document.createElement("button");
+        touch.append(button);
+      }
+      if (button.ariaLabel !== label) button.setAttribute("aria-label", label);
+      const rect = [x, y, w, h].join(",");
+      if (button.dataset.rect !== rect) {
+        button.dataset.rect = rect;
+        button.style.cssText =
+          "left:" +
+          x / 6 +
+          "%;top:" +
+          y / 4.5 +
+          "%;width:" +
+          w / 6 +
+          "%;height:" +
+          h / 4.5 +
+          "%";
+      }
+      button.classList.toggle("pointed", panelSelection === i);
+      button.onclick = () => activate(run);
+    });
+    while (touch.children.length > targets.length)
+      touch.lastElementChild.remove();
+  }
+  function activate(run) {
+    takeControl();
+    panelSelection = null;
+    run();
+    draw();
+  }
+  function label(s, x, y, size, color = ice, align = "left") {
+    ctx.fillStyle = color;
+    ctx.font = "700 " + size + "px Manrope,sans-serif";
+    ctx.textAlign = align;
+    ctx.fillText(s, x, y);
+  }
+  function controls(items, primary = 0) {
+    const width = (584 - (items.length - 1) * 10) / items.length;
+    items.forEach(([s, run], i) => {
+      const x = 8 + i * (width + 10),
+        picked = i === primary;
+      box(x, 368, width, 74, picked ? active.color : "#1b2934", 14);
+      label(s, x + width / 2, 415, 29, picked ? "#07111b" : ice, "center");
+      target(s, x, 368, width, 74, run);
+    });
+  }
+  function bars(x, y) {
+    for (let i = 0; i < 4; i++)
+      box(x + i * 8, y - 6 - i * 5, 5, 6 + i * 5, ice, 1);
+    text("87%", x + 44, y, 23, ice);
+    box(x + 96, y - 20, 40, 21, ice, 4);
+    box(x + 99, y - 17, 34, 15, "#151b2b", 2);
+    box(x + 101, y - 15, 27, 11, aqua, 1);
+    box(x + 138, y - 14, 3, 9, ice, 1);
+  }
+  function statusBar() {
+    box(0, 0, 600, 56, "#0b1321");
+    if (active?.app === settings && state.settingsPage) {
+      path(
+        [
+          [35, 14],
+          [21, 28],
+          [35, 42],
+        ],
+        active.color,
+        4,
+      );
+      label(wireless[state.settingsPage].title, 55, 39, 30, active.color);
+      if (state.accessory)
+        target(
+          "Back to Bluetooth",
+          0,
+          0,
+          246,
+          56,
+          () => (state.accessory = null),
+        );
+      else target("Back to Settings", 0, 0, 246, 56, settingsRoot);
+    } else if (active) label(active.name, 20, 39, 30, active.color);
+    else text("RIDGE · 3 ONLINE", 20, 37, 21, ice);
+    if (state.bluetooth.connected)
+      wirelessIcon("bluetooth", 279, 27, 0.7, "#8bbfff");
+    if (state.wifi.connected) wirelessIcon("wifi", 319, 27, 0.69, ice);
+    text("14:27", 352, 37, 23, ice);
+    bars(440, 37);
+    box(0, 55, 600, 1, "#273443");
+  }
+  // A low-resolution panorama for the launcher. The ridgelines and tree
+  // silhouettes use a fixed seed so the wallpaper is stable across redraws.
+  function landscape(day) {
+    let seed = 71;
+    const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const sky = ctx.createLinearGradient(0, 0, 0, 160);
+    [
+      day ? "#134978" : "#101837",
+      day ? "#398bbd" : "#594683",
+      day ? "#79d7ed" : "#df6783",
+      day ? "#fff6c1" : "#ffb25f",
+    ].forEach((c, i) => sky.addColorStop(i / 3, c));
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, 600, 196);
+    if (!day)
+      for (let i = 0; i < 64; i++) {
+        const x = Math.floor(random() * 600),
+          y = Math.floor(random() * 92);
+        box(x, y, 2, 2, i % 4 ? "#fffc" : "#fff6");
+        if (i % 9 === 0) {
+          box(x - 2, y, 6, 2, "#fff9");
+          box(x, y - 2, 2, 6, "#fff9");
+        }
+      }
+    for (let i = -38; i <= 38; i += 2) {
+      const w = Math.round(Math.sqrt(38 ** 2 - i * i));
+      box(
+        423 - w,
+        104 + i,
+        2 * w,
+        2,
+        day ? "#fffde4" : i < 0 ? "#ffeb9e" : "#ffcd6d",
+      );
+    }
+    for (let i = 0; i < 30; i++) {
+      const x = 190 + Math.floor(random() * 400),
+        y = 63 + Math.floor(random() * 64);
+      box(x, y, random() * 66, 2, day ? "#ffffff66" : "#ffa8a066");
+    }
+    // Distant rooftops and the square cathedral tower against the evening sky.
+    for (let x = 0; x < 600; x += 4) {
+      const hill = 132 + Math.round(9 * Math.cos(x * 0.039) + random() * 6);
+      box(x, hill, 4, 196 - hill, day ? "#478397" : "#684977");
+    }
+    const shadow = day ? "#194055" : "#212142",
+      roof = day ? "#285568" : "#35305a";
+    for (let x = 0; x < 600; x += 20) {
+      const y = 140 + Math.floor(random() * 17);
+      box(x, y, 20, 196 - y, shadow);
+      for (let n = 0; n < 5; n++)
+        box(x + n * 2, y - n * 2, 20 - 4 * n, 2, roof);
+      if (random() > 0.55) box(x + 4, y - 13, 3, 12, roof);
+    }
+    box(351, 123, 197, 46, shadow);
+    box(349, 119, 201, 7, roof);
+    for (let x = 355; x < 545; x += 11) box(x, 129, 4, 11, "#ffbb72");
+    box(446, 89, 46, 70, shadow);
+    box(443, 87, 52, 5, roof);
+    for (let x = 446; x <= 488; x += 7) box(x, 82, 4, 7, shadow);
+    for (const x of [445, 487]) {
+      box(x, 76, 6, 26, shadow);
+      box(x + 2, 71, 2, 6, shadow);
+    }
+    for (const x of [453, 465, 477]) {
+      box(x, 100, 6, 13, "#e39a78");
+      box(x + 2, 98, 2, 3, "#e39a78");
+      box(x + 2, 102, 2, 11, shadow);
+    }
+    for (let x = 0; x < 600; x += 4) {
+      const y = Math.round(158 + 21 * Math.sin((x - 152) / 130));
+      const h = Math.floor((10 + Math.abs(x - 354) * 0.12) * (0.2 + random()));
+      const ink = "#090e1c";
+      box(x, y, 4, 197 - y, ink);
+      for (let n = 0; n < h; n += 3) {
+        const w = 1 + Math.floor(n * 0.13 * (0.45 + random()));
+        box(x - w, y - h + n, 2 * w, 3, ink);
+      }
+    }
+    const fade = ctx.createLinearGradient(0, 0, 260, 0);
+    fade.addColorStop(0, "#081029cd");
+    fade.addColorStop(1, "#08102900");
+    ctx.fillStyle = fade;
+    ctx.fillRect(0, 0, 260, 196);
+  }
+  const icons = [
+    [
+      "  ##########  ",
+      " ##        ## ",
+      "##          ##",
+      "#  ## ## ##  #",
+      "#  ## ## ##  #",
+      "#            #",
+      "##          ##",
+      " ###########  ",
+      "  ##  ##      ",
+      "  #####       ",
+      "  ##          ",
+    ],
+    [
+      "    ##     ## ",
+      "  ####   #### ",
+      "###  #####  ##",
+      "##   ###    ##",
+      "##   ##  #  ##",
+      "## # ##     ##",
+      "##   ##  #  ##",
+      "##   ###    ##",
+      "##  #####   ##",
+      " ####   ##### ",
+      " ##       ##  ",
+    ],
+    [
+      "      ##      ",
+      "      ##      ",
+      "      ##  ##  ",
+      "  ##  ##  ##  ",
+      "  ##  ##  ##  ",
+      "# ##  ##  ## #",
+      "# ##  ##  ## #",
+      "  ##  ##  ##  ",
+      "  ##  ##  ##  ",
+      "      ##      ",
+      "      ##      ",
+    ],
+    [
+      "     ####     ",
+      "   ##    ##   ",
+      "  #      ###  ",
+      " ##    ### ## ",
+      " #   ####   # ",
+      " #   #  #   # ",
+      " #  ####    # ",
+      " ## ###    ## ",
+      "  ###     #   ",
+      "   ##    ##   ",
+      "     ####     ",
+    ],
+    [
+      "     ####     ",
+      "    ######    ",
+      "    ######    ",
+      " ## ###### ## ",
+      " ## ###### ## ",
+      " ##  ####  ## ",
+      "  ##      ##  ",
+      "   ########   ",
+      "      ##      ",
+      "      ##      ",
+      "    ######    ",
+    ],
+    [
+      "     ####     ",
+      "  ## #### ##  ",
+      "  ##########  ",
+      "  ###    ###  ",
+      "####  ##  ####",
+      "####  ##  ####",
+      "####  ##  ####",
+      "  ###    ###  ",
+      "  ##########  ",
+      "  ## #### ##  ",
+      "     ####     ",
+    ],
+  ];
+  function launcher() {
+    describe(
+      "Home",
+      "Tap an app to open it. The illuminated key returns home.",
+    );
+    light(apps[selected]);
+    box(0, 0, 600, 450, "#090e1c");
+    landscape(state.daylight);
+    label(city, 18, 124, 64, "#fff");
+    text("SAT  12 DEC", 24, 158, 23, "#ffe0b8");
+    apps.forEach(({ name, color }, i) => {
+      const x = 10 + (i % 3) * 196,
+        y = 198 + Math.floor(i / 3) * 126;
+      const chosen = i === selected;
+      box(x, y, 188, 117, chosen ? color : "#1c2638", 16);
+      box(x + 3, y + 3, 182, 111, chosen ? "#121928" : "#141d2e", 14);
+      if (chosen) box(x + 3, y + 3, 182, 111, color + "22", 14);
+      icons[i].forEach((row, j) => {
+        for (let k = 0; k < row.length; k++)
+          if (row[k] === "#") box(x + 66 + k * 4, y + 17 + j * 4, 4, 4, color);
+      });
+      if (i === 0 && state.unread) box(x + 135, y + 13, 16, 16, "#ff8139", 8);
+      label(name, x + 94, y + 98, 28, "#f6f8ff", "center");
+      target(name, x, y, 188, 117, () => openApp(i));
+    });
+    adjust = (step) => {
+      selected = (selected + step + apps.length) % apps.length;
+    };
+  }
+  function messages() {
+    if (state.replying) {
+      describe(
+        "Quick reply",
+        "Pick a reply for the ridge team. The conversation is simulated.",
+      );
+      const replies = [
+        ["On my way.", "Copy. See you there!"],
+        ["Wait for me.", "We’ll wait by the cathedral."],
+        ["Share my progress", "Got it. I’ll check the map."],
+      ];
+      replies.forEach(([message, reply], i) => {
+        const y = 79 + i * 94;
+        box(10, y, 580, 84, "#172232", 14);
+        label(message, 32, y + 53, 30);
+        text("→", 556, y + 53, 30, warm, "right");
+        target(message, 10, y, 580, 84, () => {
+          state.chat.push([
+            "YOU",
+            i === 2 ? remaining(position(seconds())) : message,
+          ]);
+          state.incoming = { at: seconds() + 2, body: reply };
+          state.replying = false;
+        });
+      });
+      controls([["Cancel", () => (state.replying = false)]]);
+      return;
+    }
+    describe(
+      "Field messages",
+      state.incoming
+        ? "Ada is typing. Return home to see the unread indicator."
+        : "Reply to the team or open the route they’re following.",
+    );
+    label("# ridge-team", 20, 111, 30);
+    text(state.incoming ? "ADA ..." : "3 ONLINE", 578, 108, 22, aqua, "right");
+    state.chat.slice(-3).forEach(([who, body], i) => {
+      const y = 126 + 77 * i;
+      box(10, y, 580, 72, who === "YOU" ? "#39291f" : "#152332", 12);
+      text(who, 25, y + 26, 21, who === "YOU" ? warm : aqua);
+      label(body, 24, y + 59, 26);
+    });
+    const route = ["Open map", () => openApp(1)];
+    controls(
+      state.incoming
+        ? [route]
+        : [route, ["Reply", () => (state.replying = true)]],
+      state.incoming ? 0 : 1,
+    );
+  }
+  const scales = [0.4, 0.55, 1, 1.6];
+  // Cache the cartography separately from the route and labels. Dragging the
+  // map only changes the viewport, never the position reported by the receiver.
+  let baseMap;
+  function renderBase() {
+    const tile = document.createElement("canvas");
+    tile.width = 2688;
+    tile.height = 2176;
+    const g = tile.getContext("2d");
+    g.fillStyle = "#202735";
+    g.fillRect(0, 0, tile.width, tile.height);
+    g.scale(1.6, 1.6);
+    g.translate(840, 680);
+    g.lineJoin = g.lineCap = "round";
+    function paint(layer, color, width = 0) {
+      g.fillStyle = g.strokeStyle = color;
+      g.lineWidth = width || 1;
+      for (const coords of window.mapLayers[layer]) {
+        g.beginPath();
+        let [x, y] = coords;
+        g.moveTo(x, y);
+        for (let i = 2; i < coords.length; i += 2) {
+          x += coords[i];
+          y += coords[i + 1];
+          g.lineTo(x, y);
+        }
+        if (width) g.stroke();
+        else g.fill();
+      }
+    }
+    paint("green", "#234039");
+    paint("woods", "#17342f");
+    paint("water", "#113154");
+    paint("streams", "#184672", 7);
+    paint("parking", "#303743");
+    paint("buildings", "#373f4c");
+    paint("buildings", "#414957", 0.9);
+    g.setLineDash([5, 5]);
+    paint("paths", "#647971", 1.8);
+    g.setLineDash([]);
+    for (const [layer, color, width] of [
+      ["lanes", "#434e5b", 4],
+      ["streets", "#606b79", 7],
+      ["main", "#a3927e", 10],
+    ]) {
+      paint(layer, "#151e29", width + 3);
+      paint(layer, color, width);
+    }
+    return tile;
+  }
+  const clamp = (x, min, max) => Math.min(max, Math.max(min, x));
+  function camera(fix) {
+    const scale = scales[state.zoom];
+    const [endX, endY] = track.at(-1);
+    const [x, y] = state.center ?? [
+      fix.x + clamp((endX - fix.x) / 2, -122 / scale, 122 / scale),
+      fix.y + clamp((endY - fix.y) / 2, -85 / scale, 85 / scale),
+    ];
+    const limitX = 840 - 300 / scale,
+      limitY = 680 - 197 / scale;
+    return [clamp(x, -limitX, limitX), clamp(y, -limitY, limitY)];
+  }
+  function remaining(fix) {
+    if (!fix.remaining) return "At the " + destination;
+    return (
+      Math.ceil(fix.remaining * (state.imperial ? 3.28084 : 1)) +
+      (state.imperial ? " ft" : " m") +
+      " to go"
+    );
+  }
+  function heading(now) {
+    const t = now - state.started;
+    return (360 + 18 + 23 * Math.sin(t * 0.51) + 4 * Math.sin(t * 1.3)) % 360;
+  }
+  function navigate(now) {
+    describe(
+      "Offline map",
+      "Drag to pan. Use the side keys to zoom and the crosshair to follow your position.",
+    );
+    const fix = position(now),
+      scale = scales[state.zoom];
+    const [cx, cy] = camera(fix);
+    const project = ([x, y]) => [
+      300 + (x - cx) * scale,
+      253 + (y - cy) * scale,
+    ];
+    baseMap ??= renderBase();
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 56, 600, 394);
+    ctx.clip();
+    ctx.drawImage(
+      baseMap,
+      (cx + 840 - 300 / scale) * 1.6,
+      (cy + 680 - 197 / scale) * 1.6,
+      (600 / scale) * 1.6,
+      (394 / scale) * 1.6,
+      0,
+      56,
+      600,
+      394,
+    );
+    ctx.lineCap = ctx.lineJoin = "round";
+    function caption(s, x, y, size, color, angle = 0) {
+      const [u, v] = project([x, y]);
+      ctx.font = "700 " + size + "px Manrope,sans-serif";
+      const half = ctx.measureText(s).width / 2;
+      const w =
+        Math.abs(Math.cos(angle)) * half + Math.abs(Math.sin(angle)) * size;
+      const h = Math.abs(Math.sin(angle)) * half + size;
+      if (
+        u - w < 4 ||
+        u + w > 508 ||
+        v - h < 60 ||
+        v + h > 450 ||
+        (u - w < 157 && v - h < 114) ||
+        (u - w < 265 && v + h > 356) ||
+        (u + w > 298 && v + h > 380)
+      )
+        return;
+      ctx.save();
+      ctx.translate(u, v);
+      ctx.rotate(angle);
+      ctx.textAlign = "center";
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "#101c29ed";
+      ctx.strokeText(s, 0, 0);
+      ctx.fillStyle = color;
+      ctx.fillText(s, 0, 0);
+      ctx.restore();
+    }
+    caption("Verulamium Park", -552, -160, 22, "#a5d6b7");
+    caption("Cathedral", 44, -231, 21, "#e1d4ff");
+    caption(city, -104, -481, 27, "#f4f5f8");
+    caption("River Ver", -392, -242, 18, "#75beec", 0.94);
+    caption("Holywell Hill", 123, -28, 17, "#e4d3bd", -1.21);
+    if (state.zoom > 0) {
+      caption("London Rd", 394, -258, 18, "#e4d3bd", 0.43);
+      caption("Abbey Mill Ln", -213, -247, 18, "#d9e2ee", -0.9);
+      caption("Grove Rd", 22, 60, 17, "#d9e2ee", -1.45);
+      caption("Vintry Garden", 167, -258, 17, "#a5d6b7");
+    }
+    const route = track.map(project);
+    const [x, y] = project([fix.x, fix.y]);
+    path(route, "#10203b", 13);
+    path(route, "#559bff", 8);
+    path([...route.slice(0, fix.i), [x, y]], "#7b98b4", 7);
+    const [dx, dy] = route.at(-1);
+    arc(dx, dy, 9, "#192333", 10);
+    arc(dx, dy, 8, warm, 7);
+    const [endX, endY] = track.at(-1);
+    caption(destination, endX, endY - 22 / scale, 20, "#ffe2b5");
+    arc(x, y, 26 + 2 * Math.sin(now * 3), "#53b3ff44", 12);
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate((heading(now) * tau) / 360);
+    ctx.beginPath();
+    ctx.moveTo(0, -21);
+    ctx.lineTo(15, 15);
+    ctx.lineTo(0, 9);
+    ctx.lineTo(-15, 15);
+    ctx.closePath();
+    ctx.fillStyle = "#238aff";
+    ctx.fill();
+    ctx.strokeStyle = "white";
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    ctx.restore();
+    box(12, 68, 139, 40, "#0a1423ee", 10);
+    box(26, 82, 11, 11, aqua, 6);
+    text("OFFLINE", 48, 96, 21, ice);
+    box(12, 364, 245, 74, "#0a1423f5", 14);
+    label(fix.remaining ? destination : "Arrived", 29, 395, 25);
+    text(remaining(fix), 29, 424, 22, "#8fcaff");
+    const length = state.imperial ? 300 / 3.28084 : 100;
+    const width = length * scale;
+    box(399 - width / 2 - 15, 386, width + 30, 51, "#0b1622cc", 8);
+    text(state.imperial ? "300 ft" : "100 m", 399, 410, 19, ice, "center");
+    path(
+      [
+        [399 - width / 2, 417],
+        [399 - width / 2, 424],
+        [399 + width / 2, 424],
+        [399 + width / 2, 417],
+      ],
+      ice,
+      2,
+    );
+    adjust = (step) => {
+      state.zoom = clamp(state.zoom - step, 0, scales.length - 1);
+    };
+    for (const [i, name] of ["Zoom in", "Zoom out", "Recenter"].entries()) {
+      const v = 108 + i * 79 + (i === 2 ? 113 : 0);
+      const disabled =
+        (i === 0 && state.zoom === scales.length - 1) ||
+        (i === 1 && state.zoom === 0);
+      box(514, v - 36, 74, 72, "#0b1625ee", 15);
+      if (i < 2) {
+        path(
+          [
+            [536, v],
+            [566, v],
+          ],
+          disabled ? quiet : ice,
+          4,
+        );
+        if (!i)
+          path(
+            [
+              [551, v - 15],
+              [551, v + 15],
+            ],
+            disabled ? quiet : ice,
+            4,
+          );
+      } else {
+        const c = state.center ? ice : "#74baff";
+        arc(551, v, 14, c, 3);
+        arc(551, v, 3, c, 6);
+        for (let j = 0; j < 4; j++) {
+          const mark = (r) => [
+            551 + Math.sin((j * tau) / 4) * r,
+            v + Math.cos((j * tau) / 4) * r,
+          ];
+          path([mark(15), mark(20)], c, 3);
+        }
+      }
+      if (!disabled)
+        target(name, 514, v - 36, 74, 72, () => {
+          if (i === 2) state.center = null;
+          else adjust(i === 0 ? -1 : 1);
+        });
+    }
+    ctx.restore();
+  }
+  let drag = null;
+  touch.addEventListener("pointerdown", (event) => {
+    if (active?.app !== navigate || event.target !== touch || !event.isPrimary)
+      return;
+    const rect = touch.getBoundingClientRect();
+    drag = {
+      x: event.clientX,
+      y: event.clientY,
+      center: camera(position(seconds())),
+      ratio: 600 / rect.width / scales[state.zoom],
+      id: event.pointerId,
+    };
+    touch.setPointerCapture(event.pointerId);
+  });
+  touch.addEventListener("pointermove", (event) => {
+    if (drag?.id !== event.pointerId || active?.app !== navigate) return;
+    state.center = [
+      drag.center[0] + (drag.x - event.clientX) * drag.ratio,
+      drag.center[1] + (drag.y - event.clientY) * drag.ratio,
+    ];
+    state.center = camera(position(seconds()));
+    draw();
+  });
+  touch.addEventListener("lostpointercapture", () => (drag = null));
+
+  function tune(now) {
+    describe(
+      "Radio · 868 MHz",
+      "Tap a peak or step through the simulated spectrum in 50 kHz increments.",
+    );
+    const frozen = state.freeze !== null;
+    ctx.save();
+    ctx.translate(0, 22);
+    ctx.scale(1, 0.8);
+    radio(state.freeze ?? now, state.channel);
+    ctx.restore();
+    for (let i = 0; i < 9; i++) {
+      target(
+        (868.1 + i * 0.05).toFixed(3) + " MHz",
+        Math.max(0, 24 + (i - 0.5) * 68.75),
+        72,
+        i === 0 || i === 8 ? 58 : 68.75,
+        282,
+        () => (state.channel = i),
+      );
+    }
+    adjust = (step) => (state.channel = (state.channel + 9 + step) % 9);
+    controls(
+      [
+        ["− 50", () => adjust(-1)],
+        [
+          frozen ? "Resume" : "Hold",
+          () => (state.freeze = frozen ? null : seconds()),
+        ],
+        ["+ 50", () => adjust(1)],
+      ],
+      1,
+    );
+  }
+  function bearings(now) {
+    describe("Compass", "Lock a bearing to see how far you turn away from it.");
+    const angle = heading(now);
+    const degrees = (a) => String(Math.round(a) % 360).padStart(3, "0") + "°";
+    const point = (a, r) => [
+      166 + Math.sin(((a - angle) * tau) / 360) * r,
+      212 - Math.cos(((a - angle) * tau) / 360) * r,
+    ];
+    box(19, 65, 294, 294, "#111f29", 147);
+    arc(166, 212, 146, "#314552", 2);
+    for (let i = 0; i < 360; i += 5) {
+      const strong = i % 30 === 0;
+      path(
+        [point(i, 137), point(i, strong ? 118 : 129)],
+        i === 0 ? warm : strong ? ice : quiet,
+        strong ? 4 : 2,
+      );
+      if (i % 90 === 0) {
+        const [x, y] = point(i, 93);
+        label("NESW"[i / 90], x, y + 10, 29, i === 0 ? warm : ice, "center");
+      }
+    }
+    const locked = state.bearing !== null;
+    if (locked)
+      path([point(state.bearing, 66), point(state.bearing, 141)], warm, 5);
+    const green = active.color;
+    path(
+      [
+        [151, 75],
+        [166, 91],
+        [181, 75],
+      ],
+      green,
+      5,
+    );
+    path(
+      [
+        [146, 239],
+        [166, 160],
+        [186, 239],
+        [166, 226],
+        [146, 239],
+      ],
+      green,
+      5,
+    );
+    const cardinal = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][
+      Math.round(angle / 45) % 8
+    ];
+    text("HEADING  " + cardinal, 345, 121, 24, quiet);
+    text(degrees(angle), 339, 197, 76, green);
+    if (locked) {
+      const delta = Math.round(((state.bearing - angle + 540) % 360) - 180);
+      text("LOCKED " + degrees(state.bearing), 345, 260, 24, warm);
+      label(
+        delta === 0
+          ? "On bearing"
+          : Math.abs(delta) + "° " + (delta > 0 ? "right" : "left"),
+        345,
+        307,
+        30,
+      );
+    } else {
+      text("ROLL   " + (3 * Math.cos(now)).toFixed(1) + "°", 345, 259, 23);
+      text(
+        "PITCH  " + (4 * Math.sin(now * 0.7)).toFixed(1) + "°",
+        345,
+        301,
+        23,
+      );
+    }
+    controls([
+      [
+        locked ? "Clear bearing" : "Lock bearing",
+        () => (state.bearing = locked ? null : angle),
+      ],
+    ]);
+  }
+
+  function recorder(now) {
+    const memo = state.memo,
+      recording = memo.mode === "recording",
+      playing = memo.mode === "playing";
+    const elapsed = playing ? now - memo.start : memo.duration;
+    describe(
+      "Voice memo",
+      "Record up to 30 simulated seconds, then replay the waveform. No sound is captured or played.",
+    );
+    ctx.save();
+    ctx.translate(0, 28);
+    ctx.scale(1, 0.8);
+    audio(
+      elapsed,
+      !recording,
+      recording ? elapsed / 30 : playing ? elapsed / memo.duration : 1,
+      memo.mode.toUpperCase(),
+    );
+    ctx.restore();
+    function begin(mode) {
+      memo.mode = mode;
+      memo.start = seconds();
+      if (mode === "recording") memo.duration = 0;
+    }
+    if (recording || playing)
+      controls([
+        [
+          "Stop",
+          () => {
+            if (recording)
+              memo.duration = Math.min(
+                30,
+                Math.max(0.1, seconds() - memo.start),
+              );
+            memo.mode = "ready";
+          },
+        ],
+      ]);
+    else
+      controls([
+        ["Record", () => begin("recording")],
+        ["Play", () => begin("playing")],
+      ]);
+  }
+  const wireless = {
+    wifi: {
+      title: "Wi-Fi",
+      color: "#77e7cd",
+      items: ["Basecamp", "Ridge Lodge", "Visitor Wi-Fi"],
+    },
+    bluetooth: {
+      title: "Bluetooth",
+      color: "#8bbfff",
+      items: ["Trail HR", "Pocket GPS", "Cadence 02"],
+    },
+  };
+  function wirelessIcon(kind, x, y, scale, color) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    ctx.lineCap = ctx.lineJoin = "round";
+    if (kind === "wifi") {
+      for (const r of [13, 22, 31])
+        arc(0, 14, r, color, 4, -tau * 0.37, -tau * 0.13);
+      box(-3, 10, 6, 6, color, 3);
+    } else {
+      path(
+        [
+          [-12, -11],
+          [11, 10],
+          [0, 19],
+          [0, -19],
+          [11, -10],
+          [-12, 11],
+        ],
+        color,
+        4,
+      );
+    }
+    ctx.restore();
+  }
+  function settingsRoot() {
+    state.settingsPage = null;
+    state.accessory = null;
+  }
+  function settingsRow(y, name, value, run, kind = null) {
+    const color = kind ? wireless[kind].color : active.color;
+    box(10, y, 580, 70, "#172232", 13);
+    if (kind) wirelessIcon(kind, 51, y + 35, 0.9, color);
+    label(name, kind ? 91 : 31, y + 45, 28);
+    label(value, kind ? 526 : 561, y + 44, 25, color, "right");
+    if (kind)
+      path(
+        [
+          [550, y + 25],
+          [560, y + 35],
+          [550, y + 45],
+        ],
+        quiet,
+        3,
+      );
+    target(name + " · " + value, 10, y, 580, 70, run);
+  }
+  function settings() {
+    if (state.settingsPage) return connections(state.settingsPage);
+    describe(
+      "Settings",
+      "Choose a wireless connection or change the display and distance units.",
+    );
+    for (const [i, kind] of Object.keys(wireless).entries()) {
+      const radio = state[kind];
+      const value = radio.pending
+        ? "Connecting…"
+        : (radio.connected ?? (radio.enabled ? "On" : "Off"));
+      settingsRow(
+        65 + i * 77,
+        wireless[kind].title,
+        value,
+        () => (state.settingsPage = kind),
+        kind,
+      );
+    }
+    const rows = [
+      ["Wallpaper", "daylight", "Dusk", "Day"],
+      ["Distance", "imperial", "Metres", "Feet"],
+      ["Key light", "led", "Off", "On"],
+    ];
+    rows.forEach(([name, key, off, on], i) => {
+      settingsRow(
+        219 + i * 77,
+        name,
+        state[key] ? on : off,
+        () => (state[key] = !state[key]),
+      );
+    });
+  }
+  function connect(radio, name) {
+    radio.pending = { name, at: seconds() + 1.2 };
+    state.accessory = null;
+  }
+  function accessoryDetails(radio) {
+    const name = state.accessory;
+    const paired = radio.paired.has(name);
+    const connected = radio.connected === name;
+    label(name, 300, 166, 40, ice, "center");
+    text(
+      connected ? "Connected" : paired ? "Paired" : "Pair with this device?",
+      300,
+      222,
+      26,
+      quiet,
+      "center",
+    );
+    const items = [["Cancel", () => (state.accessory = null)]];
+    if (paired)
+      items.push([
+        "Forget",
+        () => {
+          if (connected) radio.connected = null;
+          radio.paired.delete(name);
+          state.accessory = null;
+        },
+      ]);
+    if (connected)
+      items.push([
+        "Disconnect",
+        () => {
+          radio.connected = null;
+          state.accessory = null;
+        },
+      ]);
+    else items.push([paired ? "Connect" : "Pair", () => connect(radio, name)]);
+    controls(items, items.length - 1);
+  }
+  function connections(kind) {
+    const radio = state[kind],
+      { title, items, color } = wireless[kind];
+    const bt = kind === "bluetooth";
+    describe(
+      title,
+      bt
+        ? "Choose an accessory to pair, reconnect or forget it."
+        : "Select a network to join it. Tap the connected network to disconnect.",
+    );
+    if (state.accessory) return accessoryDetails(radio);
+    box(10, 66, 580, 78, "#1a2938", 14);
+    wirelessIcon(kind, 51, 105, 0.95, color);
+    label(title, 91, 116, 30);
+    box(486, 84, 81, 42, radio.enabled ? color : "#455466", 21);
+    box(
+      radio.enabled ? 529 : 490,
+      88,
+      34,
+      34,
+      radio.enabled ? "#0d2032" : ice,
+      17,
+    );
+    target(title + (radio.enabled ? " off" : " on"), 10, 66, 580, 78, () => {
+      radio.enabled = !radio.enabled;
+      radio.connected = radio.pending = null;
+    });
+    if (!radio.enabled) {
+      label(title + " is off", 300, 265, 31, ice, "center");
+      text(
+        bt ? "Turn on to find accessories" : "Turn on to find networks",
+        300,
+        312,
+        23,
+        quiet,
+        "center",
+      );
+      return;
+    }
+    text(bt ? "DEVICES" : "NETWORKS", 24, 181, 22, quiet);
+    items.forEach((name, i) => {
+      const pending = radio.pending?.name === name;
+      const connected = radio.connected === name;
+      let value;
+      if (pending)
+        value = bt && !radio.paired.has(name) ? "Pairing…" : "Connecting…";
+      else if (connected) value = "Connected";
+      else if (bt) value = radio.paired.has(name) ? "Paired" : "Pair";
+      else value = name === "Visitor Wi-Fi" ? "Open" : "Saved";
+      const y = 195 + i * 84;
+      box(10, y, 580, 76, connected ? "#173435" : "#172232", 14);
+      label(name, 32, y + 48, 28);
+      label(
+        value,
+        559,
+        y + 47,
+        24,
+        connected ? aqua : pending ? warm : color,
+        "right",
+      );
+      target(name + " · " + value, 10, y, 580, 76, () => {
+        if (pending) {
+          radio.pending = null;
+          return;
+        }
+        radio.pending = null;
+        if (bt) state.accessory = name;
+        else if (connected) radio.connected = null;
+        else connect(radio, name);
+      });
+    });
+  }
+  function openApp(i) {
+    selected = i;
+    active = apps[i];
+    sleeping = false;
+    state.replying = false;
+    settingsRoot();
+    if (i === 0) state.unread = false;
+  }
+  function home() {
+    active = null;
+    sleeping = false;
+  }
+  function advanceSimulation(now) {
+    for (const radio of [state.wifi, state.bluetooth]) {
+      if (radio.pending && now >= radio.pending.at) {
+        radio.connected = radio.pending.name;
+        radio.paired?.add(radio.connected);
+        radio.pending = null;
+      }
+    }
+    if (state.incoming && now >= state.incoming.at) {
+      state.chat.push(["ADA", state.incoming.body]);
+      state.chat = state.chat.slice(-3);
+      state.incoming = null;
+      state.flashUntil = now + 0.8;
+      state.unread = sleeping || active !== apps[0];
+    }
+    const memo = state.memo;
+    if (memo.mode === "recording")
+      memo.duration = Math.min(now - memo.start, 30);
+    if (
+      (memo.mode === "recording" && memo.duration >= 30) ||
+      (memo.mode === "playing" && now - memo.start >= memo.duration)
+    )
+      memo.mode = "ready";
+  }
+  function draw() {
+    const now = seconds();
+    if (tourStart !== null) advanceTour(now);
+    advanceSimulation(now);
+    targets = [];
+    adjust = null;
+    demo.dataset.view = sleeping ? "sleep" : (active?.name ?? "home");
+    demo.dataset.touring = String(tourStart !== null);
+    power.title = sleeping ? "Wake" : "Sleep";
+    power.setAttribute("aria-label", power.title);
+    if (sleeping) {
+      box(0, 0, 600, 450, "#000");
+      light(apps[0]);
+      describe("Sleeping", "Tap the screen or the top key to wake the device.");
+      target("Wake screen", 0, 0, 600, 450, wake);
+      adjust = wake;
+    } else {
+      if (active) {
+        box(0, 0, 600, 450, "#070f19");
+        light(active);
+        active.app(now);
+      } else launcher();
+      statusBar();
+    }
+    if (state.flashUntil && !sleeping) {
+      if (now < state.flashUntil) light(apps[0], 1.35);
+      else state.flashUntil = 0;
+    }
+    syncTargets();
+  }
+  function move(step) {
+    takeControl();
+    if (adjust) return adjust(step);
+    const items = Array.from(touch.children);
+    const i = panelSelection ?? items.indexOf(document.activeElement);
+    panelSelection =
+      i < 0
+        ? step > 0
+          ? 0
+          : items.length - 1
+        : (i + step + items.length) % items.length;
+    items[panelSelection].focus({ preventScroll: true });
+  }
+  function wake() {
+    sleeping = false;
+    if (active === apps[0]) state.unread = false;
+  }
+  function bind(node, run) {
+    node.onclick = () => activate(run);
+  }
+  const stage = demo.querySelector(".stage");
+  // Stop before a scene transition can replace a pressed target. The normal
+  // click handler still runs, including for keyboard or assistive activation.
+  stage.addEventListener("pointerdown", takeControl, true);
+  stage.addEventListener("click", takeControl, true);
+  bind(key, home);
+  for (const [name, step] of [
+    [".up", -1],
+    [".down", 1],
+  ]) {
+    demo.querySelector(name).onclick = () => {
+      move(step);
+      draw();
+    };
+  }
+  bind(power, () => {
+    if (sleeping) wake();
+    else {
+      sleeping = true;
+    }
+  });
+  bind(el("reset"), () => {
+    sceneIndex = -1;
+    tourStart = seconds();
+  });
+  demo.addEventListener("keydown", (event) => {
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
+    const step = { ArrowUp: -1, ArrowLeft: -1, ArrowRight: 1, ArrowDown: 1 }[
+      event.key
+    ];
+    if (event.key === "Escape") {
+      panelSelection = null;
+      home();
+    } else if (step) move(step);
+    else return;
+    takeControl();
+    event.preventDefault();
+    draw();
+    if (!active && !sleeping)
+      touch.children[selected].focus({ preventScroll: true });
+  });
   draw();
   document.fonts.ready.then(draw);
   setInterval(() => {
-    if (!document.hidden) draw();
+    if (document.hidden) return;
+    if (
+      (tourStart !== null && sceneAt(seconds()) !== sceneIndex) ||
+      (state.wifi.pending && seconds() >= state.wifi.pending.at) ||
+      (state.bluetooth.pending && seconds() >= state.bluetooth.pending.at) ||
+      (state.incoming && seconds() >= state.incoming.at) ||
+      (state.flashUntil && seconds() >= state.flashUntil && !sleeping) ||
+      (!sleeping &&
+        (active === apps[1] ||
+          (active === apps[2] && state.freeze === null) ||
+          (active === apps[4] && state.memo.mode !== "ready") ||
+          active === apps[3]))
+    )
+      draw();
   }, 80);
 })();

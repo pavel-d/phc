@@ -26,7 +26,7 @@ page = (
     .read_text()
     .replace('<link rel="stylesheet" href="style.css" />', "<style>" + css + "</style>")
 )
-for name in ("sim", "parts", "atlas", "assembly"):
+for name in ("offline-map", "sim", "parts", "atlas", "assembly"):
     src = (site / (name + ".js")).read_text().replace("</script", "<\\/script")
     page, n = re.subn(
         '<script src="' + name + r'\.js"(?: defer)?></script>',
@@ -45,23 +45,25 @@ if len(sys.argv) > 1:
     sim = page.split('<section id="sim">')[1].split("</section>")[0]
     styles = """
  html,body{padding:0;background:transparent}
+ body{max-width:1000px;color:var(--foreground,light-dark(#191b19,#f8f8f4))}
  #sim{margin:0;padding:0;border:none}
  .copy{display:none}
- .stage{width:100%;margin:0;aspect-ratio:1.85}
- .instrument{width:58%}
- .readout{max-width:none;width:100%;margin:18px 0 0;color:light-dark(#111,#eee)}
- .readout small,#counter{color:light-dark(#555,#ccc)}
- :root{color-scheme:light dark}
- .readout small{min-height:3em}
- @media(max-width:500px){.stage{aspect-ratio:1.16}.instrument{width:78%}}
+ .stage{aspect-ratio:1.4;border-radius:var(--radius,8px)}
+ .instrument{width:88%}
+ .readout small,.sim-info{color:var(--muted-foreground,light-dark(#555,#ccc))}
+ :root{color-scheme:light dark;--line:var(--border,light-dark(#cccdc6,#525252))}
+ @media(max-width:500px){.stage{aspect-ratio:1.3}.instrument{width:93%}}
  """
     Path(sys.argv[1]).write_text(
-        "<style>"
+        '<!doctype html><html lang="en"><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        "<title>PHC–01 · Interactive demo</title><style>"
         + css
         + styles
         + '</style><section id="sim">'
         + sim
         + "</section><script>"
+        + (site / "offline-map.js").read_text()
         + (site / "sim.js").read_text()
-        + "</script>"
+        + "</script></html>"
     )
