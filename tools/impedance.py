@@ -7,6 +7,22 @@ import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import spsolve
 from scipy.constants import epsilon_0, c
+from stackup import (
+    STACK,
+    DIELECTRICS,
+    COPPER,
+    MASK_FIELD,
+    MASK_TRACE,
+    MASK_DK,
+    RF_WIDTH,
+    PAIR_WIDTH,
+)
+
+HEIGHT = DIELECTRICS[0][1] * 1000
+DK = DIELECTRICS[0][2]
+OUTER = COPPER[0] * 1000
+RF = round(RF_WIDTH * 1000)
+PAIR = round(PAIR_WIDTH * 1000)
 
 
 def nodes(edges, step):
@@ -31,7 +47,7 @@ def capacitance(width, height, thickness, dk, mask, mask_dk, gap, odd, step):
         [
             0,
             height,
-            height + mask,
+            height + MASK_FIELD * 1000,
             height + thickness,
             height + thickness + mask,
             height + thickness + mask + 70,
@@ -44,7 +60,7 @@ def capacitance(width, height, thickness, dk, mask, mask_dk, gap, odd, step):
         return (a >= left) & (a <= right) & (b >= height) & (b <= height + thickness)
 
     xc, yc = np.meshgrid(x[:-1] + np.diff(x) / 2, y[:-1] + np.diff(y) / 2)
-    coat = (yc < height + mask) | (
+    coat = (yc < height + MASK_FIELD * 1000) | (
         (xc > left - mask) & (xc < right + mask) & (yc < height + thickness + mask)
     )
     er = np.where(yc < height, dk, np.where(coat, mask_dk, 1.0))
@@ -70,7 +86,14 @@ def capacitance(width, height, thickness, dk, mask, mask_dk, gap, odd, step):
 
 
 def line(
-    width=130, height=83, thickness=35, dk=4.2, mask=10, mask_dk=3.5, gap=0, step=5
+    width=RF,
+    height=HEIGHT,
+    thickness=OUTER,
+    dk=DK,
+    mask=MASK_TRACE * 1000,
+    mask_dk=MASK_DK,
+    gap=0,
+    step=5,
 ):
     def cap(d, m):
         return capacitance(width, height, thickness, d, mask, m, gap, bool(gap), step)
@@ -81,21 +104,23 @@ def line(
 
 if __name__ == "__main__":
     out = {
-        "rf_width_um": {str(w): line(w) for w in range(115, 166, 5)},
-        "pairs_100um_ohm": {
-            str(g): line(100, gap=g) for g in [100, 125, 150, 200, 300, 500]
+        "stack": STACK,
+        "rf_width_um": {str(w): line(w) for w in sorted({RF, *range(125, 186, 5)})},
+        f"pairs_{PAIR}um_ohm": {
+            str(g): line(PAIR, gap=g)
+            for g in [100, 110, 125, 150, 160, 175, 200, 300, 500]
         },
-        "isolated_100um_ohm": line(100),
+        f"isolated_{PAIR}um_ohm": line(PAIR),
     }
     out["rf_grid_um"] = {str(s): line(step=s) for s in [5, 2.5, 1.25]}
     out["rf_corners_ohm"] = {
         f"w{w}_h{h}_dk{k}": line(w, height=h, dk=k, step=2.5)
-        for w in (120, 140)
-        for h in (75, 91)
-        for k in (4.0, 4.4)
+        for w in (RF - 10, RF + 10)
+        for h in (89.4, 109.4)
+        for k in (3.9, 4.3)
     }
     out["effective_dk"] = capacitance(
-        130, 83, 35, 4.2, 10, 3.5, 0, False, 2.5
-    ) / capacitance(130, 83, 35, 1, 10, 1, 0, False, 2.5)
+        RF, HEIGHT, OUTER, DK, MASK_TRACE * 1000, MASK_DK, 0, False, 2.5
+    ) / capacitance(RF, HEIGHT, OUTER, 1, MASK_TRACE * 1000, 1, 0, False, 2.5)
     Path("checks/impedance.json").write_text(json.dumps(out, indent=2) + "\n")
     print(out, flush=True)

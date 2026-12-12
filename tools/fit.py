@@ -5,6 +5,7 @@ import json
 import cadquery as cq
 import numpy as np
 import trimesh
+from stackup import THICKNESS
 
 
 def inspect_window(assembly):
@@ -52,6 +53,9 @@ assembly = cq.Assembly.load("mechanical/PHC.step")
 assert len(pcb) == 199
 substrate = max(pcb, key=lambda s: s.BoundingBox().xlen)
 datum = assembly.objects["carrier"].toCompound().BoundingBox().center.z
+assert (
+    abs(assembly.objects["carrier"].toCompound().BoundingBox().zlen - THICKNESS) < 0.001
+)
 offset = datum + substrate.BoundingBox().center.z
 items = {
     name: assembly.objects[name].toCompound()

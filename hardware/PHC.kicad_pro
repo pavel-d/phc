@@ -9,8 +9,8 @@
         "min_clearance": 0.1,
         "min_track_width": 0.1,
         "min_via_diameter": 0.35,
-        "min_via_annular_width": 0.09,
-        "min_through_hole_diameter": 0.15,
+        "min_via_annular_width": 0.075,
+        "min_through_hole_diameter": 0.2,
         "min_hole_clearance": 0.15,
         "min_hole_to_hole": 0.2,
         "min_copper_edge_clearance": 0.25,
@@ -25,7 +25,7 @@
         "clearance": 0.1,
         "track_width": 0.15,
         "via_diameter": 0.35,
-        "via_drill": 0.15,
+        "via_drill": 0.2,
         "diff_pair_width": 0.1,
         "diff_pair_gap": 0.15
       }

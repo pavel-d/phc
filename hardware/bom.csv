@@ -57,16 +57,14 @@ Place,1,300f,C_0402_1005Metric,C50
 Place,1,32 MHz 10ppm,Crystal_SMD_3225-4Pin_3.2x2.5mm,Y3
 Place,1,3p,C_0402_1005Metric,C58
 Place,2,4.02k 1%,R_0402_1005Metric,R3 R4
-Place,2,4.7k,R_0402_1005Metric,R24 R25
 Place,1,4.7nH,L_0402_1005Metric,L12
 Place,1,40 MHz 10ppm,Crystal_SMD_3225-4Pin_3.2x2.5mm,Y1
 Place,1,470,R_0402_1005Metric,R23
 Place,1,47p,C_0402_1005Metric,C81
 Place,1,48 MHz 10ppm,Crystal_SMD_3225-4Pin_3.2x2.5mm,Y2
 Place,2,499k 1%,R_0402_1005Metric,R6 R7
-Place,2,4u7,C_0402_1005Metric,C17 C74
-Place,1,4u7,C_0603_1608Metric,C108
-Place,2,5.1k,R_0402_1005Metric,R33 R34
+Place,3,4u7,C_0603_1608Metric,C17 C74 C108
+Place,4,5.1k,R_0402_1005Metric,R24 R25 R33 R34
 Place,1,7.5p,C_0402_1005Metric,C83
 Place,1,800f,C_0402_1005Metric,C49
 Place,1,AXE530127,A4S_30,J5

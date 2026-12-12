@@ -4,6 +4,7 @@ import json
 import cadquery as cq
 import trimesh
 import numpy as np
+from stackup import MIDPLANE, THICKNESS
 from design import parts, W, H, corners, Path, get
 
 out = Path("mechanical")
@@ -143,7 +144,7 @@ glass = box(lens_x, lens_y, 10.95, lens_w, lens_h, 1.9, 1)
 # The panel is offset toward the left-hand flex. The glass border is passive.
 panel = box(37.13, 26, 12.85, 48.96, 36.72, 0.09, 0.4)
 flex = box(37.6, 26, 9.6, 52, 38.72, 1.35, 0.8)
-board = box(39, 26, 8.45, 74.8, 48.8, 1, 2.65)
+board = box(39, 26, MIDPLANE - THICKNESS / 2, 74.8, 48.8, THICKNESS, 2.65)
 for x, y in corners:
     board = board.cut(cyl(x, y, 8, 4.2, 2))
 board = board.cut(cyl(69, 45.71, 8, 0.5, 2))
@@ -221,7 +222,8 @@ for p in parts:
     w, h, z = p.box
     if p.angle % 180:
         w, h = h, w
-    body = box(p.x, p.y, 9.45 if p.back else 8.45 - z, w, h, z)
+    seat = MIDPLANE + THICKNESS / 2 if p.back else MIDPLANE - THICKNESS / 2 - z
+    body = box(p.x, p.y, seat, w, h, z)
     objects[p.ref] = body
     col = {
         "C": "ad8360",

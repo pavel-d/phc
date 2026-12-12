@@ -356,7 +356,7 @@
           <p>
             Use the
             <a href="../hardware/shopping-list.csv">one-unit list</a> for
-            quantities, supplier links and holds. It includes the 75 component
+            quantities, supplier links and holds. It includes the 73 component
             groups the assembler needs. Assign each row to yourself or the
             assembler once. Add the assembler’s feeder losses, pack multiples
             and spares separately. Stock changes, so recheck each candidate.
@@ -523,26 +523,26 @@
               <tr>
                 <td>Size</td>
                 <td>
-                  <strong>74.80 wide × 48.80 high × 1.00 thick</strong>, corners
-                  R2.65. Route on the outline centreline. A 74.85 × 48.85 plot
-                  extent includes the stroke. Keep 1:1 scale. The case is 78 ×
-                  52 × 14.
+                  <strong>74.80 wide × 48.80 high × 1.00 nominal</strong>,
+                  corners R2.65. Route on the outline centreline. A 74.85 ×
+                  48.85 plot extent includes the stroke. Keep 1:1 scale. The
+                  case is 78 × 52 × 14.
                 </td>
               </tr>
               <tr>
                 <td>Laminate</td>
                 <td>
-                  Rigid FR-4, six layers. Design dielectric constant 4.2, loss
-                  tangent 0.02. The 1.00 stack excludes solder mask. Ask for
-                  actual finished thickness tolerance including plating and
-                  mask, then trial the boss fit.
+                  Rigid FR-4, six layers. Select JLC06101H-3313, 1 oz outer and
+                  0.5 oz inner copper. Model loss tangent 0.02. The 1.0324 stack
+                  excludes solder mask. Ask for actual finished thickness
+                  tolerance including plating and mask, then trial the boss fit.
                 </td>
               </tr>
               <tr>
                 <td>Finish</td>
                 <td>
                   Lead-free ENIG (electroless nickel, immersion gold), green
-                  solder mask on both sides, 0.010 nominal each, white legend.
+                  solder mask on both sides, 0.01524 above traces, white legend.
                   Keep exposed contacts and acoustic holes clear. Place any
                   factory codes on panel rails.
                 </td>
@@ -551,9 +551,9 @@
                 <td>Rules</td>
                 <td>
                   0.10 minimum track and gap. 686 plated through vias with Ø0.35
-                  lands and Ø0.15 drill. Request resin fill, planarization and
-                  copper cap, IPC-4761 Type VII including in-pad locations.
-                  Reject a tent-only substitution.
+                  lands and Ø0.20 drill (0.075 annular ring). Request resin
+                  fill, planarization and copper cap, IPC-4761 Type VII
+                  including in-pad locations. Reject a tent-only substitution.
                   <a
                     href="https://jlcpcb.com/help/article/via-in-pad-pofv-guide"
                     >Via process</a
@@ -592,27 +592,27 @@
               <tr>
                 <td>1 · F.Cu</td>
                 <td>35 µm · radio, signals, local power</td>
-                <td>0.083 prepreg</td>
+                <td>0.0994 · 3313</td>
               </tr>
               <tr>
                 <td>2 · In1</td>
-                <td>18 µm · ground</td>
-                <td>0.185 core</td>
+                <td>15.2 µm · ground</td>
+                <td>0.2500 core</td>
               </tr>
               <tr>
                 <td>3 · In2</td>
-                <td>18 µm · routing and processor supply</td>
-                <td>0.322 prepreg</td>
+                <td>15.2 µm · routing and processor supply</td>
+                <td>0.2028 · 7628</td>
               </tr>
               <tr>
                 <td>4 · In3</td>
-                <td>18 µm · 3.3 V and routing</td>
-                <td>0.185 core</td>
+                <td>15.2 µm · 3.3 V and routing</td>
+                <td>0.2500 core</td>
               </tr>
               <tr>
                 <td>5 · In4</td>
-                <td>18 µm · ground</td>
-                <td>0.083 prepreg</td>
+                <td>15.2 µm · ground</td>
+                <td>0.0994 · 3313</td>
               </tr>
               <tr>
                 <td>6 · B.Cu</td>
@@ -624,7 +624,7 @@
           <p>
             Request a field-solved stack and time-domain reflectometry coupon
             report for 50 Ω single-ended radio lines, 90 Ω differential USB and
-            100 Ω differential display lanes. The 0.13 outer RF width is a
+            100 Ω differential display lanes. The 0.154 outer RF width is a
             starting point. Check skew, reference planes and via transitions
             against
             <a href="https://github.com/pavel-d/phc/blob/main/hardware/RF.md"

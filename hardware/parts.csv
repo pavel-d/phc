@@ -20,7 +20,7 @@ C13,100n,C_0402_1005Metric,F,25,27,0,Application processor
 C14,1u,C_0402_1005Metric,F,24.7,28,0,Application processor
 C15,10n,C_0402_1005Metric,F,26,30,0,Application processor
 C16,100n,C_0402_1005Metric,F,26,31,0,Application processor
-C17,4u7,C_0402_1005Metric,F,26,32,0,Application processor
+C17,4u7,C_0603_1608Metric,F,26,32.35,0,Application processor
 C18,100n,C_0402_1005Metric,F,28.3,30.8,0,Application processor
 C19,100n,C_0402_1005Metric,F,30,31,0,Application processor
 C20,1u,C_0402_1005Metric,F,30,32,0,Application processor
@@ -108,7 +108,7 @@ C70,2u2,C_0402_1005Metric,F,11,42,0,868 MHz transceiver
 C71,1u,C_0402_1005Metric,F,17.8,33.8,0,868 MHz transceiver
 C72,10p,C_0402_1005Metric,F,18.1,38.5,0,868 MHz transceiver
 C73,100n,C_0402_1005Metric,F,18.1,39.5,0,868 MHz transceiver
-C74,4u7,C_0402_1005Metric,F,18.1,40.6,0,868 MHz transceiver
+C74,4u7,C_0603_1608Metric,F,18.1,40.85,0,868 MHz transceiver
 L6,2.2uH,L_0805_2012Metric,F,14.8,41.3,0,868 MHz transceiver
 R16,10k,R_0402_1005Metric,F,18.5,36,0,868 MHz transceiver
 R17,10k,R_0402_1005Metric,F,18.5,37,0,868 MHz transceiver
@@ -159,8 +159,8 @@ TP14,PAD5,Probe,F,44,48,0,Front and side controls
 TP15,GND,Probe,F,46,48,0,Front and side controls
 TP16,3V3,Probe,F,48,48,0,Front and side controls
 J5,AXE530127,A4S_30,B,4.95,26,0,Touch and DSI
-R24,4.7k,R_0402_1005Metric,F,8,23,0,Touch and DSI
-R25,4.7k,R_0402_1005Metric,F,8,24,0,Touch and DSI
+R24,5.1k,R_0402_1005Metric,F,8,23,0,Touch and DSI
+R25,5.1k,R_0402_1005Metric,F,8,24,0,Touch and DSI
 C103,100n,C_0402_1005Metric,F,8,28,0,Touch and DSI
 C104,10u,C_0603_1608Metric,F,8,29.3,0,Touch and DSI
 R26,100k,R_0402_1005Metric,F,8,26,0,Touch and DSI

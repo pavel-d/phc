@@ -268,7 +268,7 @@
 (pin passive line (at -7.62 0.0 0)(length 2.54)(name "~" (effects (font (size 0.9 0.9)) ))(number "1" (effects (font (size 0.74 0.74)) )))
 (pin passive line (at 7.62 0.0 180)(length 2.54)(name "~" (effects (font (size 0.9 0.9)) ))(number "2" (effects (font (size 0.74 0.74)) )))
 ))
-(symbol "PHC:C17" (pin_names (offset 0.65)) (exclude_from_sim no) (in_bom yes)(on_board yes) (property "Reference" "C" (at 0 -3.81 0) (effects (font (size 1.05 1.05)) ))(property "Value" "4u7" (at 0 -1.91 0) (effects (font (size 1.05 1.05)) ))(property "Footprint" "PHC:C_0402_1005Metric" (at 0 0 0) (effects (font (size 1.05 1.05)) (hide yes))) (symbol "C17_1_1"
+(symbol "PHC:C17" (pin_names (offset 0.65)) (exclude_from_sim no) (in_bom yes)(on_board yes) (property "Reference" "C" (at 0 -3.81 0) (effects (font (size 1.05 1.05)) ))(property "Value" "4u7" (at 0 -1.91 0) (effects (font (size 1.05 1.05)) ))(property "Footprint" "PHC:C_0603_1608Metric" (at 0 0 0) (effects (font (size 1.05 1.05)) (hide yes))) (symbol "C17_1_1"
 (polyline (pts (xy -5.08 0) (xy -0.5 0))(stroke(width 0.25)(type default))(fill(type none)))
 (polyline (pts (xy 0.5 0) (xy 5.08 0))(stroke(width 0.25)(type default))(fill(type none)))
 (polyline (pts (xy -0.5 -1.65) (xy -0.5 1.65))(stroke(width 0.25)(type default))(fill(type none)))
@@ -1003,7 +1003,7 @@
 (pin passive line (at -7.62 0.0 0)(length 2.54)(name "~" (effects (font (size 0.9 0.9)) ))(number "1" (effects (font (size 0.74 0.74)) )))
 (pin passive line (at 7.62 0.0 180)(length 2.54)(name "~" (effects (font (size 0.9 0.9)) ))(number "2" (effects (font (size 0.74 0.74)) )))
 ))
-(symbol "PHC:C74" (pin_names (offset 0.65)) (exclude_from_sim no) (in_bom yes)(on_board yes) (property "Reference" "C" (at 0 -3.81 0) (effects (font (size 1.05 1.05)) ))(property "Value" "4u7" (at 0 -1.91 0) (effects (font (size 1.05 1.05)) ))(property "Footprint" "PHC:C_0402_1005Metric" (at 0 0 0) (effects (font (size 1.05 1.05)) (hide yes))) (symbol "C74_1_1"
+(symbol "PHC:C74" (pin_names (offset 0.65)) (exclude_from_sim no) (in_bom yes)(on_board yes) (property "Reference" "C" (at 0 -3.81 0) (effects (font (size 1.05 1.05)) ))(property "Value" "4u7" (at 0 -1.91 0) (effects (font (size 1.05 1.05)) ))(property "Footprint" "PHC:C_0603_1608Metric" (at 0 0 0) (effects (font (size 1.05 1.05)) (hide yes))) (symbol "C74_1_1"
 (polyline (pts (xy -5.08 0) (xy -0.5 0))(stroke(width 0.25)(type default))(fill(type none)))
 (polyline (pts (xy 0.5 0) (xy 5.08 0))(stroke(width 0.25)(type default))(fill(type none)))
 (polyline (pts (xy -0.5 -1.65) (xy -0.5 1.65))(stroke(width 0.25)(type default))(fill(type none)))
@@ -1461,14 +1461,14 @@
 (pin passive line (at 19.05 -33.02 180)(length 2.54)(name "VBAT" (effects (font (size 0.9 0.9)) ))(number "29" (effects (font (size 0.74 0.74)) )))
 (pin passive line (at 19.05 -35.56 180)(length 2.54)(name "VBAT" (effects (font (size 0.9 0.9)) ))(number "30" (effects (font (size 0.74 0.74)) )))
 ))
-(symbol "PHC:R24" (pin_names (offset 0.65)) (exclude_from_sim no) (in_bom yes)(on_board yes) (property "Reference" "R" (at 0 -3.81 0) (effects (font (size 1.05 1.05)) ))(property "Value" "4.7k" (at 0 -1.91 0) (effects (font (size 1.05 1.05)) ))(property "Footprint" "PHC:R_0402_1005Metric" (at 0 0 0) (effects (font (size 1.05 1.05)) (hide yes))) (symbol "R24_1_1"
+(symbol "PHC:R24" (pin_names (offset 0.65)) (exclude_from_sim no) (in_bom yes)(on_board yes) (property "Reference" "R" (at 0 -3.81 0) (effects (font (size 1.05 1.05)) ))(property "Value" "5.1k" (at 0 -1.91 0) (effects (font (size 1.05 1.05)) ))(property "Footprint" "PHC:R_0402_1005Metric" (at 0 0 0) (effects (font (size 1.05 1.05)) (hide yes))) (symbol "R24_1_1"
 (polyline (pts (xy -5.08 0) (xy -2.54 0))(stroke(width 0.25)(type default))(fill(type none)))
 (polyline (pts (xy 2.54 0) (xy 5.08 0))(stroke(width 0.25)(type default))(fill(type none)))
 (polyline (pts (xy -2.54 0) (xy -2.54 1) (xy 2.54 1) (xy 2.54 -1) (xy -2.54 -1) (xy -2.54 0))(stroke(width 0.25)(type default))(fill(type none)))
 (pin passive line (at -7.62 0.0 0)(length 2.54)(name "~" (effects (font (size 0.9 0.9)) ))(number "1" (effects (font (size 0.74 0.74)) )))
 (pin passive line (at 7.62 0.0 180)(length 2.54)(name "~" (effects (font (size 0.9 0.9)) ))(number "2" (effects (font (size 0.74 0.74)) )))
 ))
-(symbol "PHC:R25" (pin_names (offset 0.65)) (exclude_from_sim no) (in_bom yes)(on_board yes) (property "Reference" "R" (at 0 -3.81 0) (effects (font (size 1.05 1.05)) ))(property "Value" "4.7k" (at 0 -1.91 0) (effects (font (size 1.05 1.05)) ))(property "Footprint" "PHC:R_0402_1005Metric" (at 0 0 0) (effects (font (size 1.05 1.05)) (hide yes))) (symbol "R25_1_1"
+(symbol "PHC:R25" (pin_names (offset 0.65)) (exclude_from_sim no) (in_bom yes)(on_board yes) (property "Reference" "R" (at 0 -3.81 0) (effects (font (size 1.05 1.05)) ))(property "Value" "5.1k" (at 0 -1.91 0) (effects (font (size 1.05 1.05)) ))(property "Footprint" "PHC:R_0402_1005Metric" (at 0 0 0) (effects (font (size 1.05 1.05)) (hide yes))) (symbol "R25_1_1"
 (polyline (pts (xy -5.08 0) (xy -2.54 0))(stroke(width 0.25)(type default))(fill(type none)))
 (polyline (pts (xy 2.54 0) (xy 5.08 0))(stroke(width 0.25)(type default))(fill(type none)))
 (polyline (pts (xy -2.54 0) (xy -2.54 1) (xy 2.54 1) (xy 2.54 -1) (xy -2.54 -1) (xy -2.54 0))(stroke(width 0.25)(type default))(fill(type none)))
@@ -2325,7 +2325,7 @@
 (instances (project "PHC" (path "/4052095f-f640-5195-8cd5-14f59243a2d7"(reference "C16")(unit 1)))))
 (global_label "3V3" (shape bidirectional) (at 68.58 485.14 180)(effects (font (size 0.95 0.95)) (justify right bottom))(uuid "9b7897d3-ebab-58ce-bb33-4bcf9e749481"))
 (global_label "GND" (shape bidirectional) (at 83.82 485.14 0)(effects (font (size 0.95 0.95)) (justify left bottom))(uuid "83a250d5-b1be-5915-aa85-9f5c74128c0b"))
-(symbol (lib_id "PHC:C17")(at 76.2 485.14 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "d5f84a0e-70e6-5224-a0ce-2f8449e385b0")(property "Reference" "C17" (at 76.2 481.33 0) (effects (font (size 1.05 1.05)) ))(property "Value" "4u7" (at 76.2 483.22999999999996 0) (effects (font (size 1.05 1.05)) ))(property "Footprint" "PHC:C_0402_1005Metric" (at 76.2 485.14 0) (effects (font (size 1.05 1.05)) (hide yes)))
+(symbol (lib_id "PHC:C17")(at 76.2 485.14 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "d5f84a0e-70e6-5224-a0ce-2f8449e385b0")(property "Reference" "C17" (at 76.2 481.33 0) (effects (font (size 1.05 1.05)) ))(property "Value" "4u7" (at 76.2 483.22999999999996 0) (effects (font (size 1.05 1.05)) ))(property "Footprint" "PHC:C_0603_1608Metric" (at 76.2 485.14 0) (effects (font (size 1.05 1.05)) (hide yes)))
 (pin "1" (uuid "9f07bcc9-6d64-5e91-bd46-d0a057511acf"))
 (pin "2" (uuid "b5374f48-874d-5564-b068-e40b3117da5d"))
 (instances (project "PHC" (path "/4052095f-f640-5195-8cd5-14f59243a2d7"(reference "C17")(unit 1)))))
@@ -3021,7 +3021,7 @@
 (instances (project "PHC" (path "/4052095f-f640-5195-8cd5-14f59243a2d7"(reference "C73")(unit 1)))))
 (global_label "3V3" (shape bidirectional) (at 365.76 401.32 180)(effects (font (size 0.95 0.95)) (justify right bottom))(uuid "678cf03f-4abc-562f-848e-17c1c938bc6d"))
 (global_label "GND" (shape bidirectional) (at 381.0 401.32 0)(effects (font (size 0.95 0.95)) (justify left bottom))(uuid "5d208589-f0a4-5443-b91a-bd89a8fcc45e"))
-(symbol (lib_id "PHC:C74")(at 373.38 401.32 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "19915da8-6d72-5b6a-ab21-121d781ab1b9")(property "Reference" "C74" (at 373.38 397.51 0) (effects (font (size 1.05 1.05)) ))(property "Value" "4u7" (at 373.38 399.40999999999997 0) (effects (font (size 1.05 1.05)) ))(property "Footprint" "PHC:C_0402_1005Metric" (at 373.38 401.32 0) (effects (font (size 1.05 1.05)) (hide yes)))
+(symbol (lib_id "PHC:C74")(at 373.38 401.32 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "19915da8-6d72-5b6a-ab21-121d781ab1b9")(property "Reference" "C74" (at 373.38 397.51 0) (effects (font (size 1.05 1.05)) ))(property "Value" "4u7" (at 373.38 399.40999999999997 0) (effects (font (size 1.05 1.05)) ))(property "Footprint" "PHC:C_0603_1608Metric" (at 373.38 401.32 0) (effects (font (size 1.05 1.05)) (hide yes)))
 (pin "1" (uuid "ccd30625-95e7-52d7-8925-b567cdc52a09"))
 (pin "2" (uuid "d6cb589e-2a3d-5455-8142-674bf9c212d9"))
 (instances (project "PHC" (path "/4052095f-f640-5195-8cd5-14f59243a2d7"(reference "C74")(unit 1)))))
@@ -3519,13 +3519,13 @@
 (instances (project "PHC" (path "/4052095f-f640-5195-8cd5-14f59243a2d7"(reference "J5")(unit 1)))))
 (global_label "SCL" (shape bidirectional) (at 563.88 297.18 180)(effects (font (size 0.95 0.95)) (justify right bottom))(uuid "8d5f7b35-42a7-5004-846b-80340566ebc3"))
 (global_label "3V3" (shape bidirectional) (at 579.12 297.18 0)(effects (font (size 0.95 0.95)) (justify left bottom))(uuid "ce0dc656-6a08-5ef8-83a7-9d9ea882a94d"))
-(symbol (lib_id "PHC:R24")(at 571.5 297.18 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "58f39aa0-1344-5ab6-8410-13945a53120c")(property "Reference" "R24" (at 571.5 293.37 0) (effects (font (size 1.05 1.05)) ))(property "Value" "4.7k" (at 571.5 295.27 0) (effects (font (size 1.05 1.05)) ))(property "Footprint" "PHC:R_0402_1005Metric" (at 571.5 297.18 0) (effects (font (size 1.05 1.05)) (hide yes)))
+(symbol (lib_id "PHC:R24")(at 571.5 297.18 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "58f39aa0-1344-5ab6-8410-13945a53120c")(property "Reference" "R24" (at 571.5 293.37 0) (effects (font (size 1.05 1.05)) ))(property "Value" "5.1k" (at 571.5 295.27 0) (effects (font (size 1.05 1.05)) ))(property "Footprint" "PHC:R_0402_1005Metric" (at 571.5 297.18 0) (effects (font (size 1.05 1.05)) (hide yes)))
 (pin "1" (uuid "c7f1c5bc-0702-53c4-abbb-5fb77ef0d2dd"))
 (pin "2" (uuid "baa05438-b967-5704-ba5f-4d3be1dd651b"))
 (instances (project "PHC" (path "/4052095f-f640-5195-8cd5-14f59243a2d7"(reference "R24")(unit 1)))))
 (global_label "SDA" (shape bidirectional) (at 563.88 309.88 180)(effects (font (size 0.95 0.95)) (justify right bottom))(uuid "8e8d839f-b4d1-5fc3-9254-f243c088bdba"))
 (global_label "3V3" (shape bidirectional) (at 579.12 309.88 0)(effects (font (size 0.95 0.95)) (justify left bottom))(uuid "f9d1f11b-af75-5758-8f9b-40cd199a372b"))
-(symbol (lib_id "PHC:R25")(at 571.5 309.88 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "2c9b1740-a594-564e-8b19-c8c5459c214a")(property "Reference" "R25" (at 571.5 306.07 0) (effects (font (size 1.05 1.05)) ))(property "Value" "4.7k" (at 571.5 307.96999999999997 0) (effects (font (size 1.05 1.05)) ))(property "Footprint" "PHC:R_0402_1005Metric" (at 571.5 309.88 0) (effects (font (size 1.05 1.05)) (hide yes)))
+(symbol (lib_id "PHC:R25")(at 571.5 309.88 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "2c9b1740-a594-564e-8b19-c8c5459c214a")(property "Reference" "R25" (at 571.5 306.07 0) (effects (font (size 1.05 1.05)) ))(property "Value" "5.1k" (at 571.5 307.96999999999997 0) (effects (font (size 1.05 1.05)) ))(property "Footprint" "PHC:R_0402_1005Metric" (at 571.5 309.88 0) (effects (font (size 1.05 1.05)) (hide yes)))
 (pin "1" (uuid "552e9f3a-59f1-55a1-a7c3-2ce9f3a1f17a"))
 (pin "2" (uuid "82629c3e-cecc-5f7e-8316-6534d6994c94"))
 (instances (project "PHC" (path "/4052095f-f640-5195-8cd5-14f59243a2d7"(reference "R25")(unit 1)))))

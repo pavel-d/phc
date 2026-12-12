@@ -3,28 +3,28 @@ C65 C66,2,0.5p,C_0402_1005Metric,muRata,GRM1555C1HR50CA01D,0402,C76987,4150,Cand
 C62 C63,2,1.5p,C_0402_1005Metric,muRata,GRM1555C1H1R5BA01D,0402,C76957,68400,Candidate,https://www.lcsc.com/product-detail/C76957.html,,,2026-12-12
 L7,1,1.5uH 4A,L_Changjiang_FTC303015D,TDK,SPM3015T-1R5M-LR,"SMD,3.2x3mm",C3222432,1923,Rating review,https://www.lcsc.com/product-detail/C3222432.html,,HOLD. TDK typical 4.5 A saturation but 3.3 A thermal. Verify peak and RMS separately and compare lands.,2026-12-12
 C84 C90,2,1.8p,C_0402_1005Metric,muRata,GJM1555C1H1R8CB01D,0402,C85878,10400,Candidate,https://www.lcsc.com/product-detail/C85878.html,,,2026-12-12
-R18 R26,2,100k,R_0402_1005Metric,YAGEO,RC0402FR-07100KL,0402,C60491,11804700,Candidate,https://www.lcsc.com/product-detail/C60491.html,,,2026-12-12
+R18 R26,2,100k,R_0402_1005Metric,YAGEO,RC0402FR-07100KL,0402,C60491,11804700,Candidate,https://www.lcsc.com/product-detail/C60491.html,https://jlcpcb.com/partdetail/26484-0402WGF1003TCE/C25741,Alternate for evaluation. Check pulse and power ratings.,2026-12-12
 C1 C5 C7 C8 C11 C13 C16 C18 C19 C21 C22 C28 C29 C30 C32 C33 C34 C35 C36 C46 C48 C54 C55 C73 C97 C98 C100 C102 C103 C105 C110 C116 C117 C119 C120 C124 C125 C126,38,100n,C_0402_1005Metric,Samsung Electro-Mechanics,CL05B104KB54PNC,0402,C307331,3117700,Candidate,https://www.lcsc.com/product-detail/C307331.html,,,2026-12-12
-R1 R2 R5 R8 R9 R10 R11 R12 R13 R14 R15 R16 R17 R19 R20 R21 R22 R27 R28 R29 R30 R31 R32 R39 R40,25,10k,R_0402_1005Metric,YAGEO,RC0402FR-0710KL,0402,C60490,6859600,Candidate,https://www.lcsc.com/product-detail/C60490.html,,,2026-12-12
-C12 C15 C53,3,10n,C_0402_1005Metric,Samsung Electro-Mechanics,CL05B103KA5NNNC,0402,C318576,119700,Candidate,https://www.lcsc.com/product-detail/C318576.html,,,2026-12-12
+R1 R2 R5 R8 R9 R10 R11 R12 R13 R14 R15 R16 R17 R19 R20 R21 R22 R27 R28 R29 R30 R31 R32 R39 R40,25,10k,R_0402_1005Metric,YAGEO,RC0402FR-0710KL,0402,C60490,6859600,Candidate,https://www.lcsc.com/product-detail/C60490.html,https://jlcpcb.com/partdetail/26487-0402WGF1002TCE/C25744,Alternate for evaluation. Check pulse and power ratings.,2026-12-12
+C12 C15 C53,3,10n,C_0402_1005Metric,Samsung Electro-Mechanics,CL05B103KA5NNNC,0402,C318576,119700,Candidate,https://www.lcsc.com/product-detail/C318576.html,https://jlcpcb.com/partdetail/15869-CL05B103KB5NNNC/C15195,Alternate for evaluation. Check capacitance at working bias and rail stability.,2026-12-12
 C41 C42 C72,3,10p,C_0402_1005Metric,Samsung Electro-Mechanics,CL05C100JB5NNNC,0402,C32949,60450,Candidate,https://www.lcsc.com/product-detail/C32949.html,,,2026-12-12
 C6 C9 C31 C37 C38 C51 C56 C101 C104 C106 C109 C111 C112 C121,14,10u,C_0603_1608Metric,Samsung Electro-Mechanics,CL10A106MA8NRNC,0603,C96446,143460,Candidate,https://www.lcsc.com/product-detail/C96446.html,,,2026-12-12
 L11,1,12nH,L_0402_1005Metric,muRata,LQW15AN12NJ00D,0402,C82920,44720,Candidate,https://www.lcsc.com/product-detail/C82920.html,,,2026-12-12
 C2 C3,2,12p,C_0402_1005Metric,FH,0402CG120J500NT,0402,C1547,171200,Candidate,https://www.lcsc.com/product-detail/C1547.html,,,2026-12-12
 C88,1,18p,C_0402_1005Metric,muRata,GJM1555C1H180GB01D,0402,C237274,12140,Candidate,https://www.lcsc.com/product-detail/C237274.html,,,2026-12-12
-C67,1,1n,C_0402_1005Metric,Samsung Electro-Mechanics,CL05B102KB5NNNC,0402,C14442,978100,Candidate,https://www.lcsc.com/product-detail/C14442.html,,,2026-12-12
+C67,1,1n,C_0402_1005Metric,Samsung Electro-Mechanics,CL05B102KB5NNNC,0402,C14442,978100,Candidate,https://www.lcsc.com/product-detail/C14442.html,https://jlcpcb.com/partdetail/1875-0402B102K500NT/C1523,Alternate for evaluation. Recheck RF parasitics and tuning.,2026-12-12
 L4,1,1nH,L_0201_0603Metric,muRata,LQP03TN1N0B02D,0201,C98039,38050,Candidate,https://www.lcsc.com/product-detail/C98039.html,,,2026-12-12
-C4 C10 C14 C20 C23 C24 C25 C26 C27 C43 C44 C45 C47 C52 C59 C69 C71 C96 C99 C107 C122 C123,22,1u,C_0402_1005Metric,CCTC,TCC0402X5R105K250AT,0402,C5359886,1000500,Candidate,https://www.lcsc.com/product-detail/C5359886.html,,,2026-12-12
+C4 C10 C14 C20 C23 C24 C25 C26 C27 C43 C44 C45 C47 C52 C59 C69 C71 C96 C99 C107 C122 C123,22,1u,C_0402_1005Metric,CCTC,TCC0402X5R105K250AT,0402,C5359886,1000500,Candidate,https://www.lcsc.com/product-detail/C5359886.html,https://jlcpcb.com/partdetail/53938-CL05A105KA5NQNC/C52923,Alternate for evaluation. Check capacitance at working bias and rail stability.,2026-12-12
 L1,1,1uH 3A,L_Changjiang_FTC303015D,TDK,SPM3015T-1R0M-LR,"SMD,3.2x3mm",C2042527,1769,Candidate,https://www.lcsc.com/product-detail/C2042527.html,,TDK 5 A typical saturation / 3.8 A thermal. Compare lands before purchase.,2026-12-12
 C87,1,2.2p,C_0402_1005Metric,muRata,GRM1555C1H2R2CA01D,0402,C85938,20600,Candidate,https://www.lcsc.com/product-detail/C85938.html,,,2026-12-12
 L6,1,2.2uH,L_0805_2012Metric,TDK,MLZ2012N2R2LT000,0805,C531291,24120,Candidate,https://www.lcsc.com/product-detail/C531291.html,,,2026-12-12
 L5,1,2.4nH,L_0201_0603Metric,muRata,LQP03TN2N4B02D,0201,C98042,57000,Candidate,https://www.lcsc.com/product-detail/C98042.html,,,2026-12-12
 L15,1,2.4nH,L_0402_1005Metric,muRata,LQG15HS2N4S02D,0402,C97997,36860,Candidate,https://www.lcsc.com/product-detail/C97997.html,,,2026-12-12
 C57,1,2.6p,C_0402_1005Metric,muRata,GJM1555C1H2R6BB01D,0402,C3904484,500,Candidate,https://www.lcsc.com/product-detail/C3904484.html,,,2026-12-12
-R35 R36,2,22,R_0402_1005Metric,FH,RC-02K22R0FT,0402,C324769,1255700,Candidate,https://www.lcsc.com/product-detail/C324769.html,,,2026-12-12
+R35 R36,2,22,R_0402_1005Metric,FH,RC-02K22R0FT,0402,C324769,1255700,Candidate,https://www.lcsc.com/product-detail/C324769.html,https://jlcpcb.com/partdetail/25835-0402WGF220JTCE/C25092,Alternate for evaluation. Check pulse and power ratings.,2026-12-12
 C118,1,220n,C_0402_1005Metric,CCTC,TCC0402X7R224K250AT,0402,C915854,239450,Candidate,https://www.lcsc.com/product-detail/C915854.html,,,2026-12-12
 L24,1,22nH,L_0402_1005Metric,muRata,LQG15HS22NJ02D,0402,C12670,83350,Candidate,https://www.lcsc.com/product-detail/C12670.html,,,2026-12-12
-C40 C82,2,22p,C_0402_1005Metric,Samsung Electro-Mechanics,CL05C220JB5NNNC,0402,C70464,165350,Candidate,https://www.lcsc.com/product-detail/C70464.html,,,2026-12-12
+C40 C82,2,22p,C_0402_1005Metric,Samsung Electro-Mechanics,CL05C220JB5NNNC,0402,C70464,165350,Candidate,https://www.lcsc.com/product-detail/C70464.html,https://jlcpcb.com/partdetail/1907-0402CG220J500NT/C1555,Alternate for evaluation. Recheck RF parasitics and tuning.,2026-12-12
 C39 C113 C114 C115,4,22u,C_0805_2012Metric,Samsung Electro-Mechanics,CL21A226KPCLRNC,0805,C318688,113750,Candidate,https://www.lcsc.com/product-detail/C318688.html,,,2026-12-12
 L2 L14,2,24nH,L_0402_1005Metric,muRata,LQW15AN24NG00D,0402,C167472,15960,Candidate,https://www.lcsc.com/product-detail/C167472.html,,,2026-12-12
 L3,1,2nH 500mA,L_0402_1005Metric,muRata,LQG15HS2N0S02D,0402,C18216,82900,Candidate,https://www.lcsc.com/product-detail/C18216.html,,,2026-12-12
@@ -37,16 +37,14 @@ C50,1,300f,C_0402_1005Metric,muRata,GJM1555C1HR30BB01D,0402,C85885,8300,Candidat
 Y3,1,32 MHz 10ppm,Crystal_SMD_3225-4Pin_3.2x2.5mm,HD,7B032000M01,SMD3225-4P,C655025,2850,Candidate,https://www.lcsc.com/product-detail/C655025.html,,12 pF load. Configure internal tuning and verify frequency.,2026-12-12
 C58,1,3p,C_0402_1005Metric,muRata,GJM1555C1H3R0BB01D,0402,C88891,89700,Candidate,https://www.lcsc.com/product-detail/C88891.html,,,2026-12-12
 R3 R4,2,4.02k 1%,R_0402_1005Metric,PANASONIC,ERA2AEB4021X,0402,C490827,15,Candidate,https://www.lcsc.com/product-detail/C490827.html,,0.1% alternate. Limited inventory.,2026-12-12
-R24 R25,2,4.7k,R_0402_1005Metric,YAGEO,AC0402FR-074K7L,0402,C174364,658500,Candidate,https://www.lcsc.com/product-detail/C174364.html,,,2026-12-12
 L12,1,4.7nH,L_0402_1005Metric,muRata,LQG15HS4N7S02D,0402,C86065,69600,Candidate,https://www.lcsc.com/product-detail/C86065.html,,,2026-12-12
 Y1,1,40 MHz 10ppm,Crystal_SMD_3225-4Pin_3.2x2.5mm,HCI,0132M4-40.000F10FTNN,SMD3225-4P,C51822707,1290,Candidate,https://www.lcsc.com/product-detail/C51822707.html,,10 pF load. Verify stray capacitance and frequency over temperature.,2026-12-12
-R23,1,470,R_0402_1005Metric,FOJAN,FRC0402F4700TS,0402,C2909361,1501000,Candidate,https://www.lcsc.com/product-detail/C2909361.html,,,2026-12-12
-C81,1,47p,C_0402_1005Metric,YAGEO,CC0402JRNPO9BN470,0402,C60137,1646200,Candidate,https://www.lcsc.com/product-detail/C60137.html,,,2026-12-12
+R23,1,470,R_0402_1005Metric,FOJAN,FRC0402F4700TS,0402,C2909361,1501000,Candidate,https://www.lcsc.com/product-detail/C2909361.html,https://jlcpcb.com/partdetail/25860-0402WGF4700TCE/C25117,Alternate for evaluation. Check pulse and power ratings.,2026-12-12
+C81,1,47p,C_0402_1005Metric,YAGEO,CC0402JRNPO9BN470,0402,C60137,1646200,Candidate,https://www.lcsc.com/product-detail/C60137.html,https://jlcpcb.com/partdetail/1919-0402CG470J500NT/C1567,Alternate for evaluation. Recheck RF parasitics and tuning.,2026-12-12
 Y2,1,48 MHz 10ppm,Crystal_SMD_3225-4Pin_3.2x2.5mm,huaxindianzi,3X048000AP,SMD3225-4P,C21900466,2600,Candidate,https://www.lcsc.com/product-detail/C21900466.html,,9 pF load. Verify load and ppm budget over temperature.,2026-12-12
 R6 R7,2,499k 1%,R_0402_1005Metric,UNI-ROYAL,0402WGF4993TCE,0402,C25793,207600,Candidate,https://www.lcsc.com/product-detail/C25793.html,,,2026-12-12
-C17 C74,2,4u7,C_0402_1005Metric,Samsung Electro-Mechanics,CL05A475MP5NRNC,0402,C23733,872600,Candidate,https://www.lcsc.com/product-detail/C23733.html,,,2026-12-12
-C108,1,4u7,C_0603_1608Metric,muRata,GRM188R6YA475KE15D,0603,C162274,146130,Candidate,https://www.lcsc.com/product-detail/C162274.html,,,2026-12-12
-R33 R34,2,5.1k,R_0402_1005Metric,FOJAN,FRC0402F5101TS,0402,C2906874,10331500,Candidate,https://www.lcsc.com/product-detail/C2906874.html,,,2026-12-12
+C17 C74 C108,3,4u7,C_0603_1608Metric,muRata,GRM188R6YA475KE15D,0603,C162274,146130,Candidate,https://www.lcsc.com/product-detail/C162274.html,https://jlcpcb.com/partdetail/20375-CL10A475KO8NNNC/C19666,Check effective capacitance at 3.3 V and cell voltage. Alternate for evaluation. Check capacitance at working bias and rail stability.,2026-12-12
+R24 R25 R33 R34,4,5.1k,R_0402_1005Metric,FOJAN,FRC0402F5101TS,0402,C2906874,10331500,Candidate,https://www.lcsc.com/product-detail/C2906874.html,https://jlcpcb.com/partdetail/26648-0402WGF5101TCE/C25905,R24/R25 I2C pull-ups and R33/R34 USB-C CC pull-downs. Verify I2C rise time at 100 kHz. Alternate for evaluation. Check pulse and power ratings.,2026-12-12
 C83,1,7.5p,C_0402_1005Metric,muRata,GJM1555C1H7R5WB01D,0402,C161334,10,Candidate,https://www.lcsc.com/product-detail/C161334.html,,Limited inventory. Reserve tuning values.,2026-12-12
 C49,1,800f,C_0402_1005Metric,muRata,GJM1555C1HR80WB01D,0402,C88902,199300,Candidate,https://www.lcsc.com/product-detail/C88902.html,,,2026-12-12
 J5,1,AXE530127,A4S_30,PANASONIC,AXE530127,"SMD,P=0.4mm",C2885692,2635,Candidate,https://www.lcsc.com/product-detail/C2885692.html,,,2026-12-12

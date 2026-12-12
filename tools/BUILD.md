@@ -16,6 +16,8 @@ kicad-cli version
 
 ## Regenerate
 
+The shared stack dimensions in `tools/stackup.py` drive the PCB, RF model and enclosure geometry. Verify the named stack against the fabricator’s current construction before changing widths. The release check compares the saved KiCad copper and dielectric layers and Gerber job thickness with that model.
+
 ```sh
 set -e
 mkdir -p hardware mechanical checks site

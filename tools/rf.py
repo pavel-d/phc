@@ -4,7 +4,8 @@ from collections import defaultdict
 import json
 from pathlib import Path
 import numpy as np
-from board import RF_SIGNALS
+from board import RF_SIGNALS, PAIR_SIGNALS
+from stackup import RF_WIDTH, PAIR_WIDTH
 from release import fields, field, hardware, loads, require
 
 
@@ -55,10 +56,12 @@ def audit():
     paths = defaultdict(list)
     for seg in fields(pcb, "segment"):
         net = field(seg, "net")
+        if net in PAIR_SIGNALS and field(seg, "layer") in ("F.Cu", "B.Cu"):
+            require(field(seg, "width") == PAIR_WIDTH, net + " changed outer width")
         if net not in RF_SIGNALS:
             continue
         require(
-            field(seg, "layer") == "F.Cu" and field(seg, "width") == 0.13,
+            field(seg, "layer") == "F.Cu" and field(seg, "width") == RF_WIDTH,
             net + " changed RF geometry",
         )
         paths[net].append(np.array([fields(seg, k)[0][1:3] for k in ("start", "end")]))

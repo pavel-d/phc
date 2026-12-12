@@ -1,11 +1,20 @@
 import math, json, csv, sys, subprocess, uuid
 from copy import deepcopy
 from traces import simplify
+from stackup import (
+    COPPER,
+    DIELECTRICS,
+    MASK_TRACE,
+    MASK_DK,
+    PAIR_WIDTH,
+    RF_WIDTH,
+    THICKNESS,
+)
 from collections import defaultdict
 from design import parts, get, dumps, Path, corners, V, G, W, H, loads
 
 
-# Route with the larger clearance envelope and narrow only these launches to the solved width.
+PAIR_SIGNALS = set("USB_P USB_N UPLUS UMINUS DSI_D0P DSI_D0N DSI_CLKP DSI_CLKN".split())
 RF_SIGNALS = set(
     "WIFI2 WIFI5 HI LO WLAN GNSS_RF TXLF RXLF ANT868 LF2 LF3 LF4 LF_RX".split()
 )
@@ -75,21 +84,18 @@ def courtyard(p):
 
 
 def stack():
-    # 6 copper layers, symmetric dielectric allocation. Total 1.00 mm before masks.
     pieces = [
-        '(stackup (layer "F.SilkS"(type "Top Silk Screen"))(layer "F.Paste"(type "Top Solder Paste"))(layer "F.Mask"(type "Top Solder Mask")(color "Green")(thickness 0.01))'
+        f'(stackup (layer "F.SilkS"(type "Top Silk Screen"))(layer "F.Paste"(type "Top Solder Paste"))(layer "F.Mask"(type "Top Solder Mask")(color "Green")(thickness {MASK_TRACE})(epsilon_r {MASK_DK}))'
     ]
     for i, layer in enumerate(("F", "In1", "In2", "In3", "In4", "B")):
-        pieces.append(
-            f'(layer "{layer}.Cu"(type "copper")(thickness {0.035 if i in (0, 5) else 0.018}))'
-        )
+        pieces.append(f'(layer "{layer}.Cu"(type "copper")(thickness {COPPER[i]}))')
         if i < 5:
-            t = [0.083, 0.185, 0.322, 0.185, 0.083][i]
+            material, t, dk = DIELECTRICS[i]
             pieces.append(
-                f'(layer "dielectric {i + 1}"(type "{"core" if i % 2 else "prepreg"}")(thickness {t})(material "FR4")(epsilon_r 4.2)(loss_tangent 0.02))'
+                f'(layer "dielectric {i + 1}"(type "{"core" if i % 2 else "prepreg"}")(thickness {t})(material "FR4 {material}")(epsilon_r {dk})(loss_tangent 0.02))'
             )
     pieces.append(
-        '(layer "B.Mask"(type "Bottom Solder Mask")(color "Green")(thickness 0.01))(layer "B.Paste"(type "Bottom Solder Paste"))(layer "B.SilkS"(type "Bottom Silk Screen"))(copper_finish "ENIG")(dielectric_constraints yes))'
+        f'(layer "B.Mask"(type "Bottom Solder Mask")(color "Green")(thickness {MASK_TRACE})(epsilon_r {MASK_DK}))(layer "B.Paste"(type "Bottom Solder Paste"))(layer "B.SilkS"(type "Bottom Silk Screen"))(copper_finish "ENIG")(dielectric_constraints yes))'
     )
     return "".join(pieces)
 
@@ -116,7 +122,7 @@ def generate():
 
     layers = ["F.Cu", "In2.Cu", "B.Cu", "In3.Cu"]
     board = [
-        '(kicad_pcb (version 20241229)(generator "pcbnew")(general(thickness 1.0))(paper "A4")',
+        f'(kicad_pcb (version 20241229)(generator "pcbnew")(general(thickness {THICKNESS}))(paper "A4")',
         '(layers (0 "F.Cu" signal)(4 "In1.Cu" power)(6 "In2.Cu" signal)(8 "In3.Cu" power)(10 "In4.Cu" power)(2 "B.Cu" signal)(9 "F.Adhes" user "F.Adhesive")(11 "B.Adhes" user "B.Adhesive")(13 "F.Paste" user)(15 "B.Paste" user)(5 "F.SilkS" user "F.Silkscreen")(7 "B.SilkS" user "B.Silkscreen")(1 "F.Mask" user)(3 "B.Mask" user)(25 "Edge.Cuts" user)(31 "F.CrtYd" user "F.Courtyard")(29 "B.CrtYd" user "B.Courtyard")(35 "F.Fab" user)(33 "B.Fab" user))',
         "(setup "
         + stack()
@@ -392,16 +398,18 @@ def generate():
         if kind == "T":
             l, x, y, a, b, w = rest
             if name in RF_SIGNALS:
-                if l != "0" or float(w) != 0.16:
+                if l != "0" or float(w) < RF_WIDTH:
                     raise ValueError((name, rest))
-                w = "0.13"
+                w = str(RF_WIDTH)
+            if name in PAIR_SIGNALS and layers[int(l)] in ("F.Cu", "B.Cu"):
+                w = str(PAIR_WIDTH)
             board.append(
                 f'(segment(start {xy(int(x) / 20, int(y) / 20)})(end {xy(int(a) / 20, int(b) / 20)})(width {w})(layer "{layers[int(l)]}")(net {i}))'
             )
         else:
             x, y = rest
             board.append(
-                f'(via(at {xy(int(x) / 20, int(y) / 20)})(size 0.35)(drill 0.15)(filling yes)(capping yes)(layers "F.Cu" "B.Cu")(net {i}))'
+                f'(via(at {xy(int(x) / 20, int(y) / 20)})(size 0.35)(drill 0.20)(filling yes)(capping yes)(layers "F.Cu" "B.Cu")(net {i}))'
             )
     for layer in ("In2.Cu", "F.Cu"):
         board.append(
@@ -470,8 +478,8 @@ def generate():
                             "min_clearance": 0.1,
                             "min_track_width": 0.1,
                             "min_via_diameter": 0.35,
-                            "min_via_annular_width": 0.09,
-                            "min_through_hole_diameter": 0.15,
+                            "min_via_annular_width": 0.075,
+                            "min_through_hole_diameter": 0.20,
                             "min_hole_clearance": 0.15,
                             "min_hole_to_hole": 0.2,
                             "min_copper_edge_clearance": 0.25,
@@ -486,7 +494,7 @@ def generate():
                             "clearance": 0.1,
                             "track_width": 0.15,
                             "via_diameter": 0.35,
-                            "via_drill": 0.15,
+                            "via_drill": 0.20,
                             "diff_pair_width": 0.1,
                             "diff_pair_gap": 0.15,
                         }

@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.0.3"
     },
-    "CreationDate": "2026-12-12T09:47:52+00:00"
+    "CreationDate": "2026-12-12T14:44:02+00:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -18,7 +18,7 @@
       "Y": 48.85
     },
     "LayerNumber": 6,
-    "BoardThickness": 1.0,
+    "BoardThickness": 1.0324,
     "Finish": "ENIG",
     "ImpedanceControlled": true
   },
@@ -121,7 +121,7 @@
     {
       "Type": "SolderMask",
       "Color": "Green",
-      "Thickness": 0.01,
+      "Thickness": 0.0152,
       "Name": "Top Solder Mask"
     },
     {
@@ -131,65 +131,65 @@
     },
     {
       "Type": "Dielectric",
-      "Thickness": 0.083,
-      "Material": "FR4",
-      "DielectricConstant": "4.2",
+      "Thickness": 0.0994,
+      "Material": "FR4 3313",
+      "DielectricConstant": "4.1",
       "LossTangent": "0.02",
       "Name": "F.Cu/In1.Cu",
       "Notes": "Type: dielectric layer 1 (from F.Cu to In1.Cu)"
     },
     {
       "Type": "Copper",
-      "Thickness": 0.018,
+      "Thickness": 0.0152,
       "Name": "In1.Cu"
     },
     {
       "Type": "Dielectric",
-      "Thickness": 0.185,
-      "Material": "FR4",
-      "DielectricConstant": "4.2",
+      "Thickness": 0.25,
+      "Material": "FR4 core",
+      "DielectricConstant": "4.6",
       "LossTangent": "0.02",
       "Name": "In1.Cu/In2.Cu",
       "Notes": "Type: dielectric layer 2 (from In1.Cu to In2.Cu)"
     },
     {
       "Type": "Copper",
-      "Thickness": 0.018,
+      "Thickness": 0.0152,
       "Name": "In2.Cu"
     },
     {
       "Type": "Dielectric",
-      "Thickness": 0.322,
-      "Material": "FR4",
-      "DielectricConstant": "4.2",
+      "Thickness": 0.2028,
+      "Material": "FR4 7628",
+      "DielectricConstant": "4.4",
       "LossTangent": "0.02",
       "Name": "In2.Cu/In3.Cu",
       "Notes": "Type: dielectric layer 3 (from In2.Cu to In3.Cu)"
     },
     {
       "Type": "Copper",
-      "Thickness": 0.018,
+      "Thickness": 0.0152,
       "Name": "In3.Cu"
     },
     {
       "Type": "Dielectric",
-      "Thickness": 0.185,
-      "Material": "FR4",
-      "DielectricConstant": "4.2",
+      "Thickness": 0.25,
+      "Material": "FR4 core",
+      "DielectricConstant": "4.6",
       "LossTangent": "0.02",
       "Name": "In3.Cu/In4.Cu",
       "Notes": "Type: dielectric layer 4 (from In3.Cu to In4.Cu)"
     },
     {
       "Type": "Copper",
-      "Thickness": 0.018,
+      "Thickness": 0.0152,
       "Name": "In4.Cu"
     },
     {
       "Type": "Dielectric",
-      "Thickness": 0.083,
-      "Material": "FR4",
-      "DielectricConstant": "4.2",
+      "Thickness": 0.0994,
+      "Material": "FR4 3313",
+      "DielectricConstant": "4.1",
       "LossTangent": "0.02",
       "Name": "In4.Cu/B.Cu",
       "Notes": "Type: dielectric layer 5 (from In4.Cu to B.Cu)"
@@ -202,7 +202,7 @@
     {
       "Type": "SolderMask",
       "Color": "Green",
-      "Thickness": 0.01,
+      "Thickness": 0.0152,
       "Name": "Bottom Solder Mask"
     },
     {

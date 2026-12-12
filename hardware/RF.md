@@ -4,7 +4,7 @@
 
 The board uses three internal coax leads. J1 goes to the dual-band Wi-Fi and Bluetooth antenna, J2 to the 868 MHz antenna and J3 to the passive GNSS antenna. The [assembly notes](../README.md) identify the flex parts. No socket needs access from outside the case.
 
-[The saved-copper audit](../checks/rf.json) reads the KiCad track segments, vias and filled L2 ground polygons. All 13 RF signal nets stay on L1 at 0.13 mm width with no signal vias. At intervals of at most 25 µm the script tests the midpoint of each interval for ground directly beneath the trace centre. All 1,402 points had L2 ground. This test covers centre lines, excluding pad area outside the traces. The [routing report](../checks/routing.csv) includes branches in its planar sums.
+[The saved-copper audit](../checks/rf.json) reads the KiCad track segments, vias and filled L2 ground polygons. All 13 RF signal nets stay on L1 at 0.154 mm width with no signal vias. At intervals of at most 25 µm the script tests the midpoint of each interval for ground directly beneath the trace centre. All 1,402 points had L2 ground. This test covers centre lines, excluding pad area outside the traces. The [routing report](../checks/routing.csv) includes branches in its planar sums.
 
 | Path     | Copper geometry                                                                                | Review                                                                                                                 |
 | -------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
@@ -17,18 +17,18 @@ All three U.FL footprints have 1.5 mm square centre keepouts on all copper layer
 
 ## Impedance
 
-[The cross-section solver](../tools/impedance.py) computes electrostatic capacitance per metre with and without dielectrics using flux balance on a nonuniform grid. For an isolated quasi-TEM line, Z₀ = 1 / (c √(C Cvac)). For a symmetric differential pair it solves odd mode with a virtual ground between the two lines and doubles the odd-mode impedance. Inputs are the nominal 35 µm copper, 83 µm outer dielectric, FR4 relative permittivity 4.2 and an assumed conformal 10 µm mask with relative permittivity 3.5. Rectangular conductors, an unbroken reference plane and no adjacent copper are assumed.
+[The cross-section solver](../tools/impedance.py) computes electrostatic capacitance per metre with and without dielectrics using flux balance on a nonuniform grid. For an isolated quasi-TEM line, Z₀ = 1 / (c √(C Cvac)). For a symmetric differential pair it solves odd mode with a virtual ground between the two lines and doubles the odd-mode impedance. Inputs are the nominal 35 µm copper, 99.4 µm 3313 prepreg with relative permittivity 4.1 and a solder mask with relative permittivity 3.8. The model uses [JLCPCB’s published parameters](https://jlcpcb.com/impedance) with 30.48 µm above substrate and 15.24 µm above and beside traces. The [calculator](https://jlcpcb.com/pcb-impedance-calculator) identifies JLC06101H-3313 under six layers, 1 mm, 1 oz outer and 0.5 oz inner copper. Rectangular conductors, an unbroken reference plane and no adjacent copper are assumed.
 
 | RF width | Mesh spacing | Calculated impedance |
 | -------- | ------------ | -------------------- |
-| 160 µm   | 5 µm         | 44.953 Ω             |
-| 130 µm   | 5 µm         | 49.871 Ω             |
-| 130 µm   | 2.5 µm       | 50.016 Ω             |
-| 130 µm   | 1.25 µm      | 50.073 Ω             |
+| 130 µm   | 5 µm         | 53.761 Ω             |
+| 154 µm   | 5 µm         | 49.823 Ω             |
+| 154 µm   | 2.5 µm       | 49.910 Ω             |
+| 154 µm   | 1.25 µm      | 49.949 Ω             |
 
-[Eight sensitivity cases](../checks/impedance.json) combine 120/140 µm widths, 75/91 µm dielectric height and relative permittivity of 4.0/4.4. They span 44.598 to 55.680 Ω. These are trial corners. The board shop must confirm actual pressed thickness, etch profile, plating, resin, frequency-dependent permittivity, mask and process tolerance. Request a 50 Ω coupon and time-domain reflectometry with the same reference layers. A two-dimensional field solution omits pad discontinuities, coax, component parasitics, coupling, loss and the enclosure.
+[Eight sensitivity cases](../checks/impedance.json) combine 144/164 µm widths, 89.4/109.4 µm dielectric height and relative permittivity of 3.9/4.3. They span 44.689 to 55.296 Ω. These are trial corners. The board shop must confirm actual pressed thickness, etch profile, plating, resin, frequency-dependent permittivity, mask and process tolerance. Request a 50 Ω coupon and time-domain reflectometry with the same reference layers. A two-dimensional field solution omits pad discontinuities, coax, component parasitics, coupling, loss and the enclosure.
 
-The same model gives 90.96 Ω for two outer 100 µm lines separated by 100 µm and 98.95 Ω for a 150 µm gap. These examples only apply to uniform coupled sections. The routed USB legs use different layers and the DSI data legs use different via counts. DSI planar length differences are 0.943 mm on clock and 0.041 mm on data. Continuous 90 Ω USB and 100 Ω DSI control and skew remain unverified.
+The same model gives 90.70 Ω for two outer 120 µm lines separated by 125 µm and 99.73 Ω for a 200 µm gap. These examples only apply to uniform coupled sections. The routed USB legs use different layers and the DSI data legs use different via counts. DSI planar length differences are 0.943 mm on clock and 0.041 mm on data. Continuous 90 Ω USB and 100 Ω DSI control and skew remain unverified.
 
 ## Matching
 
@@ -38,8 +38,8 @@ The [C5 schematic checklist](https://docs.espressif.com/projects/esp-hardware-de
 
 | Band            | As drawn                     | Calculated centre impedance | Trial for bench comparison | Trial centre impedance |
 | --------------- | ---------------------------- | --------------------------- | -------------------------- | ---------------------- |
-| 2.412–2.484 GHz | C62/L5/C63 = 1.5 / 2.4 / 1.5 | 37.53 + j2.66 Ω             | 1.2 / 2.5 / 1.2            | 40.53 + j0.62 Ω        |
-| 5.15–5.85 GHz   | C65/L4/C66 = 0.5 / 1 / 0.5   | 46.36 + j1.46 Ω             | 0.2 / 0.9 / 0.2            | 56.67 + j1.21 Ω        |
+| 2.412–2.484 GHz | C62/L5/C63 = 1.5 / 2.4 / 1.5 | 37.77 + j2.70 Ω             | 1.2 / 2.5 / 1.2            | 40.70 + j0.68 Ω        |
+| 5.15–5.85 GHz   | C65/L4/C66 = 0.5 / 1 / 0.5   | 46.79 + j1.36 Ω             | 0.2 / 0.9 / 0.2            | 56.75 + j1.11 Ω        |
 
 The nominal centres fall below the targets in this simplified model. Keep the trial values separate from the assembly BOM until a fixture includes the real diplexer and pad parasitics, especially at 0.2 pF. Verify reflection at the chip reference plane with the transmitter removed and measure transmission through the network. Check the manufacturer’s −35 dB second- and third-harmonic transmission goal. Obtain actual component and diplexer S-parameters before treating the simulation as predictive.
 

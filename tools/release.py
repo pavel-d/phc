@@ -9,6 +9,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 from sexpdata import loads
+from stackup import COPPER, DIELECTRICS, STACK, THICKNESS
 
 hardware = Path("hardware")
 checks = Path("checks")
@@ -214,8 +215,35 @@ def check_interfaces(pcb):
     )
 
 
+def check_stack(pcb):
+    (general,) = fields(pcb, "general")
+    (setup,) = fields(pcb, "setup")
+    (stack,) = fields(setup, "stackup")
+    layers = fields(stack, "layer")
+    copper = tuple(field(l, "thickness") for l in layers if l[1].endswith(".Cu"))
+    dielectrics = tuple(
+        (field(l, "material"), field(l, "thickness"), field(l, "epsilon_r"))
+        for l in layers
+        if l[1].startswith("dielectric ")
+    )
+    require(
+        field(general, "thickness") == THICKNESS and copper == COPPER,
+        STACK + " thickness or copper mismatch",
+    )
+    require(
+        dielectrics == tuple(("FR4 " + m, t, k) for m, t, k in DIELECTRICS),
+        STACK + " dielectrics mismatch",
+    )
+    job = json.loads((hardware / "engineering-sample" / "PHC-job.gbrjob").read_text())
+    require(
+        job["GeneralSpecs"]["BoardThickness"] == THICKNESS,
+        "Gerber job thickness mismatch",
+    )
+
+
 def routing():
     pcb = loads((hardware / "PHC.kicad_pcb").read_text())
+    check_stack(pcb)
     check_interfaces(pcb)
     lengths = Counter()
     via_counts = Counter()
@@ -229,6 +257,10 @@ def routing():
         widths[name].add(field(s, "width"))
         layers[name].add(field(s, "layer"))
     for v in vias:
+        require(
+            (field(v, "size"), field(v, "drill")) == (0.35, 0.20),
+            "Via geometry differs from the fabrication instructions",
+        )
         require(
             str(field(v, "capping")) == str(field(v, "filling")) == "yes",
             "Unfilled or uncapped via",

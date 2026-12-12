@@ -288,7 +288,7 @@ for i, (x, y, rail, val) in enumerate(
         (24.7, 28, "DPHY", "1u"),
         (26, 30, V, "10n"),
         (26, 31, V, "100n"),
-        (26, 32, V, "4u7"),
+        (26, 32.35, V, "4u7"),
         (28.3, 30.8, "HP", "100n"),
         (30, 31, "PSRAM", "100n"),
         (30, 32, "PSRAM", "1u"),
@@ -312,7 +312,7 @@ for i, (x, y, rail, val) in enumerate(
     ],
     5,
 ):
-    cap(i, x, y, rail, val, 0, "0603" if val == "10u" else "0402")
+    cap(i, x, y, rail, val, 0, "0603" if val in ("10u", "4u7") else "0402")
 res(3, 24, 20, "DSI_REXT", G, "4.02k 1%")
 res(4, 24, 29, "CSI_REXT", G, "4.02k 1%")
 res(5, 32, 33, "BOOT")
@@ -454,7 +454,7 @@ cap(70, 11, 42, "VPAX", "2u2")
 cap(71, 17.8, 33.8, "VDCC", "1u")
 cap(72, 18.1, 38.5, V, "10p")
 cap(73, 18.1, 39.5)
-cap(74, 18.1, 40.6, V, "4u7")
+cap(74, 18.1, 40.85, V, "4u7", 0, "0603")
 sm("L6", "2.2uH", 14.8, 41.3, "LX_B", "LX_A", 0, "0805")
 res(16, 18.5, 36, "LR_CS")
 res(17, 18.5, 37, "LR_RST")
@@ -673,8 +673,9 @@ add(
     + [pad("", x, y, 0.65, 0.55) for x in [-0.9, 0.9] for y in [-3.85, 3.85]],
     pins="GND NC SCL SCK SDA CS INT SDI3 TRST SDI2 TP_VCC DCX NC SDIO IM1 GND IM0 CLKP RESET CLKN PWR_EN GND VCI D0P VDDIO D0N TE GND VBAT VBAT",
 )
-res(24, 8, 23, "SCL", V, "4.7k")
-res(25, 8, 24, "SDA", V, "4.7k")
+# Share R33/R34 stock. Bring up this six-device bus at 100 kHz.
+res(24, 8, 23, "SCL", V, "5.1k")
+res(25, 8, 24, "SDA", V, "5.1k")
 cap(103, 8, 28)
 cap(104, 8, 29.3, V, "10u", 0, "0603")
 res(26, 8, 26, "LCD_EN", G, "100k")

@@ -1,5 +1,5 @@
 Drill report for PHC.kicad_pcb
-Created on 2026-12-12T09:47:53
+Created on 2026-12-12T14:44:03
 
 Copper Layer Stackup:
     =============================================================
@@ -14,7 +14,7 @@ Copper Layer Stackup:
 Drill file 'PHC-PTH.drl' contains
     plated through holes:
     =============================================================
-    T1  0.150mm  0.0059"  (686 holes))
+    T1  0.200mm  0.0079"  (686 holes))
     T2  0.600mm  0.0236"  (4 holes)  (with 4 slots)
 
     Total plated holes count 690

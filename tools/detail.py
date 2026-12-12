@@ -6,6 +6,7 @@ import numpy as np
 import trimesh as tm
 from release import fields, field, loads, hardware
 from design import parts
+from stackup import MIDPLANE, THICKNESS
 import math
 
 dest = Path("mechanical/PHC.glb")
@@ -39,7 +40,7 @@ for node in base.graph.nodes_geometry:
     m = base.geometry[g].copy()
     m.apply_transform(transform)
     put(node, m)
-offset = 8.95 + solids[-1].BoundingBox().center.z
+offset = MIDPLANE + solids[-1].BoundingBox().center.z
 for ref, shape in zip(references, solids[:-1]):
     p = components[ref]
     cen = shape.BoundingBox().center
@@ -76,7 +77,8 @@ for ref, shape in zip(references, solids[:-1]):
         pieces.append(m)
     put("pcb_" + ref, tm.util.concatenate(pieces))
 # Build conductive surface relief. Track widths, positions and vias come from the saved design.
-for layer, z in (("F.Cu", 8.441), ("B.Cu", 9.459)):
+surface = THICKNESS / 2 + 0.009
+for layer, z in (("F.Cu", MIDPLANE - surface), ("B.Cu", MIDPLANE + surface)):
     verts = []
     faces = []
 
