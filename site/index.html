@@ -37,8 +37,8 @@
         >PHC–01</a
       >
       <nav>
-        <a href="#inside">Assembly</a><a href="#rf">Antennas</a
-        ><a href="#board">PCB</a><a href="#power">Power</a>
+        <a href="#inside">Assembly</a><a href="#board">PCB</a
+        ><a href="#rf">Antennas</a><a href="#power">Power</a>
       </nav>
       <div class="project-links">
         <a href="https://github.com/pavel-d/phc">GitHub ↗</a>
@@ -155,9 +155,83 @@
           <figcaption id="phase">Assembled</figcaption>
         </figure>
       </section>
+      <section id="board">
+        <div class="kicker">02 / Board atlas</div>
+        <h2>Six layers of copper.</h2>
+        <p>
+          A 1 mm board with two ground planes. The main components face the rear
+          shell. The display connector, switch and backlight sit on the opposite
+          side.
+        </p>
+        <div class="stack">
+          <div><em>L1 · 35 µm</em>Components + RF</div>
+          <div><em>L2 · 18 µm</em>Ground plane</div>
+          <div><em>L3 · 18 µm</em>Signals + core supply</div>
+          <div><em>L4 · 18 µm</em>3.3 V + signals</div>
+          <div><em>L5 · 18 µm</em>Ground plane</div>
+          <div><em>L6 · 35 µm</em>Display + signals</div>
+        </div>
+        <h3>Top · component side</h3>
+        <div class="map" id="topMap">
+          <div><img src="board.png" alt="Top of the green PCB" /></div>
+          <ol></ol>
+        </div>
+        <h3>Bottom · display side</h3>
+        <div class="map" id="bottomMap">
+          <div>
+            <img
+              src="bottom.png"
+              alt="Display side of the PCB with the RGB LED and switch"
+            />
+          </div>
+          <ol></ol>
+        </div>
+        <h3>Routing by layer</h3>
+        <p>
+          Open a copper drawing at full scale for the traces, pads and vias. The
+          outer layers include component outlines and references. The bottom is
+          flipped to match the view above.
+        </p>
+        <div class="layers">
+          <a href="layer1.svg"
+            ><span>L1 / Front copper + components ↗</span
+            ><img
+              src="layer1.svg"
+              loading="lazy"
+              alt="KiCad copper layer 1" /></a
+          ><a href="layer6.svg"
+            ><span>L6 / Back copper + components ↗</span
+            ><img
+              src="layer6.svg"
+              loading="lazy"
+              alt="KiCad copper layer 6" /></a
+          ><a href="layer2.svg"
+            ><span>L2 / Ground ↗</span
+            ><img
+              src="layer2.svg"
+              loading="lazy"
+              alt="KiCad copper layer 2" /></a
+          ><a href="layer3.svg"
+            ><span>L3 / Signal + core power ↗</span
+            ><img
+              src="layer3.svg"
+              loading="lazy"
+              alt="KiCad copper layer 3" /></a
+          ><a href="layer4.svg"
+            ><span>L4 / 3.3 V + signal ↗</span
+            ><img
+              src="layer4.svg"
+              loading="lazy"
+              alt="KiCad copper layer 4" /></a
+          ><a href="layer5.svg"
+            ><span>L5 / Ground ↗</span
+            ><img src="layer5.svg" loading="lazy" alt="KiCad copper layer 5"
+          /></a>
+        </div>
+      </section>
       <section id="rf">
         <div>
-          <div class="kicker">02 / Antennas</div>
+          <div class="kicker">03 / Antennas</div>
           <h2>Three antennas. All inside.</h2>
           <p>
             Each antenna sticks to the inside of the rear shell. A thin coaxial
@@ -305,80 +379,6 @@
               </p>
             </article>
           </div>
-        </div>
-      </section>
-      <section id="board">
-        <div class="kicker">03 / Board atlas</div>
-        <h2>Six layers of copper.</h2>
-        <p>
-          A 1 mm board with two ground planes. The main components face the rear
-          shell. The display connector, switch and backlight sit on the opposite
-          side.
-        </p>
-        <div class="stack">
-          <div><em>L1 · 35 µm</em>Components + RF</div>
-          <div><em>L2 · 18 µm</em>Ground plane</div>
-          <div><em>L3 · 18 µm</em>Signals + core supply</div>
-          <div><em>L4 · 18 µm</em>3.3 V + signals</div>
-          <div><em>L5 · 18 µm</em>Ground plane</div>
-          <div><em>L6 · 35 µm</em>Display + signals</div>
-        </div>
-        <h3>Top · component side</h3>
-        <div class="map" id="topMap">
-          <div><img src="board.png" alt="Top of the green PCB" /></div>
-          <ol></ol>
-        </div>
-        <h3>Bottom · display side</h3>
-        <div class="map" id="bottomMap">
-          <div>
-            <img
-              src="bottom.png"
-              alt="Display side of the PCB with the RGB LED and switch"
-            />
-          </div>
-          <ol></ol>
-        </div>
-        <h3>Routing by layer</h3>
-        <p>
-          Open a copper drawing at full scale for the traces, pads and vias. The
-          outer layers include component outlines and references. The bottom is
-          flipped to match the view above.
-        </p>
-        <div class="layers">
-          <a href="layer1.svg"
-            ><span>L1 / Front copper + components ↗</span
-            ><img
-              src="layer1.svg"
-              loading="lazy"
-              alt="KiCad copper layer 1" /></a
-          ><a href="layer6.svg"
-            ><span>L6 / Back copper + components ↗</span
-            ><img
-              src="layer6.svg"
-              loading="lazy"
-              alt="KiCad copper layer 6" /></a
-          ><a href="layer2.svg"
-            ><span>L2 / Ground ↗</span
-            ><img
-              src="layer2.svg"
-              loading="lazy"
-              alt="KiCad copper layer 2" /></a
-          ><a href="layer3.svg"
-            ><span>L3 / Signal + core power ↗</span
-            ><img
-              src="layer3.svg"
-              loading="lazy"
-              alt="KiCad copper layer 3" /></a
-          ><a href="layer4.svg"
-            ><span>L4 / 3.3 V + signal ↗</span
-            ><img
-              src="layer4.svg"
-              loading="lazy"
-              alt="KiCad copper layer 4" /></a
-          ><a href="layer5.svg"
-            ><span>L5 / Ground ↗</span
-            ><img src="layer5.svg" loading="lazy" alt="KiCad copper layer 5"
-          /></a>
         </div>
       </section>
       <section id="power">
