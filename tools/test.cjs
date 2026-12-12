@@ -245,6 +245,7 @@ async function test() {
     ) &&
       [
         "bottom.png",
+        "terrain.svg",
         ...Array.from({ length: 6 }, (_, i) => "layer" + (i + 1) + ".svg"),
       ].every((s) =>
         page.includes(fs.readFileSync("site/" + s).toString("base64")),
