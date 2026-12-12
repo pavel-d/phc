@@ -8,6 +8,12 @@
     "COF",
     "tail",
     "speaker",
+    "grilleTape",
+    "baffle",
+    "speakerSeal",
+    "cellTape",
+    "motorTape",
+    "lensTape",
     "LRA",
     "action",
     "plus",
@@ -18,6 +24,18 @@
     "WLAN"
   ],
   "intersections": [],
+  "max_body_mm": {
+    "speaker": [
+      12.1,
+      5.6,
+      3.1
+    ],
+    "LRA": [
+      8.1,
+      8.1,
+      3.45
+    ]
+  },
   "window": {
     "face_opening_mm": [
       60.66,

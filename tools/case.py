@@ -148,8 +148,23 @@ for x, y in corners:
     board = board.cut(cyl(x, y, 8, 4.2, 2))
 board = board.cut(cyl(69, 45.71, 8, 0.5, 2))
 cell = box(35.5, 25, 2.35, 34, 37, 4, 1.6)
-lra = cyl(65.5, 26.4, 1.35, 8, 3.2).faces(">Z").edges().chamfer(0.19)
-speaker = box(66, 41, 1.35, 11, 8, 2.9, 1.2)
+lra = cyl(65.5, 26.4, 1.35, 8, 3.30).faces(">Z").edges().chamfer(0.19)
+speaker = box(66.6, 41, 1.65, 12, 5.5, 3, 0.45)
+
+
+# Installed thicknesses of the mounting layers. Keep the full grille clear.
+def frame(x, y, z, w, h, t, r, iw, ih, ir):
+    return box(x, y, z, w, h, t, r).cut(box(x, y, z - 0.01, iw, ih, t + 0.02, ir))
+
+
+mounts = {
+    "grilleTape": frame(66.6, 41, 1.2, 12.5, 8.2, 0.10, 1, 8.4, 7, 0.3),
+    "baffle": frame(66.6, 41, 1.3, 12.5, 8.2, 0.15, 1, 10.2, 3.7, 0.8),
+    "speakerSeal": frame(66.6, 41, 1.45, 11.8, 5.3, 0.20, 0.7, 10.2, 3.7, 0.8),
+    "cellTape": box(35.5, 25, 2.15, 28, 4, 0.20, 0.5),
+    "motorTape": cyl(65.5, 26.4, 1.2, 7.5, 0.15),
+    "lensTape": frame(lens_x, lens_y, 12.85, 61.26, 44.42, 0.1, 1, 59.66, 42.82, 2.85),
+}
 radios = [
     ("ISM", box(28, 12.5, 1.21, 39, 15, 0.2, 0.7)),
     ("GNSS", box(33.6, 38, 1.21, 53, 18, 0.24, 0.7)),
@@ -173,6 +188,8 @@ item("carrier", board, "106044", "pcb")
 item("cell", cell, "aab0b2", "battery")
 item("speaker", speaker, black, "battery")
 item("LRA", lra, "aaaeb2", "tray")
+for name, shape in mounts.items():
+    item(name, shape, "d8c8a1" if name == "baffle" else "595451", "mount")
 for n, s in radios:
     item(n, s, "cb8637", "tray")
 for i, (x, y) in enumerate(corners):
@@ -197,6 +214,7 @@ objects = dict(
     up=up,
     down=down,
     power=power,
+    **mounts,
     **dict(radios),
 )
 for p in parts:

@@ -92,12 +92,40 @@ async function show() {
     screws: 44,
     wire: -2,
   };
+  // Separate thin adhesive parts for the cutaway, keeping them in assembly order.
+  const offsets = {
+    mount_lensTape: 22,
+    mount_cellTape: -30,
+    mount_motorTape: -30,
+    mount_grilleTape: -36,
+    mount_baffle: -31,
+    mount_speakerSeal: -26,
+    tray_LRA: -19,
+  };
+  cad.updateMatrixWorld(true);
+  const markers = [
+    ["battery_cell", "J8 · Battery"],
+    ["battery_speaker", "J4 · Speaker"],
+    ["tray_LRA", "J9 · Haptics"],
+  ].map(([name, title]) => {
+    const el = document.createElement("span");
+    el.className = "callout";
+    el.textContent = title;
+    el.hidden = true;
+    model.after(el);
+    const object = cad.getObjectByName(name);
+    return {
+      el,
+      point: new T.Box3().setFromObject(object).getCenter(new T.Vector3()),
+    };
+  });
   const all = [];
   cad.traverse((o) => {
     if (!o.isMesh) return;
     const group = o.name.split("_")[0];
     const delta =
-      group === "cap" && o.name !== "cap_action" ? -2 : layers[group];
+      offsets[o.name] ??
+      (group === "cap" && o.name !== "cap_action" ? -2 : layers[group]);
     if (!Number.isFinite(delta)) throw Error(o.name);
     const mat = o.material;
     if (mat.normalMap) {
@@ -112,25 +140,31 @@ async function show() {
     o.receiveShadow = true;
     all.push({ o, z: o.position.z, delta, group });
   });
-  const clock = performance.now(),
-    reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let last = -1000,
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let elapsed = 0,
+    last = 0,
     visible = true;
-  function render(now) {
-    const t = reduce ? 8 : ((now - clock) / 1000) % 24;
-    const amount = reduce
-      ? 0.75
-      : T.MathUtils.smootherstep(t, 2, 7) *
-        (1 - T.MathUtils.smootherstep(t, 17, 22));
-    const a = reduce
-      ? -1.02
-      : -0.36 - Math.PI * 2 * T.MathUtils.smootherstep(t, 0, 24);
+  function render() {
+    const t = reduce ? 8 : elapsed % 36;
+    const ramp = (start, end) => T.MathUtils.smootherstep(t, start, end);
+    const amount = ramp(2, 7) * (1 - ramp(30, 35));
+    // At the second side view move the front stack past the edge of frame.
+    // Re-seat the rear accessories before turning to look into the tray.
+    const closeUp = ramp(16, 20) * (1 - ramp(26, 30));
+    const face = ramp(20, 22) * (1 - ramp(24, 26));
+    const orbit = 4.82;
+    const a =
+      -0.36 -
+      orbit * ramp(0, 16) -
+      (Math.PI * 2 - orbit) * ramp(30, 36) -
+      0.96 * face;
+    const aim = -47 * closeUp;
     camera.position.set(
       170 * Math.sin(a),
-      55 + 16 * Math.sin(a * 2),
-      170 * Math.cos(a),
+      55 + 16 * Math.sin(a * 2) - 27 * face,
+      170 * Math.cos(a) + aim,
     );
-    camera.lookAt(0, 0, 0);
+    camera.lookAt(0, 0, aim);
     camera.updateMatrixWorld();
     const w = model.clientWidth,
       h = model.clientHeight;
@@ -141,7 +175,11 @@ async function show() {
       40 * Math.abs(axes[i]) +
       27 * Math.abs(axes[i + 1]) +
       (8 + 44 * amount) * Math.abs(axes[i + 2]);
-    const frame = Math.max(extent(4), extent(0) / ratio) * 1.135;
+    const frame = T.MathUtils.lerp(
+      Math.max(extent(4), extent(0) / ratio) * 1.16,
+      Math.max(39, 52 / ratio),
+      closeUp,
+    );
     Object.assign(camera, {
       top: frame,
       bottom: -frame,
@@ -152,7 +190,11 @@ async function show() {
     backlight.color.set(lcd.dataset.rgb || "#ff7402");
     const glow = Number(lcd.dataset.glow || 1);
     for (const { o, z, delta, group } of all) {
-      o.position.z = z + delta * amount;
+      const rear = delta < -2;
+      const shift = rear ? (-40 - delta) * closeUp : 110 * closeUp;
+      // The front stack would cover the tray again as the camera turns head-on.
+      o.visible = rear || closeUp < 1;
+      o.position.z = z + (delta + shift) * amount;
       if (group === "wire") {
         o.material.opacity = Math.max(0, 1 - amount * 5);
         o.visible = o.material.opacity > 0;
@@ -162,20 +204,38 @@ async function show() {
         o.material.emissiveIntensity = glow * 1.38;
       }
     }
-    backlight.position.set(33.5, 0, 7.75 + amount * 28);
+    for (const { el, point } of markers) {
+      el.hidden = face < 0.96;
+      if (el.hidden) continue;
+      const screen = point.clone();
+      screen.z -= 40;
+      screen.project(camera);
+      el.style.left =
+        Math.max(
+          el.offsetWidth / 2 + 6,
+          Math.min(w - el.offsetWidth / 2 - 6, ((1 + screen.x) * w) / 2),
+        ) + "px";
+      const offset = point.y > 10 ? -1 : 1;
+      el.classList.toggle("above", offset < 0);
+      el.style.top =
+        ((1 - screen.y) * h) / 2 + offset * (16 + (4.5 * h) / frame) + "px";
+    }
+    backlight.position.set(33.5, 0, 7.75 + amount * (28 + 110 * closeUp));
     backlight.intensity = glow * 1.2;
     texture.needsUpdate = true;
     label.textContent =
       amount < 0.1
         ? "Assembled · 78 × 52 × 14 mm"
-        : Math.cos(a) < -0.15
-          ? "Rear · antennas and power"
-          : "Exploded · bezel to rear tray";
+        : closeUp > 0.15
+          ? "Rear tray · mounting details"
+          : Math.cos(a) < -0.15
+            ? "Rear · grille and probe access"
+            : "Exploded · bezel to rear tray";
     renderer.render(scene, camera);
   }
   const resize = () => {
     renderer.setSize(model.clientWidth, model.clientHeight, false);
-    render(performance.now());
+    render();
   };
   new ResizeObserver(resize).observe(model);
   new IntersectionObserver(([e]) => {
@@ -183,9 +243,12 @@ async function show() {
   }).observe(model);
   resize();
   function tick(t) {
-    if (visible && !document.hidden && t - last > 41) {
+    if (!visible || document.hidden) {
+      last = 0;
+    } else if (t - last > 41) {
+      if (last) elapsed += Math.min(t - last, 150) / 1000;
       last = t;
-      render(t);
+      render();
     }
     requestAnimationFrame(tick);
   }
@@ -193,6 +256,7 @@ async function show() {
 }
 show().catch((e) => {
   console.warn(e);
+  document.querySelectorAll("#viewport .callout").forEach((el) => el.remove());
   document.getElementById("fallback").hidden = false;
   document.getElementById("phase").textContent = "Mainboard · component side";
 });

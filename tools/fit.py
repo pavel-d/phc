@@ -63,6 +63,12 @@ items = {
         "COF",
         "tail",
         "speaker",
+        "grilleTape",
+        "baffle",
+        "speakerSeal",
+        "cellTape",
+        "motorTape",
+        "lensTape",
         "LRA",
         "action",
         "plus",
@@ -73,6 +79,17 @@ items = {
         "WLAN",
     )
 }
+# Substitute the tolerance maxima, retaining the STEP seating planes and centres.
+limits = {"speaker": (12.1, 5.6, 3.1), "LRA": (8.1, 8.1, 3.45)}
+for name, (w, h, t) in limits.items():
+    b = items[name].BoundingBox()
+    plane = cq.Workplane("XY", origin=(b.center.x, b.center.y, b.zmin))
+    items[name] = (
+        (plane.circle(w / 2) if name == "LRA" else plane.rect(w, h)).extrude(t).val()
+    )
+    for other, solid in items.items():
+        if other != name:
+            assert items[name].intersect(solid).Volume() < 0.00001, (name, other)
 bounds = {k: v.BoundingBox() for k, v in items.items()}
 hits = []
 for index, part in enumerate(pcb):
@@ -102,6 +119,7 @@ report = dict(
     board_and_parts=len(pcb),
     checked_against=list(items),
     intersections=hits,
+    max_body_mm=limits,
     window=inspect_window(assembly),
 )
 print(report)

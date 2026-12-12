@@ -1,12 +1,27 @@
-Qty,Item,Target,Interface,Qualification
-1,Touch AMOLED,DWO DO0241VMST07,J5,Confirm lens and tail fit and verify power sequence
-1,Dual-band Wi-Fi and BLE antenna,Molex 2069940100,J1,Check cable length and closed-case tuning
-1,868 MHz antenna,Linx ANT-8/9-FPC-UFL-100,J2,Check cable length and closed-case tuning
-1,GNSS antenna,Taoglas FXP050.07.0100C,J3,Check cable length and closed-case acquisition
-1,Haptic actuator,Precision Microdrives C08-005,J9,Check adhesive retention and configure LRA calibration before use
-1,Speaker,8 ohm 11 x 8 x 2.9 mm,J4,Select transducer and confirm amplifier power limits
-1,Protected LiPo pack,1S 500-700 mAh 10k NTC 34 x 37 x 4 mm,J8,Verify rating and swelling allowance
-4,Thread-forming screw,M1.6 x 10 mm low head,Front bezel,Test on 1.3 mm printed pilot
-1,Display adhesive,0.10 mm die cut,Front bezel,Verify bond and aperture
-1,Insulating adhesive,0.20 mm,Cell support,Check retention and material compatibility
-1,Acoustic gasket set,Microphone and speaker,MK1 and grille,Check sound path and seal
+Group,Qty,Item,Target,Interface,Status,Source,Qualification
+Fabrication,1,Bare PCB,Rev C 74.8 x 48.8 x 1.0 mm,PHC-fab-review.zip,Quote,https://jlcpcb.com/6-layer-pcb/,Six layers ENIG filled capped vias. Request controlled impedance and stack review before release
+Fabrication,1,Two-sided assembly,198 placements + paste stencils,assembly.csv,Quote,https://jlcpcb.com/,Include DFM and X-ray. Agree who buys each component before ordering
+Accessory,1,Touch AMOLED,DWO DO0241VMST07,J5,Quote,https://www.dwo.net.cn/,Confirm lens and AXE630124 tail and get initialization sequence
+Accessory,1,Dual-band Wi-Fi and BLE antenna,Molex 2069940100,J1,Trial,https://www.digikey.com/en/products/detail/molex/2069940100/9450924,Trial route before selecting final U.FL lead length
+Accessory,1,868 MHz antenna,Linx ANT-8/9-FPC-UFL-100,J2,Trial,https://www.digikey.com/en/products/detail/te-connectivity-linx/ANT-8-9-FPC-UFL-100/13245470,Verify band and tuning in closed case
+Accessory,1,GNSS antenna,Taoglas FXP050.07.0100C,J3,Trial,https://www.digikey.com/en/products/detail/taoglas-limited/FXP050-07-0100C/21777745,Passive L1. Confirm acquisition after mounting
+Accessory,1,Haptic actuator,Precision Microdrives C08-005,J9,Trial,https://www.precisionmicrodrives.com/products/32931431-4ed1-49ce-870b-5766169ee5c6/c08-005-8mm-coin-lra,8 mm LRA with leads. Confirm mount and calibrate
+Accessory,1,Wired 8 ohm speaker,PUI Audio AS01208MS-SP12-WP-LW100-R,J4,Trial,https://www.lcsc.com/product-detail/C3311967.html,12 x 5.5 x 3 mm. Use mounting set and validate output limit before fitting
+Accessory,1,Protected LiPo battery,1S 3.7 V 500-700 mAh target with 10k NTC and insulated tails,J8,Custom quote,https://www.lipolbattery.com/Cutom-LiPo-Cell-Design.html,34 x 37 x 4 mm allocation including protection and growth. See pack RFQ in build guide
+Hardware,4,Low head thread forming screw for plastic,ST 1.6 x 10 mm nominal diameter and under-head length,Front bezel,Drawing required,https://www.ejot.com/Industrial-Fasteners-Division/Products/DELTA-PT%C2%AE/p/VBT_DELTA_PT,Request samples plus spares. Head max diameter 3.05 and height 1.08 mm. Prove 1.30 pilot
+Mount,1,Lens adhesive frame,tesa 61365 or approved 0.10 mm die cut,Bezel,Trial,https://www.tesa.com/en-us/industry/tesa-61365.html,Check adhesion on printed nylon and glass mask
+Mount,1,Grille adhesive frame,0.10 mm double-sided tape,Speaker to tray,Trial,https://www.tesa.com/en-us/industry/tesa-61365.html,Apply under baffle. Keep slots clear
+Mount,1,Speaker baffle,0.15 mm insulating PET film,Grille,Custom cut,https://www.mcmaster.com/polyester-film/,Cut to templates.svg and deburr
+Mount,1,Speaker seal,0.20 mm installed closed-cell adhesive frame,Baffle to speaker,Custom cut,https://www.rogerscorp.com/elastomeric-material-solutions/poron-industrial-polyurethanes,Confirm frame contact and compression. Never contact the moving diaphragm
+Mount,1,Cell retention strip,0.20 mm insulating double-sided adhesive,Cell rail,Pack supplier approval,https://www.tesa.com/en-us/industry/tesa-4965-original.html,Require supplier-approved bond and mechanical support without pressure on pouch
+Mount,1,Actuator mounting disc,0.15 mm installed adhesive diameter 7.5 mm,LRA,Trial,https://www.precisionmicrodrives.com/,Ask about factory pad. Count its thickness once
+Mount,1,Acoustic tube,Nonconductive compliant foam seal cut to measured fit,MK1,Custom cut,https://www.rogerscorp.com/elastomeric-material-solutions/poron-industrial-polyurethanes,Nominal 3.50 mm gap. Match bore to measured port alignment
+Mount,1,Lead restraint set,Thin polyimide tape and insulated lead strain relief,Tray,Trial,https://www.mcmaster.com/polyimide-tape/,Keep clear of pins antennas flex and battery
+Print,1,Front bezel,Matte charcoal PA12 MJF 80 um,bezel.stl,Process review,https://jlc3dp.com/,Confirm thin lip and screw bores
+Print,1,Back tray,Matte charcoal PA12 MJF 80 um,tray.stl,Process review,https://jlc3dp.com/,Check pilot coupon and all openings
+Print,1,RGB action cap,Translucent tough optical resin 25-50 um,action.stl,Process review,https://jlc3dp.com/,Frost exposed face only
+Print,1,Volume up,Opaque tough resin 25-50 um,plus.stl,Process review,https://jlc3dp.com/,Order spare and check lip
+Print,1,Volume down,Opaque tough resin 25-50 um,minus.stl,Process review,https://jlc3dp.com/,Order spare and check lip
+Print,1,Sleep,Opaque tough resin 25-50 um,sleep.stl,Process review,https://jlc3dp.com/,Order spare and check lip
+Bench,1,USB-C cable,Known good 5 V data cable,J7,Reuse or buy,https://www.digikey.com/en/products,Check plug fits recess
+Optional,1,microSD card,3.3 V microSDHC for test,J6,Optional,https://www.digikey.com/en/products,Choose capacity supported by firmware
